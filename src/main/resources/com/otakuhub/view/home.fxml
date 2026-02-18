@@ -153,19 +153,34 @@
 
 
                   <!-- Section 4 : section for classics -->
-                  <!-- <VBox>
+                  <VBox spacing="10">
                      <children>
 
                         <Label text=" Classics" />
 
-                        <ScrollPane fitToHeight="true" fitToWidth="true" vbarPolicy="NEVER">
+                        <ScrollPane fitToHeight="true"
+                                    pannable="true" 
+                                    hbarPolicy="NEVER"
+                                    vbarPolicy="NEVER"
+                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
                            <content>
-                              <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"/>
+                              <HBox spacing="200">
+                                 <Label text="Anime 1"/>
+                                 <Label text="Anime 2"/>
+                                 <Label text="Anime 3"/>
+                                 <Label text="Anime 4"/>
+                                 <Label text="Anime 5"/>
+                                 <Label text="Anime 6"/>
+                                 <Label text="Anime 7"/>
+                                 <Label text="Anime 8"/>
+                                 <Label text="Anime 9"/>
+                                 <Label text="Anime 10"/>
+                              </HBox>
                            </content>
                         </ScrollPane>
 
                      </children>
-                  </VBox> -->
+                  </VBox>
 
                </children>
             </VBox>
