@@ -47,36 +47,37 @@
    </top>
 
 
-   <!-- <center>
-      <ScrollPane fitToHeight="true" fitToWidth="true">
+   <center>
+      <ScrollPane fitToWidth="true">
          <content>
-            <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
+            <VBox spacing="30" fillWidth="true" styleClass="main-vbox">
                <children>
 
-                  <VBox>
+                  <VBox spacing="10" styleClass="genre-section">
                      <children>
-                        <Label text="Genres" />
-                        <FlowPane hgap="20.0" vgap="10.0">
+                        <Label text="Genres" styleClass="title-section"/>
+                        <FlowPane hgap="30" vgap="15" styleClass="genre-flow">
                            <children>
-                              <Button text="Action" />
-                              <Button text="Adventure" />
-                              <Button text="Comedy" />
-                              <Button text="Drama" />
-                              <Button text="Romance" />
-                              <Button text="Fantasy" />
-                              <Button text="Psychological" />
-                              <Button text="Sci-Fi" />
-                              <Button text="Sports" />
+                              <Button text="Action"/>
+                              <Button text="Adventure"/>
+                              <Button text="Comedy"/>
+                              <Button text="Drama"/>
+                              <Button text="Romance"/>
+                              <Button text="Slice of Life"/>
+                              <Button text="Fantasy"/>
+                              <Button text="Psychological"/>
+                              <Button text="Sci-Fi"/>
+                              <Button text="Sports"/>
                            </children>
                         </FlowPane>
                      </children>
                   </VBox>
 
 
-                  Cards for genre choice (hidden for now)
+                  <!-- Cards for genre choice (hidden for now) -->
 
 
-                  <VBox>
+                  <!-- <VBox>
                      <children>
 
                         <Label text="New to Anime?" />
@@ -118,11 +119,11 @@
                         </ScrollPane>
 
                      </children>
-                  </VBox>
+                  </VBox> -->
 
                </children>
             </VBox>
          </content>
       </ScrollPane>
-   </center> -->
+   </center>
 </BorderPane>

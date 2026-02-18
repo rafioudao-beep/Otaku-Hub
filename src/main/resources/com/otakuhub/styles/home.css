@@ -14,3 +14,33 @@
 .search-field {
     
 }
+
+.title-section {
+    /* -fx-font-size: 18px;
+    -fx-font-weight: bold; */
+    -fx-text-fill: white;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane{
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.main-vbox {
+    -fx-background-color: #252525;
+}
+
+.genre-flow {
+}
+
+.genre-section {
+    -fx-padding: 20;
+}
+
+.genre-flow .button {
+    
+}
