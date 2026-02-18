@@ -98,6 +98,7 @@
 
                         <ScrollPane fitToHeight="true" 
                                     hbarPolicy="NEVER"
+                                    vbarPolicy="NEVER"
                                     pannable="true"
                                     prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
                            <content>
@@ -120,14 +121,30 @@
                   </VBox>
 
 
-                  <!-- <VBox>
+                  <!-- Section 3 : section for trending anime -->
+                  <VBox spacing="10">
                      <children>
 
-                        <Label text="Trending" />
+                        <Label text="Trending"/>
 
-                        <ScrollPane fitToHeight="true" fitToWidth="true" vbarPolicy="NEVER">
+                        <ScrollPane fitToHeight="true"
+                                    vbarPolicy="NEVER" 
+                                    hbarPolicy="NEVER"
+                                    pannable="true"
+                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
                            <content>
-                              <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"/>
+                              <HBox spacing="200">
+                                 <Label text="Anime 1"/>
+                                 <Label text="Anime 2"/>
+                                 <Label text="Anime 3"/>
+                                 <Label text="Anime 4"/>
+                                 <Label text="Anime 5"/>
+                                 <Label text="Anime 6"/>
+                                 <Label text="Anime 7"/>
+                                 <Label text="Anime 8"/>
+                                 <Label text="Anime 9"/>
+                                 <Label text="Anime 10"/>
+                              </HBox>
                            </content>
                         </ScrollPane>
 
@@ -135,7 +152,8 @@
                   </VBox>
 
 
-                  <VBox>
+                  <!-- Section 4 : section for classics -->
+                  <!-- <VBox>
                      <children>
 
                         <Label text=" Classics" />
