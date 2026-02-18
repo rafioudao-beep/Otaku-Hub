@@ -1,0 +1,16 @@
+.root{
+    -fx-background-color: #252525;
+}
+
+.label {
+    -fx-text-fill: white;
+}
+
+.top-bar{
+    -fx-background-color:  #343434;
+    
+}
+
+.search-field {
+    
+}

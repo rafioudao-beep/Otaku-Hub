@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane maxHeight="-Infinity" 
+            maxWidth="-Infinity" 
+            minHeight="-Infinity" 
+            minWidth="-Infinity" 
+            xmlns="http://javafx.com/javafx/25" 
+            xmlns:fx="http://javafx.com/fxml/1">
+
+
+   <!-- Top-bar -->
+   <top>
+      <HBox spacing="10" alignment="CENTER_LEFT" styleClass="top-bar">
+
+         <padding>
+            <Insets top="15" right="10" bottom="15" left="20"/>
+         </padding>
+
+         <children>
+         
+            <Label text="OtakuHub" />
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField promptText="Search" prefWidth="200" styleClass="search-field"/>
+
+            <HBox spacing="10" alignment="CENTER">
+               <children>
+                  <Button text="Home" />
+                  <Button text="Movies" />
+                  <Button text="News" />
+                  <Button text="Login" />
+               </children>
+            </HBox>
+
+         </children>
+      </HBox>
+   </top>
+
+
+   <!-- <center>
+      <ScrollPane fitToHeight="true" fitToWidth="true">
+         <content>
+            <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
+               <children>
+
+                  <VBox>
+                     <children>
+                        <Label text="Genres" />
+                        <FlowPane hgap="20.0" vgap="10.0">
+                           <children>
+                              <Button text="Action" />
+                              <Button text="Adventure" />
+                              <Button text="Comedy" />
+                              <Button text="Drama" />
+                              <Button text="Romance" />
+                              <Button text="Fantasy" />
+                              <Button text="Psychological" />
+                              <Button text="Sci-Fi" />
+                              <Button text="Sports" />
+                           </children>
+                        </FlowPane>
+                     </children>
+                  </VBox>
+
+
+                  Cards for genre choice (hidden for now)
+
+
+                  <VBox>
+                     <children>
+
+                        <Label text="New to Anime?" />
+
+                        <ScrollPane fitToHeight="true" fitToWidth="true" vbarPolicy="NEVER">
+                           <content>
+                              <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"/>
+                           </content>
+                        </ScrollPane>
+
+                     </children>
+                  </VBox>
+
+
+                  <VBox>
+                     <children>
+
+                        <Label text="Trending" />
+
+                        <ScrollPane fitToHeight="true" fitToWidth="true" vbarPolicy="NEVER">
+                           <content>
+                              <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"/>
+                           </content>
+                        </ScrollPane>
+
+                     </children>
+                  </VBox>
+
+
+                  <VBox>
+                     <children>
+
+                        <Label text=" Classics" />
+
+                        <ScrollPane fitToHeight="true" fitToWidth="true" vbarPolicy="NEVER">
+                           <content>
+                              <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"/>
+                           </content>
+                        </ScrollPane>
+
+                     </children>
+                  </VBox>
+
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center> -->
+</BorderPane>

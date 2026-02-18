@@ -15,7 +15,13 @@ public class Main extends Application {
         FXMLLoader loader = new FXMLLoader(
             getClass().getResource("/com/otakuhub/view/home.fxml"));
 
-        Scene scene = new Scene(loader.load());
+        Parent root = loader.load();
+
+        Scene scene = new Scene(root, 1000, 600);
+
+        // Add a stylesheet to the scene
+        scene.getStylesheets().add(
+            getClass().getResource("/com/otakuhub/styles/home.css").toExternalForm());
 
         stage.setTitle("Otaku-Hub");
         stage.setScene(scene);
