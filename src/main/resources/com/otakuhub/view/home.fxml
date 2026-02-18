@@ -55,7 +55,7 @@
 
                   <VBox spacing="10" styleClass="genre-section">
                      <children>
-                        <Label text="Genres" styleClass="title-section"/>
+                        <Label text="Genres" styleClass="section-title"/>
                         <FlowPane hgap="30" vgap="15" styleClass="genre-flow">
                            <children>
                               <Button text="Action"/>
@@ -74,7 +74,20 @@
                   </VBox>
 
 
-                  <!-- Cards for genre choice (hidden for now) -->
+                  <!-- Cards for genre choice (hidden by default) -->
+                  <VBox fx:id="genreResultSection"
+                        spacing="10"
+                        visible="false"
+                        managed="false">
+
+                     <Label fx:id="genreTitle"
+                              styleClass="section-title"/>
+
+                     <ScrollPane hbarPolicy="NEVER" fitToHeight="true">
+                           <HBox fx:id="genreAnimeContainer" spacing="15"/>
+                     </ScrollPane>
+
+                  </VBox>
 
 
                   <!-- <VBox>
