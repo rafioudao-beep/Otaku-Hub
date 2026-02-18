@@ -74,7 +74,7 @@
                   </VBox>
 
 
-                  <!-- Cards for genre choice (hidden by default) -->
+                  <!-- Section for genre choice (hidden by default) -->
                   <VBox fx:id="genreResultSection"
                         spacing="10"
                         visible="false"
@@ -88,16 +88,31 @@
                      </ScrollPane>
 
                   </VBox>
+                  
 
-
-                  <!-- <VBox>
+                  <!-- Section 2 -->
+                  <VBox spacing="10">
                      <children>
 
                         <Label text="New to Anime?" />
 
-                        <ScrollPane fitToHeight="true" fitToWidth="true" vbarPolicy="NEVER">
+                        <ScrollPane fitToHeight="true" 
+                                    hbarPolicy="NEVER"
+                                    pannable="true"
+                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
                            <content>
-                              <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"/>
+                              <HBox spacing="200">
+                                 <Label text="Anime 1"/>
+                                 <Label text="Anime 2"/>
+                                 <Label text="Anime 3"/>
+                                 <Label text="Anime 4"/>
+                                 <Label text="Anime 5"/>
+                                 <Label text="Anime 6"/>
+                                 <Label text="Anime 7"/>
+                                 <Label text="Anime 8"/>
+                                 <Label text="Anime 9"/>
+                                 <Label text="Anime 10"/>
+                              </HBox>
                            </content>
                         </ScrollPane>
 
@@ -105,7 +120,7 @@
                   </VBox>
 
 
-                  <VBox>
+                  <!-- <VBox>
                      <children>
 
                         <Label text="Trending" />
