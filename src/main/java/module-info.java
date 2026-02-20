@@ -2,6 +2,11 @@ module com.otakuhub {
     requires javafx.controls;
     requires javafx.fxml;
 
+    requires okhttp3;
+    requires com.google.gson;
+
     opens com.otakuhub to javafx.fxml;
     exports com.otakuhub;
+    exports com.otakuhub.model;
+    exports com.otakuhub.service;
 }
