@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+
+<VBox fx:id="animeCard" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+
+      <StackPane fx:id="imageContainer">
+         <children>
+            <ImageView fx:id="imageView" 
+                    fitHeight="250.0" 
+                    fitWidth="180.0" 
+                    pickOnBounds="true" />
+
+            <Label fx:id="scoreLabel" 
+                   StackPane.alignment="BOTTOM_LEFT" />
+         </children>
+      </StackPane>
+
+      <Label fx:id="titleLabel"/>
+      
+   </children>
+</VBox>
