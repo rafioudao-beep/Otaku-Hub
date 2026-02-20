@@ -16,7 +16,8 @@
             minHeight="-Infinity" 
             minWidth="-Infinity" 
             xmlns="http://javafx.com/javafx/25" 
-            xmlns:fx="http://javafx.com/fxml/1">
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.otakuhub.controller.HomeController">
 
 
    <!-- Top-bar -->
@@ -80,9 +81,6 @@
                         visible="false"
                         managed="false">
 
-                     <Label fx:id="genreTitle"
-                              styleClass="section-title"/>
-
                      <ScrollPane hbarPolicy="NEVER" fitToHeight="true">
                            <HBox fx:id="genreAnimeContainer" spacing="15"/>
                      </ScrollPane>
@@ -102,18 +100,7 @@
                                     pannable="true"
                                     prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
                            <content>
-                              <HBox spacing="200">
-                                 <Label text="Anime 1"/>
-                                 <Label text="Anime 2"/>
-                                 <Label text="Anime 3"/>
-                                 <Label text="Anime 4"/>
-                                 <Label text="Anime 5"/>
-                                 <Label text="Anime 6"/>
-                                 <Label text="Anime 7"/>
-                                 <Label text="Anime 8"/>
-                                 <Label text="Anime 9"/>
-                                 <Label text="Anime 10"/>
-                              </HBox>
+                              <HBox fx:id="newToAnimeContainer" spacing="20"/>
                            </content>
                         </ScrollPane>
 
@@ -133,18 +120,7 @@
                                     pannable="true"
                                     prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
                            <content>
-                              <HBox spacing="200">
-                                 <Label text="Anime 1"/>
-                                 <Label text="Anime 2"/>
-                                 <Label text="Anime 3"/>
-                                 <Label text="Anime 4"/>
-                                 <Label text="Anime 5"/>
-                                 <Label text="Anime 6"/>
-                                 <Label text="Anime 7"/>
-                                 <Label text="Anime 8"/>
-                                 <Label text="Anime 9"/>
-                                 <Label text="Anime 10"/>
-                              </HBox>
+                              <HBox fx:id="trendingAnimeContainer" spacing="20"/>
                            </content>
                         </ScrollPane>
 
@@ -164,18 +140,7 @@
                                     vbarPolicy="NEVER"
                                     prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
                            <content>
-                              <HBox spacing="200">
-                                 <Label text="Anime 1"/>
-                                 <Label text="Anime 2"/>
-                                 <Label text="Anime 3"/>
-                                 <Label text="Anime 4"/>
-                                 <Label text="Anime 5"/>
-                                 <Label text="Anime 6"/>
-                                 <Label text="Anime 7"/>
-                                 <Label text="Anime 8"/>
-                                 <Label text="Anime 9"/>
-                                 <Label text="Anime 10"/>
-                              </HBox>
+                              <HBox fx:id="topAnimeContainer" spacing="20"/>
                            </content>
                         </ScrollPane>
 

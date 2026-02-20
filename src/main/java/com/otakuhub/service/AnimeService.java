@@ -18,13 +18,14 @@ import java.util.ArrayList;
 import java.util.List;
 public class AnimeService {
 
+    private static final OkHttpClient client = new OkHttpClient();
+    private static final String BASE_URL = "https://api.jikan.moe/v4/";
+
     public List<Anime> getTopAnime() throws Exception {
-        
-       OkHttpClient client = new OkHttpClient();
 
         // Build the request
         Request request = new Request.Builder()
-                .url("https://api.jikan.moe/v4/top/anime")
+                .url(BASE_URL + "top/anime")
                 .build();
 
         List<Anime> animeList = new ArrayList<>();

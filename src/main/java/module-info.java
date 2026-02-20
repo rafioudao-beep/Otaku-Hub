@@ -6,6 +6,8 @@ module com.otakuhub {
     requires com.google.gson;
 
     opens com.otakuhub to javafx.fxml;
+    opens com.otakuhub.controller to javafx.fxml;
+    
     exports com.otakuhub;
     exports com.otakuhub.model;
     exports com.otakuhub.service;
