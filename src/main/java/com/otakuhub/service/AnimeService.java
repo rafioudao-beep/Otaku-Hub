@@ -5,8 +5,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-// import com.google.gson.*;
-// import okhttp3.*;
 import com.otakuhub.model.Anime;
 
 import okhttp3.OkHttpClient;
@@ -14,6 +12,7 @@ import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 public class AnimeService {
@@ -21,37 +20,46 @@ public class AnimeService {
     private static final OkHttpClient client = new OkHttpClient();
     private static final String BASE_URL = "https://api.jikan.moe/v4/";
 
-    public List<Anime> getTopAnime() throws Exception {
+    // Helper method to fetch data from the API
+    private JsonArray fetchData(String endpoint) throws IOException {
 
-        // Build the request
-        Request request = new Request.Builder()
-                .url(BASE_URL + "top/anime")
-                .build();
+    Request request = new Request.Builder()
+            .url(BASE_URL + endpoint)
+            .build();
+
+
+    try (Response response = client.newCall(request).execute()) {
+
+        if (!response.isSuccessful()) {
+                throw new IOException("HTTP error: " + response);
+            }
+
+        // Get the response body
+        ResponseBody body = response.body();
+
+        if (body == null) {
+            throw new IOException("Empty response body");
+        }
+
+        String json = body.string();
+
+        // Parse the JSON response
+        JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+
+        JsonArray data = root.getAsJsonArray("data");
+
+        return data;
+
+        }
+
+    }
+
+    // Helper method to parse JSON data into Anime objects
+    private List<Anime> parseAnimeList(JsonArray data) throws IOException {
 
         List<Anime> animeList = new ArrayList<>();
 
-        // Execute the request and get the response
-        try(Response response = client.newCall(request).execute()) {
-
-            if (!response.isSuccessful()) {
-                throw new Exception("HTTP error: " + response);
-            }
-
-            // Get the response body
-            ResponseBody body = response.body();
-
-            if (body == null) {
-                throw new Exception("Empty response body");
-            }
-
-            String json = body.string();
-
-            // Parse the JSON response
-            JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-
-            JsonArray data = root.getAsJsonArray("data");
-
-            for (JsonElement element : data) {
+        for (JsonElement element : data) {
 
                 JsonObject obj = element.getAsJsonObject();
 
@@ -66,11 +74,43 @@ public class AnimeService {
                 animeList.add(new Anime(title, image, score));
             }
 
-        }
-
         return animeList;
+    }
+
+    
+    // Method to get anime by genre (Example: Action, Comedy, etc.)
+    public List<Anime> getAnimeByGenre(int genreId) throws IOException {
+
+        return parseAnimeList(fetchData("anime?genre=" + genreId));
 
     }
+
+    // Method to get reccomended anime 
+    public List<Anime> getRecommendedAnime() throws IOException {
+
+        return parseAnimeList(fetchData("top/anime?order_by=members&sort=asc&min_score=7.5&max_episodes=35&sfw=true"));
+
+    }
+
+
+    // Method to get trending anime 
+    public List<Anime> getTrendingAnime() throws IOException {
+
+        return parseAnimeList(fetchData("anime?order_by=popularity&sort=asc&start_date=2023-01-01"));
+
+    }
+
+    // Method to get top anime (Classics)
+    public List<Anime> getTopAnime() throws IOException {
+
+        return parseAnimeList(fetchData("anime?order_by=members&sort=desc&start_date=2000-01-01&end_date=2016-12-31"));    
+
+    }
+
+
+
+
+
     
 }
     

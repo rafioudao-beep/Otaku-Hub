@@ -21,29 +21,62 @@ public class HomeController {
 
     public void initialize() {
 
-        loadTopAnime();
-
-    }
-
-    private void loadTopAnime() {
-
-        Task<List<Anime>> task = new Task<>() {
+        loadAnime(new Task<>() {
             @Override
             protected List<Anime> call() throws Exception {
                 return new AnimeService().getTopAnime();
-            }  
-        };
+            }
+        }, topAnimeContainer);
 
-        
-        task.setOnSucceeded(e ->
-                displayAnime(task.getValue())
-        );
 
-        new Thread(task).start();
+        loadAnime(new Task<>() {
+            @Override
+            protected List<Anime> call() throws Exception {
+                return new AnimeService().getTrendingAnime();
+            }
+        }, trendingAnimeContainer);
+
+        loadAnime(new Task<>() {
+            @Override
+            protected List<Anime> call() throws Exception {
+                return new AnimeService().getRecommendedAnime();
+            }
+        }, newToAnimeContainer);
 
     }
 
-    private void displayAnime(List<Anime> animeList){
+
+    private void loadAnime(Task<List<Anime>> task, HBox container) {
+
+        task.setOnSucceeded(e -> displayAnime(task.getValue(), container));
+
+        task.setOnFailed(e -> task.getException().printStackTrace());
+
+        new Thread(task).start();
+    }
+
+    // private void loadTopAnime() {
+
+    //     Task<List<Anime>> task = new Task<>() {
+    //         @Override
+    //         protected List<Anime> call() throws Exception {
+    //             return new AnimeService().getTopAnime();
+    //         }  
+    //     };
+
+    //     task.setOnFailed(e -> {
+    //             task.getException().printStackTrace();
+    //         });
+        
+    //     task.setOnSucceeded(e ->
+    //             displayAnime(task.getValue())
+    //     );
+
+    //     new Thread(task).start();
+
+    // }
+
+    private void displayAnime(List<Anime> animeList, HBox container) {
 
         for (Anime anime : animeList) {
             
@@ -59,7 +92,7 @@ public class HomeController {
 
                 controller.setAnimeData(anime.getTitle(), anime.getImageUrl(), anime.getScore());
 
-                topAnimeContainer.getChildren().add(card);
+                container.getChildren().add(card);
 
             } catch (IOException e) {
                 e.printStackTrace();

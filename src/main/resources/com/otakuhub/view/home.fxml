@@ -49,7 +49,11 @@
 
 
    <center>
-      <ScrollPane fitToWidth="true">
+      <ScrollPane fitToWidth="true" 
+                  pannable="true"
+                  vbarPolicy="NEVER"
+                  hbarPolicy="NEVER"
+                  prefHeight="600">
          <content>
             <VBox spacing="30" fillWidth="true" styleClass="main-vbox">
                <children>
