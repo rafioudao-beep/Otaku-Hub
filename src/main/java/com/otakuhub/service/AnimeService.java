@@ -65,7 +65,7 @@ public class AnimeService {
 
                 // int malId = obj.get("mal_id").getAsInt();
                 String title = obj.get("title").getAsString();
-                double score = obj.get("score").getAsDouble();
+                double score = obj.get("score").isJsonNull() ? 0.0 : obj.get("score").getAsDouble();
                 String image = obj
                         .get("images").getAsJsonObject()
                         .get("jpg").getAsJsonObject()
@@ -79,16 +79,16 @@ public class AnimeService {
 
     
     // Method to get anime by genre (Example: Action, Comedy, etc.)
-    public List<Anime> getAnimeByGenre(int genreId) throws IOException {
+    public List<Anime> getAnimeByGenre(String genreId) throws IOException {
 
-        return parseAnimeList(fetchData("anime?genre=" + genreId));
+        return parseAnimeList(fetchData("anime?genres=" + genreId + "&order_by=popularity&sort=asc"));
 
     }
 
     // Method to get reccomended anime 
     public List<Anime> getRecommendedAnime() throws IOException {
 
-        return parseAnimeList(fetchData("top/anime?order_by=members&sort=asc&min_score=7.5&max_episodes=35&sfw=true"));
+        return parseAnimeList(fetchData("top/anime?order_by=members&sort=asc&min_score=7.5&max_episodes=35&sfw=true&page=3"));
 
     }
 

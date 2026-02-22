@@ -51,7 +51,7 @@
    <center>
       <ScrollPane fitToWidth="true" 
                   pannable="true"
-                  vbarPolicy="NEVER"
+                  vbarPolicy="ALWAYS"
                   hbarPolicy="NEVER"
                   prefHeight="600">
          <content>
@@ -63,16 +63,21 @@
                         <Label text="Genres" styleClass="section-title"/>
                         <FlowPane hgap="30" vgap="15" styleClass="genre-flow">
                            <children>
-                              <Button text="Action"/>
-                              <Button text="Adventure"/>
-                              <Button text="Comedy"/>
-                              <Button text="Drama"/>
-                              <Button text="Romance"/>
-                              <Button text="Slice of Life"/>
-                              <Button text="Fantasy"/>
-                              <Button text="Psychological"/>
-                              <Button text="Sci-Fi"/>
-                              <Button text="Sports"/>
+                              <Button text="Action" userData="1" onAction="#handleGenreClick"/>
+                              <Button text="Adventure" userData="2" onAction="#handleGenreClick"/>
+                              <Button text="Comedy" userData="4" onAction="#handleGenreClick"/>
+                              <Button text="Drama" userData="8" onAction="#handleGenreClick"/>
+                              <Button text="Romance" userData="22" onAction="#handleGenreClick"/>
+                              <Button text="Slice of Life" userData="36" onAction="#handleGenreClick"/>
+                              <Button text="Fantasy" userData="10" onAction="#handleGenreClick"/>
+                              <Button text="Psychological" userData="40" onAction="#handleGenreClick"/>
+                              <Button text="Sci-Fi" userData="24" onAction="#handleGenreClick"/>
+                              <Button text="Sports" userData="30" onAction="#handleGenreClick"/>
+                              <Button text="Horror" userData="14" onAction="#handleGenreClick"/>
+                              <Button text="Music" userData="19" onAction="#handleGenreClick"/>
+                              <Button text="Ecchi" userData="9" onAction="#handleGenreClick"/>
+                              <Button text="Supernatural" userData="37" onAction="#handleGenreClick"/>
+                              <Button text="Mystery" userData="7" onAction="#handleGenreClick"/>
                            </children>
                         </FlowPane>
                      </children>
@@ -85,8 +90,12 @@
                         visible="false"
                         managed="false">
 
-                     <ScrollPane hbarPolicy="NEVER" fitToHeight="true">
-                           <HBox fx:id="genreAnimeContainer" spacing="15"/>
+                     <ScrollPane fitToHeight="true"
+                                 hbarPolicy="NEVER" 
+                                 vbarPolicy="NEVER"
+                                 pannable="true"
+                                 prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                           <HBox fx:id="genreAnimeContainer" spacing="20"/>
                      </ScrollPane>
 
                   </VBox>

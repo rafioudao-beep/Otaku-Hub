@@ -9,22 +9,29 @@ import java.io.IOException;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.event.ActionEvent;
 
 public class HomeController {
 
+    @FXML private VBox genreResultSection;
     @FXML private HBox genreAnimeContainer;
     @FXML private HBox newToAnimeContainer;
     @FXML private HBox trendingAnimeContainer;
     @FXML private HBox topAnimeContainer;
+
+    AnimeService animeService = new AnimeService();
+    private String currentGenre = null;
+
 
     public void initialize() {
 
         loadAnime(new Task<>() {
             @Override
             protected List<Anime> call() throws Exception {
-                return new AnimeService().getTopAnime();
+                return animeService.getTopAnime();
             }
         }, topAnimeContainer);
 
@@ -32,20 +39,54 @@ public class HomeController {
         loadAnime(new Task<>() {
             @Override
             protected List<Anime> call() throws Exception {
-                return new AnimeService().getTrendingAnime();
+                return animeService.getTrendingAnime();
             }
         }, trendingAnimeContainer);
 
         loadAnime(new Task<>() {
             @Override
             protected List<Anime> call() throws Exception {
-                return new AnimeService().getRecommendedAnime();
+                return animeService.getRecommendedAnime();
             }
         }, newToAnimeContainer);
 
     }
 
 
+    // Event handler for genre buttons
+    @FXML
+    private void handleGenreClick(ActionEvent event) {
+        
+            Button clickedButton = (Button) event.getSource();
+            String genreId = clickedButton.getUserData().toString();
+
+
+            // If the same genre is clicked again, hide the section
+            if (genreId.equals(currentGenre)) {
+                genreResultSection.setVisible(false);
+                genreResultSection.setManaged(false);
+                currentGenre = null;
+                return;
+            }
+
+            currentGenre = genreId;
+            
+            genreResultSection.setVisible(true);
+            genreResultSection.setManaged(true);
+
+            genreAnimeContainer.getChildren().clear(); 
+
+            loadAnime(new Task<>() {
+                @Override
+                protected List<Anime> call() throws Exception {
+                    return animeService.getAnimeByGenre(genreId);
+                }
+            }, genreAnimeContainer);
+
+    }
+
+
+    // Method to load and display anime
     private void loadAnime(Task<List<Anime>> task, HBox container) {
 
         task.setOnSucceeded(e -> displayAnime(task.getValue(), container));
@@ -55,27 +96,8 @@ public class HomeController {
         new Thread(task).start();
     }
 
-    // private void loadTopAnime() {
 
-    //     Task<List<Anime>> task = new Task<>() {
-    //         @Override
-    //         protected List<Anime> call() throws Exception {
-    //             return new AnimeService().getTopAnime();
-    //         }  
-    //     };
-
-    //     task.setOnFailed(e -> {
-    //             task.getException().printStackTrace();
-    //         });
-        
-    //     task.setOnSucceeded(e ->
-    //             displayAnime(task.getValue())
-    //     );
-
-    //     new Thread(task).start();
-
-    // }
-
+    // Method to display anime in the UI
     private void displayAnime(List<Anime> animeList, HBox container) {
 
         for (Anime anime : animeList) {
