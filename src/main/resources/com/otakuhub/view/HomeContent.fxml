@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+ <?import javafx.scene.control.Button?>
+ <?import javafx.scene.control.Label?>
+ <?import javafx.scene.control.ScrollPane?>
+ <?import javafx.scene.layout.HBox?>
+ <?import javafx.scene.layout.VBox?>
+ <?import javafx.scene.layout.FlowPane?>
+ 
+ <ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+             fx:controller="com.otakuhub.controller.HomeController"
+             fitToWidth="true"
+             pannable="true"
+             vbarPolicy="ALWAYS"
+             hbarPolicy="NEVER"
+             prefHeight="600">
+         <content>
+            <VBox spacing="30" fillWidth="true" styleClass="main-vbox">
+               <children>
+
+                  <VBox spacing="10" styleClass="genre-section">
+                     <children>
+                        <Label text="Genres" styleClass="section-title"/>
+                        <FlowPane hgap="30" vgap="15" styleClass="genre-flow">
+                           <children>
+                              <Button text="Action" userData="1" onAction="#handleGenreClick"/>
+                              <Button text="Adventure" userData="2" onAction="#handleGenreClick"/>
+                              <Button text="Comedy" userData="4" onAction="#handleGenreClick"/>
+                              <Button text="Drama" userData="8" onAction="#handleGenreClick"/>
+                              <Button text="Romance" userData="22" onAction="#handleGenreClick"/>
+                              <Button text="Slice of Life" userData="36" onAction="#handleGenreClick"/>
+                              <Button text="Fantasy" userData="10" onAction="#handleGenreClick"/>
+                              <Button text="Psychological" userData="40" onAction="#handleGenreClick"/>
+                              <Button text="Sci-Fi" userData="24" onAction="#handleGenreClick"/>
+                              <Button text="Sports" userData="30" onAction="#handleGenreClick"/>
+                              <Button text="Horror" userData="14" onAction="#handleGenreClick"/>
+                              <Button text="Music" userData="19" onAction="#handleGenreClick"/>
+                              <Button text="Ecchi" userData="9" onAction="#handleGenreClick"/>
+                              <Button text="Supernatural" userData="37" onAction="#handleGenreClick"/>
+                              <Button text="Mystery" userData="7" onAction="#handleGenreClick"/>
+                           </children>
+                        </FlowPane>
+                     </children>
+                  </VBox>
+
+
+                  <!-- Section for genre choice (hidden by default) -->
+                  <VBox fx:id="genreResultSection"
+                        spacing="10"
+                        visible="false"
+                        managed="false">
+
+                     <ScrollPane fitToHeight="true"
+                                 hbarPolicy="NEVER" 
+                                 vbarPolicy="NEVER"
+                                 pannable="true"
+                                 prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                           <HBox fx:id="genreAnimeContainer" spacing="20"/>
+                     </ScrollPane>
+
+                  </VBox>
+                  
+
+                  <!-- Section 2 -->
+                  <VBox spacing="10">
+                     <children>
+
+                        <Label text="New to Anime?" />
+
+                        <ScrollPane fitToHeight="true" 
+                                    hbarPolicy="NEVER"
+                                    vbarPolicy="NEVER"
+                                    pannable="true"
+                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                           <content>
+                              <HBox fx:id="newToAnimeContainer" spacing="20"/>
+                           </content>
+                        </ScrollPane>
+
+                     </children>
+                  </VBox>
+
+
+                  <!-- Section 3 : section for trending anime -->
+                  <VBox spacing="10">
+                     <children>
+
+                        <Label text="Trending"/>
+
+                        <ScrollPane fitToHeight="true"
+                                    vbarPolicy="NEVER" 
+                                    hbarPolicy="NEVER"
+                                    pannable="true"
+                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                           <content>
+                              <HBox fx:id="trendingAnimeContainer" spacing="20"/>
+                           </content>
+                        </ScrollPane>
+
+                     </children>
+                  </VBox>
+
+
+                  <!-- Section 4 : section for classics -->
+                  <VBox spacing="10">
+                     <children>
+
+                        <Label text=" Classics" />
+
+                        <ScrollPane fitToHeight="true"
+                                    pannable="true" 
+                                    hbarPolicy="NEVER"
+                                    vbarPolicy="NEVER"
+                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                           <content>
+                              <HBox fx:id="topAnimeContainer" spacing="20"/>
+                           </content>
+                        </ScrollPane>
+
+                     </children>
+                  </VBox>
+
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>

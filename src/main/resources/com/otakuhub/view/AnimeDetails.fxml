@@ -7,68 +7,79 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ScrollPane?>
 
+<ScrollPane xmlns="http://javafx.com/javafx/25" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fitToWidth="true"
+            pannable="true"
+            vbarPolicy="ALWAYS"
+            hbarPolicy="NEVER"
+            prefHeight="600">
+   <content>
+   
+        <VBox >
+        <children>
 
-<VBox xmlns="http://javafx.com/javafx/25" 
-      xmlns:fx="http://javafx.com/fxml/1">
-   <children>
+            <Button text="Back" />
 
-      <Button text="Back" />
+            <HBox spacing="30" >
+                <children>
 
-      <HBox spacing="30" >
-         <children>
+                    <!-- Anime image -->
+                    <VBox>
+                    <children>
+                        <ImageView fitHeight="150.0" 
+                                    fitWidth="200.0" 
+                                    pickOnBounds="true" 
+                                    preserveRatio="false" />
+                    </children>
+                    </VBox>
 
-            <!-- Anime image -->
-            <VBox>
-               <children>
-                  <ImageView fitHeight="150.0" 
-                             fitWidth="200.0" 
-                             pickOnBounds="true" 
-                             preserveRatio="false" />
-               </children>
+                    <!-- Details -->
+                    <VBox >
+                    <children>
+                        <BorderPane>
+
+                            <top>
+                                <Label text="title" BorderPane.alignment="CENTER" />
+                            </top>
+
+                            <left>
+                                <VBox spacing="10" BorderPane.alignment="CENTER">
+                                <children>
+                                    <Label text="Score :" />
+                                    <Label text="Type :" />
+                                    <Label text="Status :" />
+                                    <Label text="Studios :" />
+                                    <Label text="Seasons :" />
+                                    <Label text="Episodes :" />
+                                    <Label text="Year :" />
+                                    <Label text="Genres :" />
+                                </children>
+                                </VBox>
+                            </left>
+
+                            <right>
+                                <VBox BorderPane.alignment="CENTER" />
+                            </right>
+
+                        </BorderPane>
+                    </children>
+                    </VBox>
+                </children>
+            </HBox>
+
+            <!-- Synopsis -->
+            <VBox spacing="10" >
+                <children>
+                    <Label text="Synopsis" />
+                    <TextArea editable="false" wrapText="true" />
+                </children>
             </VBox>
 
-            <!-- Details -->
-            <VBox >
-               <children>
-                  <BorderPane>
+        </children>
+        </VBox>
 
-                     <top>
-                        <Label text="title" BorderPane.alignment="CENTER" />
-                     </top>
-
-                     <left>
-                        <VBox spacing="10" BorderPane.alignment="CENTER">
-                           <children>
-                              <Label text="Score :" />
-                              <Label text="Type :" />
-                              <Label text="Status :" />
-                              <Label text="Studios :" />
-                              <Label text="Seasons :" />
-                              <Label text="Episodes :" />
-                              <Label text="Year :" />
-                              <Label text="Genres :" />
-                           </children>
-                        </VBox>
-                     </left>
-
-                     <right>
-                        <VBox BorderPane.alignment="CENTER" />
-                     </right>
-
-                  </BorderPane>
-               </children>
-            </VBox>
-         </children>
-      </HBox>
-
-      <!-- Synopsis -->
-      <VBox spacing="10" >
-         <children>
-            <Label text="Synopsis" />
-            <TextArea editable="false" wrapText="true" />
-         </children>
-      </VBox>
-      
-   </children>
-</VBox>
+    </content>
+</ScrollPane>
