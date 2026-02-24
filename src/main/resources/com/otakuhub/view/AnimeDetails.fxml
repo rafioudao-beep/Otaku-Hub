@@ -11,6 +11,7 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/25" 
             xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.otakuhub.controller.AnimeDetailsController"
             fitToWidth="true"
             pannable="true"
             vbarPolicy="ALWAYS"
@@ -18,10 +19,10 @@
             prefHeight="600">
    <content>
    
-        <VBox >
+        <VBox spacing="20">
         <children>
 
-            <Button text="Back" />
+            <Button fx:id="backButton" onAction="#backToHome" text="Back" />
 
             <HBox spacing="30" >
                 <children>
@@ -29,20 +30,21 @@
                     <!-- Anime image -->
                     <VBox>
                     <children>
-                        <ImageView fitHeight="150.0" 
-                                    fitWidth="200.0" 
+                        <ImageView  fx:id="animeView"
+                                    fitHeight="150" 
+                                    fitWidth="200" 
                                     pickOnBounds="true" 
                                     preserveRatio="false" />
                     </children>
                     </VBox>
 
                     <!-- Details -->
-                    <VBox >
+                    <VBox>
                     <children>
                         <BorderPane>
 
                             <top>
-                                <Label text="title" BorderPane.alignment="CENTER" />
+                                <Label fx:id="animeTitleLabel" BorderPane.alignment="CENTER" />
                             </top>
 
                             <left>
@@ -51,17 +53,26 @@
                                     <Label text="Score :" />
                                     <Label text="Type :" />
                                     <Label text="Status :" />
-                                    <Label text="Studios :" />
-                                    <Label text="Seasons :" />
-                                    <Label text="Episodes :" />
                                     <Label text="Year :" />
+                                    <Label text="Episodes :" />
+                                    <Label text="Studios :" />
                                     <Label text="Genres :" />
                                 </children>
                                 </VBox>
                             </left>
 
                             <right>
-                                <VBox BorderPane.alignment="CENTER" />
+                                <VBox spacing="10" BorderPane.alignment="CENTER">
+                                <children>
+                                    <Label fx:id="scoreLabel" />
+                                    <Label fx:id="typeLabel" />
+                                    <Label fx:id="statusLabel" />
+                                    <Label fx:id="yearLabel" />
+                                    <Label fx:id="episodesLabel" />
+                                    <Label fx:id="studiosLabel" />
+                                    <Label fx:id="genresLabel" />
+                                </children>
+                                </VBox>
                             </right>
 
                         </BorderPane>
@@ -74,7 +85,7 @@
             <VBox spacing="10" >
                 <children>
                     <Label text="Synopsis" />
-                    <TextArea editable="false" wrapText="true" />
+                    <TextArea  fx:id="synopsisArea" editable="false" wrapText="true" />
                 </children>
             </VBox>
 

@@ -23,32 +23,32 @@ public class AnimeService {
     // Helper method to fetch data from the API
     private JsonArray fetchData(String endpoint) throws IOException {
 
-    Request request = new Request.Builder()
-            .url(BASE_URL + endpoint)
-            .build();
+        Request request = new Request.Builder()
+                .url(BASE_URL + endpoint)
+                .build();
 
 
-    try (Response response = client.newCall(request).execute()) {
+        try (Response response = client.newCall(request).execute()) {
 
-        if (!response.isSuccessful()) {
-                throw new IOException("HTTP error: " + response);
+            if (!response.isSuccessful()) {
+                    throw new IOException("HTTP error: " + response);
+                }
+
+            // Get the response body
+            ResponseBody body = response.body();
+
+            if (body == null) {
+                throw new IOException("Empty response body");
             }
 
-        // Get the response body
-        ResponseBody body = response.body();
+            String json = body.string();
 
-        if (body == null) {
-            throw new IOException("Empty response body");
-        }
+            // Parse the JSON response
+            JsonObject root = JsonParser.parseString(json).getAsJsonObject();
 
-        String json = body.string();
+            JsonArray data = root.getAsJsonArray("data");
 
-        // Parse the JSON response
-        JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-
-        JsonArray data = root.getAsJsonArray("data");
-
-        return data;
+            return data;
 
         }
 
@@ -63,7 +63,7 @@ public class AnimeService {
 
                 JsonObject obj = element.getAsJsonObject();
 
-                // int malId = obj.get("mal_id").getAsInt();
+                int id = obj.get("mal_id").getAsInt();
                 String title = obj.get("title").getAsString();
                 double score = obj.get("score").isJsonNull() ? 0.0 : obj.get("score").getAsDouble();
                 String image = obj
@@ -71,7 +71,7 @@ public class AnimeService {
                         .get("jpg").getAsJsonObject()
                         .get("image_url").getAsString();
                 
-                animeList.add(new Anime(title, image, score));
+                animeList.add(new Anime(id, title, image, score));
             }
 
         return animeList;
@@ -108,9 +108,52 @@ public class AnimeService {
     }
 
 
+    public Anime getAnimeDetails(int id) throws IOException {
 
+        Request request = new Request.Builder()
+            .url(BASE_URL + "anime/" + id)
+            .build();
 
+        try (Response response = client.newCall(request).execute()) {
+            if (!response.isSuccessful()) {
+                throw new IOException("HTTP error: " + response);
+            }
 
+            ResponseBody body = response.body();
+            if (body == null) throw new IOException("Empty response body");
+
+            String json = body.string();
+            JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+            JsonObject obj = root.getAsJsonObject("data");
+
+            String title = obj.get("title").getAsString();
+            double score = obj.get("score").isJsonNull() ? 0.0 : obj.get("score").getAsDouble();
+            String image = obj
+                    .get("images").getAsJsonObject()
+                    .get("jpg").getAsJsonObject()
+                    .get("image_url").getAsString();
+
+            String type = obj.get("type").isJsonNull() ? "Unknown" : obj.get("type").getAsString();
+            String status = obj.get("status").isJsonNull() ? "Unknown" : obj.get("status").getAsString();
+            int episodes = obj.get("episodes").isJsonNull() ? 0 : obj.get("episodes").getAsInt();
+            String year = obj.get("year").isJsonNull() ? "Unknown" : obj.get("year").getAsString();
+            String synopsis = obj.get("synopsis").isJsonNull() ? "" : obj.get("synopsis").getAsString();
+
+            List<String> studios = new ArrayList<>();
+            for (JsonElement s : obj.getAsJsonArray("studios")) {
+                studios.add(s.getAsJsonObject().get("name").getAsString());
+            }
+
+            List<String> genres = new ArrayList<>();
+            for (JsonElement g : obj.getAsJsonArray("genres")) {
+                genres.add(g.getAsJsonObject().get("name").getAsString());
+            }
+
+            return new Anime(id, title, image, score, type, status, studios, episodes, year, genres, synopsis);
+
+        }
+    
+    }
     
 }
     

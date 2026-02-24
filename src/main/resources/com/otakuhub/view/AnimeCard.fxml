@@ -8,6 +8,7 @@
 
 <VBox fx:id="animeCard" 
       fx:controller="com.otakuhub.controller.AnimeCardController"
+      onMouseClicked="#showAnimeDetails"
       xmlns="http://javafx.com/javafx/25" 
       xmlns:fx="http://javafx.com/fxml/1"
       spacing="5">

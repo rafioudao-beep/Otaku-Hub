@@ -14,7 +14,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.event.ActionEvent;
 
-public class HomeController {
+public class HomeContentController {
 
     @FXML private VBox genreResultSection;
     @FXML private HBox genreAnimeContainer;
@@ -25,6 +25,11 @@ public class HomeController {
     AnimeService animeService = new AnimeService();
     private String currentGenre = null;
 
+    private HomeController homeController;
+
+    public void setHomeController(HomeController homeController) {
+        this.homeController = homeController;
+    }
 
     public void initialize() {
 
@@ -112,7 +117,8 @@ public class HomeController {
                 VBox card = loader.load();
                 AnimeCardController controller = loader.getController();
 
-                controller.setAnimeData(anime.getTitle(), anime.getImageUrl(), anime.getScore());
+                controller.setHomeController(homeController);
+                controller.setAnimeData(anime, homeController);
 
                 container.getChildren().add(card);
 
