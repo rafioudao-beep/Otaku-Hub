@@ -3,7 +3,6 @@ package com.otakuhub.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.event.ActionEvent;
@@ -25,7 +24,7 @@ public class AnimeDetailsController {
     @FXML private Label episodesLabel;
     @FXML private Label yearLabel;
     @FXML private Label genresLabel;
-    @FXML private TextArea synopsisArea;
+    @FXML private Label synopsisArea;
 
     private AnimeService animeService = new AnimeService();
     private HomeController homeController;

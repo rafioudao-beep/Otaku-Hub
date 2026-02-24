@@ -2,7 +2,6 @@
 
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
@@ -85,7 +84,7 @@
             <VBox spacing="10" >
                 <children>
                     <Label text="Synopsis" />
-                    <TextArea  fx:id="synopsisArea" editable="false" wrapText="true" />
+                    <Label fx:id="synopsisArea" maxWidth="800" wrapText="true" />
                 </children>
             </VBox>
 
