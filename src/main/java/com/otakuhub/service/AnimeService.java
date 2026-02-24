@@ -131,7 +131,7 @@ public class AnimeService {
             String image = obj
                     .get("images").getAsJsonObject()
                     .get("jpg").getAsJsonObject()
-                    .get("image_url").getAsString();
+                    .get("large_image_url").getAsString();
 
             String type = obj.get("type").isJsonNull() ? "Unknown" : obj.get("type").getAsString();
             String status = obj.get("status").isJsonNull() ? "Unknown" : obj.get("status").getAsString();

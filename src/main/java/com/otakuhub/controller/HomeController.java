@@ -10,53 +10,41 @@ import javafx.fxml.FXMLLoader;
 
 public class HomeController {
 
+    private Parent homeContentView;
+
     @FXML private StackPane stackContainer;
 
     public void initialize() {
+        loadHomeContent();
         showHomeContent();
     }
 
 
-    // Method to load and display the HomeContent view
-    public void showHomeContent() {
-        
+    public void loadHomeContent() {
         try {
             FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/com/otakuhub/view/HomeContent.fxml"));
 
-            Parent view = loader.load();
+            homeContentView = loader.load();
 
             HomeContentController controller = loader.getController();
             controller.setHomeController(this);
-
-            stackContainer.getChildren().setAll(view);
         } 
         catch (IOException e) {
             e.printStackTrace();
         }
+    }
 
+    // Method to display the HomeContent view
+    public void showHomeContent() {
+            stackContainer.getChildren().setAll(homeContentView);
     }
 
 
+    // Getter for stackContainer to allow other controllers to switch views
     public StackPane getStackContainer() {
         return stackContainer;
     }
 
-    
-
-    // public void showAnimeDetails(Anime anime) {
-
-    //     FXMLLoader loader = new FXMLLoader(
-    //         getClass().getResource("/com/otakuhub/view/AnimeDetails.fxml"));
-
-    //     Parent view = loader.load();
-
-    //     AnimeDetailsController controller = loader.getController();
-    //     controller.setAnime(anime);
-    //     controller.setHomeController(this);
-
-    //     stackContainer.getChildren().setAll(view);
-
-    // }
     
 }

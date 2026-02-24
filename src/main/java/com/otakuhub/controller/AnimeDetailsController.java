@@ -11,6 +11,7 @@ import javafx.concurrent.Task;
 
 import com.otakuhub.model.Anime;
 import com.otakuhub.service.AnimeService;
+import static com.otakuhub.util.ApiDataCleaner.cleanSynopsis;
 
 public class AnimeDetailsController {
 
@@ -65,7 +66,7 @@ public class AnimeDetailsController {
         episodesLabel.setText(String.valueOf(anime.getEpisodes()));
         yearLabel.setText(anime.getYear());
         genresLabel.setText(String.join(", ", anime.getGenres()));
-        synopsisArea.setText(anime.getSynopsis());
+        synopsisArea.setText(cleanSynopsis(anime.getSynopsis()));
     }
 
 

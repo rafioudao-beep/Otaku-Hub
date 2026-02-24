@@ -31,8 +31,8 @@
                     <VBox>
                     <children>
                         <ImageView  fx:id="animeView"
-                                    fitHeight="150" 
-                                    fitWidth="200" 
+                                    fitHeight="400" 
+                                    fitWidth="250" 
                                     pickOnBounds="true" 
                                     preserveRatio="false" />
                     </children>

@@ -29,12 +29,6 @@ public class AnimeCardController {
     }
 
 
-    // public void setAnimeData(String title, String imageUrl, double score) {
-    //     titleLabel.setText(title);
-    //     scoreLabel.setText("⭐ " + String.valueOf(score));
-    //     imageView.setImage(new Image(imageUrl, true));
-    // }
-
     public void setAnimeData(Anime anime, HomeController homeController) {
         this.anime = anime;
         this.homeController = homeController;
