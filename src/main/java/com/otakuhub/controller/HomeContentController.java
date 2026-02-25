@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.otakuhub.model.Anime;
 import com.otakuhub.service.AnimeService;
+import static com.otakuhub.util.SkeletonLoader.createSkeletonCard;
 
 import java.io.IOException;
 import javafx.concurrent.Task;
@@ -13,6 +14,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.event.ActionEvent;
+
 
 public class HomeContentController {
 
@@ -70,6 +72,7 @@ public class HomeContentController {
             if (genreId.equals(currentGenre)) {
                 genreResultSection.setVisible(false);
                 genreResultSection.setManaged(false);
+                genreAnimeContainer.getChildren().clear();
                 currentGenre = null;
                 return;
             }
@@ -79,14 +82,16 @@ public class HomeContentController {
             genreResultSection.setVisible(true);
             genreResultSection.setManaged(true);
 
-            genreAnimeContainer.getChildren().clear(); 
+                
+            genreAnimeContainer.getChildren().clear();
 
+                
             loadAnime(new Task<>() {
                 @Override
                 protected List<Anime> call() throws Exception {
                     return animeService.getAnimeByGenre(genreId);
                 }
-            }, genreAnimeContainer);
+            }, genreAnimeContainer); 
 
     }
 
@@ -94,11 +99,23 @@ public class HomeContentController {
     // Method to load and display anime
     private void loadAnime(Task<List<Anime>> task, HBox container) {
 
-        task.setOnSucceeded(e -> displayAnime(task.getValue(), container));
+        // Show skeleton loaders before loading
+        container.getChildren().clear();
+
+        for (int i = 0; i < 6; i++) {
+            container.getChildren().add(createSkeletonCard());
+        }
+   
+        task.setOnSucceeded(e -> { 
+            // Clear skeletons and display anime cards 
+            container.getChildren().clear(); 
+            displayAnime(task.getValue(), container); 
+        });
 
         task.setOnFailed(e -> task.getException().printStackTrace());
 
         new Thread(task).start();
+
     }
 
 

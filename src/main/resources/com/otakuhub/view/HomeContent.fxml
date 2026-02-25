@@ -55,7 +55,9 @@
                                  vbarPolicy="NEVER"
                                  pannable="true"
                                  prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
-                           <HBox fx:id="genreAnimeContainer" spacing="20"/>
+                  
+                              <HBox fx:id="genreAnimeContainer" spacing="20"/>
+
                      </ScrollPane>
 
                   </VBox>
