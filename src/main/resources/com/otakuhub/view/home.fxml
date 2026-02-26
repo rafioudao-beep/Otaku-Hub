@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <BorderPane maxHeight="-Infinity" 
             maxWidth="-Infinity" 
@@ -28,18 +29,55 @@
          </padding>
 
          <children>
-         
-            <Label text="OtakuHub" />
-            <Region HBox.hgrow="ALWAYS"/>
-            <TextField promptText="Search" prefWidth="200" styleClass="search-field"/>
-
-            <HBox spacing="10" alignment="CENTER">
+            <HBox alignment="CENTER">
                <children>
-                  <Button text="Home" />
-                  <Button text="Movies" />
-                  <Button text="News" />
-                  <Button text="Login" />
+                  <Label text="Otaku" styleClass="logo1"/>
+                  <Label text="Hub" styleClass="logo2"/>
                </children>
+            </HBox>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox spacing="15" alignment="CENTER">
+               <StackPane>
+                  <TextField  prefWidth="300"
+                              promptText="Search anime..."
+                              styleClass="search-field"/>
+
+                  <FontIcon iconLiteral="fas-search"
+                           styleClass="search-icon"
+                           mouseTransparent="true"
+                           StackPane.alignment="CENTER_LEFT"/>
+
+               </StackPane>
+
+               <HBox spacing="16" alignment="CENTER">
+                  <children>
+                     <Button text="Home">
+                        <graphic>
+                           <FontIcon iconLiteral="fas-home" styleClass="icon"/>
+                        </graphic>
+                     </Button>
+
+                     <Button text="Movies">
+                        <graphic>
+                           <FontIcon iconLiteral="fas-film" styleClass="icon"/>
+                        </graphic>
+                     </Button>
+
+                     <Button text="News">
+                        <graphic>
+                           <FontIcon iconLiteral="fas-newspaper" styleClass="icon"/>
+                        </graphic>
+                     </Button>
+
+                     <Button text="Login">
+                        <graphic>
+                           <FontIcon iconLiteral="fas-user-circle" styleClass="icon"/>
+                        </graphic>
+                     </Button>
+                  </children>
+               </HBox>
             </HBox>
 
          </children>

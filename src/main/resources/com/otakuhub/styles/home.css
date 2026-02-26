@@ -4,15 +4,64 @@
 
 .label {
     -fx-text-fill: white;
+    -fx-font-family: "Open Sans", sans-serif;
 }
 
+/* .top-bar */
+
 .top-bar{
-    -fx-background-color:  #343434;
+    -fx-background-color:  #1a1a1a;
     
+}
+
+.logo1{
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.logo2{
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #afe607;
+}
+
+.top-bar .button{
+    -fx-background-color: transparent;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 5 10;
+}
+
+.icon{
+    -fx-icon-color: white;
+    -fx-icon-size: 20px;
+}
+
+.top-bar .button:hover {
+    -fx-cursor: hand;
+}
+
+.top-bar .button:hover .icon{
+    -fx-icon-color: #afe607;
+    -fx-cursor: hand;
 }
 
 .search-field {
-    
+    -fx-background-color: #2a2a2a;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-padding: 5 0 5 40; 
+    -fx-prompt-text-fill: #aaaaaa;
+    -fx-font-size: 16px;
+    -fx-font-style: italic;
+}
+
+.search-icon {
+    -fx-icon-color: #aaaaaa;
+    -fx-icon-size: 16;
+    -fx-translate-x: 10;
 }
 
 .section-title {
