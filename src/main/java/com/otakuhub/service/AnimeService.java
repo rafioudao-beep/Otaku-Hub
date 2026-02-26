@@ -15,10 +15,14 @@ import okhttp3.ResponseBody;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 public class AnimeService {
 
     private static final OkHttpClient client = new OkHttpClient();
     private static final String BASE_URL = "https://api.jikan.moe/v4/";
+
+    private final Map<Integer, Anime> animeDetailsCache = new HashMap<>();
 
     // Helper method to fetch data from the API
     private JsonArray fetchData(String endpoint) throws IOException {
@@ -108,8 +112,15 @@ public class AnimeService {
     }
 
 
+    // Method to get anime details by ID
     public Anime getAnimeDetails(int id) throws IOException {
 
+        // Check cache first
+        if (animeDetailsCache.containsKey(id)) {
+            return animeDetailsCache.get(id);
+        }
+
+        // If not in cache, fetch from API and cache it
         Request request = new Request.Builder()
             .url(BASE_URL + "anime/" + id)
             .build();
@@ -149,7 +160,10 @@ public class AnimeService {
                 genres.add(g.getAsJsonObject().get("name").getAsString());
             }
 
-            return new Anime(id, title, image, score, type, status, studios, episodes, year, genres, synopsis);
+            Anime details = new Anime(id, title, image, score, type, status, studios, episodes, year, genres, synopsis);
+            animeDetailsCache.put(id, details);
+            
+            return details;
 
         }
     

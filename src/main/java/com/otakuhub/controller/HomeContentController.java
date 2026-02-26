@@ -1,6 +1,8 @@
 package com.otakuhub.controller;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.otakuhub.model.Anime;
 import com.otakuhub.service.AnimeService;
@@ -26,6 +28,8 @@ public class HomeContentController {
 
     AnimeService animeService = new AnimeService();
     private String currentGenre = null;
+
+    private final Map<String, List<Anime>> genreCache = new HashMap<>(); 
 
     private HomeController homeController;
 
@@ -78,20 +82,29 @@ public class HomeContentController {
             }
 
             currentGenre = genreId;
+
+            genreAnimeContainer.getChildren().clear();
             
             genreResultSection.setVisible(true);
             genreResultSection.setManaged(true);
 
-                
-            genreAnimeContainer.getChildren().clear();
+            
 
-                
-            loadAnime(new Task<>() {
-                @Override
-                protected List<Anime> call() throws Exception {
-                    return animeService.getAnimeByGenre(genreId);
-                }
-            }, genreAnimeContainer); 
+            // Check if the genre is already cached
+            if (genreCache.containsKey(genreId)) {
+                displayAnime(genreCache.get(genreId), genreAnimeContainer);
+            }
+            // if not, load from service and cache it
+            else {
+                loadAnime(new Task<>() {
+                    @Override
+                    protected List<Anime> call() throws Exception {
+                        List<Anime> list = animeService.getAnimeByGenre(genreId);
+                        genreCache.put(genreId, list);
+                        return list;
+                    }
+                }, genreAnimeContainer); 
+            }
 
     }
 
