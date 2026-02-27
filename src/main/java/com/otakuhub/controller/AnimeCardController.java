@@ -2,6 +2,7 @@ package com.otakuhub.controller;
 
 import java.io.IOException;
 
+
 import com.otakuhub.model.Anime;
 
 import javafx.fxml.FXML;
@@ -34,7 +35,7 @@ public class AnimeCardController {
         this.homeController = homeController;
 
         titleLabel.setText(anime.getTitle());
-        scoreLabel.setText("⭐ " + anime.getScore());
+        scoreLabel.setText(String.valueOf(anime.getScore()));
         imageView.setImage(new Image(anime.getImageUrl(), true));
     }
 

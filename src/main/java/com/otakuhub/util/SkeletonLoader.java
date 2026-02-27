@@ -17,7 +17,6 @@ public class SkeletonLoader {
         title.getStyleClass().add("skeleton");
 
         VBox card = new VBox(5, image, title);
-        card.getStyleClass().add("anime-card");
 
         return card;
     }
