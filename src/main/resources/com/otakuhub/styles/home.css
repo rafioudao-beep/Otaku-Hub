@@ -147,13 +147,16 @@
     -fx-text-fill: white;
 }
 
-.anime-image:hover {
+.anime-card:hover {
+    -fx-scale-x: 1.01;
+    -fx-scale-y: 1.01;
     -fx-cursor: hand;
 }
-
-
 
 .skeleton {
     -fx-background-color: #2a2a2a;
     -fx-background-radius: 8;
 }
+
+
+/* Anime details */

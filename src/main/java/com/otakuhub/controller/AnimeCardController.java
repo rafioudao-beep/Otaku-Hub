@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
@@ -25,10 +26,34 @@ public class AnimeCardController {
     private HomeController homeController;
     private Anime anime;
 
+
+    private final ColorAdjust colorAdjust = new ColorAdjust();
+
+    @FXML
+    public void initialize() {
+
+        colorAdjust.setBrightness(-0.10);
+        imageView.setEffect(colorAdjust);
+
+        // hover on
+        imageContainer.setOnMouseEntered(e -> {
+            colorAdjust.setBrightness(0.10);
+            colorAdjust.setContrast(0.1);
+        });
+
+        // hover off
+        imageContainer.setOnMouseExited(e -> {
+            colorAdjust.setBrightness(-0.10);
+            colorAdjust.setContrast(0);
+        });
+    }
+
+
     public void setHomeController(HomeController homeController) {
         this.homeController = homeController;
     }
 
+    
 
     public void setAnimeData(Anime anime, HomeController homeController) {
         this.anime = anime;
@@ -61,5 +86,6 @@ public class AnimeCardController {
         }
 
     }
+
 
 }

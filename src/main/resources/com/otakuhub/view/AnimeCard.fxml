@@ -15,7 +15,7 @@
       spacing="5">
    <children>
 
-      <StackPane fx:id="imageContainer" styleClass="image-container">
+      <StackPane fx:id="imageContainer" styleClass="anime-card">
          <clip>
             <Rectangle width="180" height="250" arcWidth="16" arcHeight="16"/>
          </clip>
