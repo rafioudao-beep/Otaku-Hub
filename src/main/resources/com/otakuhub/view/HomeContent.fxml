@@ -162,6 +162,24 @@
                      </children>
                   </VBox>
 
+
+                  <!-- footer -->
+                  <HBox spacing="90" styleClass="footer">
+
+                     <VBox spacing="40" styleClass="">
+                        <Label text="OtakuHub is an anime discovery platform powered by the Jikan API.&#10;Explore trending, top-rated and seasonal anime."/>
+
+                        <Label text="© 2026 OtakuHub - All rights reserved"/>
+                     </VBox>
+
+                     <HBox spacing="55" styleClass="contact" alignment="center">
+                        <FontIcon iconLiteral="fab-github" styleClass="footer-icon"/>
+                        <FontIcon iconLiteral="fab-linkedin" styleClass="footer-icon"/>
+                        <FontIcon iconLiteral="fas-envelope" styleClass="footer-icon"/>
+                     </HBox>
+
+                  </HBox>
+
                </children>
             </VBox>
          </content>

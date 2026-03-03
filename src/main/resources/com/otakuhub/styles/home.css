@@ -99,7 +99,7 @@
     -fx-border-color: #afe607;
     -fx-text-fill: #afe607;
     -fx-border-radius: 20;
-    -fx-border-width: 2;
+    -fx-border-width: 1.5;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-padding: 5 25;
@@ -113,7 +113,13 @@
     -fx-cursor: hand;
 }
 
-/* active button */
+.genre-flow .button.active {
+    -fx-background-color: #afe607;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-text-fill: #0e0e0e;
+    -fx-cursor: hand;
+}
 
 
 .section-icon {
@@ -223,4 +229,27 @@
 
 .synopsis-container{
     -fx-padding: 10 25;
+}
+
+
+/* footer */
+
+.footer{
+    -fx-padding: 100 0 0 100;
+    -fx-pref-height: 280;
+}
+
+.footer-icon {
+    -fx-icon-color: #afe607;
+    -fx-icon-size: 35;
+    -fx-cursor: hand;
+}
+
+.footer .label {
+    -fx-font-size: 16px;
+    -fx-text-fill: white;
+}
+
+.contact{
+    -fx-padding: -45 0 0 0;
 }

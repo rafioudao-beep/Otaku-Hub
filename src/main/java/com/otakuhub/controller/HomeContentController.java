@@ -21,13 +21,13 @@ import javafx.event.ActionEvent;
 public class HomeContentController {
 
     @FXML private VBox genreResultSection;
-    @FXML private HBox genreAnimeContainer;
+    @FXML private HBox genreAnimeContainer;  
     @FXML private HBox newToAnimeContainer;
     @FXML private HBox trendingAnimeContainer;
     @FXML private HBox topAnimeContainer;
 
     AnimeService animeService = new AnimeService();
-    private String currentGenre = null;
+    private Button currentGenreButton = null;
 
     private final Map<String, List<Anime>> genreCache = new HashMap<>(); 
 
@@ -73,15 +73,25 @@ public class HomeContentController {
 
 
             // If the same genre is clicked again, hide the section
-            if (genreId.equals(currentGenre)) {
+            if (clickedButton == currentGenreButton) {
+
+                clickedButton.getStyleClass().remove("active");
+
                 genreResultSection.setVisible(false);
                 genreResultSection.setManaged(false);
                 genreAnimeContainer.getChildren().clear();
-                currentGenre = null;
+
+                currentGenreButton = null;
                 return;
             }
 
-            currentGenre = genreId;
+
+            if (currentGenreButton != null) {
+                currentGenreButton.getStyleClass().remove("active");
+            }
+
+            clickedButton.getStyleClass().add("active");
+            currentGenreButton = clickedButton;
 
             genreAnimeContainer.getChildren().clear();
             
