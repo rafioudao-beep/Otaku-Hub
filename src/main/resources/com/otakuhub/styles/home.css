@@ -160,3 +160,67 @@
 
 
 /* Anime details */
+
+.details-container {
+    -fx-padding: 18 15;
+}
+
+.back-icon {
+    -fx-icon-color: #afe607;
+}
+
+.back-btn:hover .back-icon {
+    -fx-icon-color: #0e0e0e;
+}
+
+.back-btn{
+    -fx-background-color: transparent;
+    -fx-border-color: #afe607;
+    -fx-border-radius: 4;
+    /* -fx-border-width: 2; */
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 18;
+    -fx-text-fill: #afe607;
+    -fx-cursor: hand;
+}
+
+.back-btn:hover {
+    -fx-background-color: #afe607;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-text-fill: #0e0e0e;
+    -fx-cursor: hand;
+}
+
+.data-container {
+    -fx-padding: 20 100;
+}
+
+.top-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.left-label{
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.right-label{
+    -fx-font-size: 16px;;
+}
+
+.synopsis-label {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.synopsis-content {
+    -fx-font-size: 16px;
+}
+
+.synopsis-container{
+    -fx-padding: 10 25;
+}

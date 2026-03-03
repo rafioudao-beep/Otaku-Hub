@@ -6,7 +6,11 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <ScrollPane xmlns="http://javafx.com/javafx/25" 
             xmlns:fx="http://javafx.com/fxml/1"
@@ -18,36 +22,43 @@
             prefHeight="600">
    <content>
    
-        <VBox spacing="20">
+        <VBox spacing="40" styleClass="details-container">
         <children>
 
-            <Button fx:id="backButton" onAction="#backToHome" text="Back" />
+            <Button fx:id="backButton" onAction="#backToHome" text="Back" styleClass="back-btn">
+                <graphic>
+                     <FontIcon iconLiteral="fas-arrow-left" styleClass="back-icon"/>
+                </graphic>
+            </Button>
 
-            <HBox spacing="30" >
+            <HBox spacing="100" styleClass="data-container">
                 <children>
 
                     <!-- Anime image -->
                     <VBox>
                     <children>
-                        <ImageView  fx:id="animeView"
-                                    fitHeight="400" 
-                                    fitWidth="250" 
-                                    pickOnBounds="true" 
-                                    preserveRatio="false" />
+                        <StackPane>
+                            <clip>
+                                <Rectangle width="250" height="400" arcWidth="16" arcHeight="16"/>
+                            </clip>
+                            <ImageView  fx:id="animeView"
+                                        fitHeight="400" 
+                                        fitWidth="250" 
+                                        pickOnBounds="true" 
+                                        preserveRatio="false"/>
+                        </StackPane>
                     </children>
                     </VBox>
 
                     <!-- Details -->
-                    <VBox>
+                    <VBox spacing="40">
                     <children>
-                        <BorderPane>
+                        
+                        <Label fx:id="animeTitleLabel" 
+                               styleClass="top-title"/>
 
-                            <top>
-                                <Label fx:id="animeTitleLabel" BorderPane.alignment="CENTER" />
-                            </top>
-
-                            <left>
-                                <VBox spacing="10" BorderPane.alignment="CENTER">
+                        <HBox spacing="120">
+                            <VBox spacing="25" styleClass="left-label">
                                 <children>
                                     <Label text="Score :" />
                                     <Label text="Type :" />
@@ -57,11 +68,9 @@
                                     <Label text="Studios :" />
                                     <Label text="Genres :" />
                                 </children>
-                                </VBox>
-                            </left>
+                            </VBox>
 
-                            <right>
-                                <VBox spacing="10" BorderPane.alignment="CENTER">
+                            <VBox spacing="25" styleClass="right-label">
                                 <children>
                                     <Label fx:id="scoreLabel" />
                                     <Label fx:id="typeLabel" />
@@ -71,20 +80,22 @@
                                     <Label fx:id="studiosLabel" />
                                     <Label fx:id="genresLabel" />
                                 </children>
-                                </VBox>
-                            </right>
+                            </VBox>
+                        </HBox>
 
-                        </BorderPane>
                     </children>
                     </VBox>
                 </children>
             </HBox>
 
             <!-- Synopsis -->
-            <VBox spacing="10" >
+            <VBox spacing="30" fillWidth="false" styleClass="synopsis-container">
                 <children>
-                    <Label text="Synopsis" />
-                    <Label fx:id="synopsisArea" maxWidth="800" wrapText="true" />
+                    <VBox spacing="2">
+                        <Label text="Synopsis" styleClass="synopsis-label"/>
+                        <Region styleClass="underline"/>
+                    </VBox>
+                    <Label fx:id="synopsisArea" maxWidth="800" wrapText="true" styleClass="synopsis-content" />
                 </children>
             </VBox>
 
