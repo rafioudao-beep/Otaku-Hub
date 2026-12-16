@@ -57,7 +57,7 @@
                                styleClass="top-title"/>
 
                         <HBox spacing="120">
-                            <VBox spacing="25" styleClass="left-label">
+                            <VBox spacing="25" styleClass="left-label" minWidth="-Infinity">
                                 <children>
                                     <Label text="Score :" />
                                     <Label text="Type :" />
@@ -104,7 +104,7 @@
             <HBox spacing="90" styleClass="footer">
 
                 <VBox spacing="40" styleClass="">
-                    <Label text="OtakuHub is an anime discovery platform powered by the Jikan API.&#10;Explore trending, top-rated and seasonal anime."/>
+                    <Label text="OtakuHub is an anime discovery platform powered by AniList.&#10;Explore trending, top-rated and seasonal anime."/>
 
                     <Label text="© 2026 OtakuHub - All rights reserved"/>
                 </VBox>

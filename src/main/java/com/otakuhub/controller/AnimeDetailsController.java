@@ -10,7 +10,7 @@ import javafx.concurrent.Task;
 
 import com.otakuhub.model.Anime;
 import com.otakuhub.service.AnimeService;
-import com.otakuhub.service.JikanApiException;
+import com.otakuhub.service.AnimeApiException;
 import static com.otakuhub.util.ApiDataCleaner.cleanSynopsis;
 
 public class AnimeDetailsController {
@@ -72,7 +72,7 @@ public class AnimeDetailsController {
             Throwable error = task.getException();
             LOGGER.log(System.Logger.Level.WARNING, "Failed to load details of anime " + animeId, error);
 
-            synopsisArea.setText(JikanApiException.userMessageFor(error));
+            synopsisArea.setText(AnimeApiException.userMessageFor(error));
             setRetryVisible(true);
         });
 
@@ -91,7 +91,8 @@ public class AnimeDetailsController {
         typeLabel.setText(anime.getType());
         statusLabel.setText(anime.getStatus());
         studiosLabel.setText(String.join(", ", anime.getStudios()));
-        episodesLabel.setText(String.valueOf(anime.getEpisodes()));
+        // 0 means unknown, e.g. a series still airing
+        episodesLabel.setText(anime.getEpisodes() > 0 ? String.valueOf(anime.getEpisodes()) : "Unknown");
         yearLabel.setText(anime.getYear());
         genresLabel.setText(String.join(", ", anime.getGenres()));
         synopsisArea.setText(cleanSynopsis(anime.getSynopsis()));

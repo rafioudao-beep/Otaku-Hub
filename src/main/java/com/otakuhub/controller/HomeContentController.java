@@ -7,8 +7,9 @@ import java.util.concurrent.Callable;
 import java.util.function.Consumer;
 
 import com.otakuhub.model.Anime;
+import com.otakuhub.model.HomeSections;
 import com.otakuhub.service.AnimeService;
-import com.otakuhub.service.JikanApiException;
+import com.otakuhub.service.AnimeApiException;
 import com.otakuhub.util.LoadStatusView;
 import static com.otakuhub.util.SkeletonLoader.createSkeletonCard;
 
@@ -39,7 +40,7 @@ public class HomeContentController {
     private final Map<String, List<Anime>> genreCache = new HashMap<>();
 
     // Latest load started for each row: results of older loads are ignored
-    private final Map<HBox, Task<List<Anime>>> activeLoads = new HashMap<>();
+    private final Map<HBox, Task<?>> activeLoads = new HashMap<>();
 
     private HomeController homeController;
 
@@ -49,9 +50,14 @@ public class HomeContentController {
 
     public void initialize() {
 
-        loadAnime(animeService::getTopAnime, topAnimeContainer, null);
-        loadAnime(animeService::getTrendingAnime, trendingAnimeContainer, null);
-        loadAnime(animeService::getRecommendedAnime, newToAnimeContainer, null);
+        // The three home rows come from a single API request
+        load(animeService::getHomeSections,
+                List.of(trendingAnimeContainer, topAnimeContainer, newToAnimeContainer),
+                sections -> {
+                    displayAnime(sections.getTrending(), trendingAnimeContainer);
+                    displayAnime(sections.getClassics(), topAnimeContainer);
+                    displayAnime(sections.getNewToAnime(), newToAnimeContainer);
+                });
 
     }
 
@@ -61,7 +67,8 @@ public class HomeContentController {
     private void handleGenreClick(ActionEvent event) {
 
             Button clickedButton = (Button) event.getSource();
-            String genreId = clickedButton.getUserData().toString();
+            // AniList genre name, e.g. "Slice of Life"
+            String genre = clickedButton.getUserData().toString();
 
             // A pending load for the previous genre must not overwrite this one
             cancelLoad(genreAnimeContainer);
@@ -95,65 +102,67 @@ public class HomeContentController {
 
 
             // Check if the genre is already cached
-            if (genreCache.containsKey(genreId)) {
-                displayAnime(genreCache.get(genreId), genreAnimeContainer);
+            if (genreCache.containsKey(genre)) {
+                displayAnime(genreCache.get(genre), genreAnimeContainer);
             }
             // if not, load from service and cache it
             else {
-                loadAnime(() -> animeService.getAnimeByGenre(genreId),
-                        genreAnimeContainer,
-                        list -> genreCache.put(genreId, list));
+                load(() -> animeService.getAnimeByGenre(genre),
+                        List.of(genreAnimeContainer),
+                        list -> {
+                            genreCache.put(genre, list);
+                            displayAnime(list, genreAnimeContainer);
+                        });
             }
 
     }
 
 
-    // Load anime in the background and show them in the container.
-    // While loading: skeleton cards. On failure: an error message with a Retry button.
-    // onLoaded (optional) runs on the JavaFX thread with the loaded list.
-    private void loadAnime(Callable<List<Anime>> loader, HBox container, Consumer<List<Anime>> onLoaded) {
+    // Load data in the background, then hand it to onLoaded on the JavaFX thread.
+    // While loading, the containers show skeleton cards; on failure, each one shows
+    // an error message with a Retry button that restarts the whole load.
+    private <T> void load(Callable<T> loader, List<HBox> containers, Consumer<T> onLoaded) {
 
-        cancelLoad(container);
-
-        // Show skeleton loaders before loading
-        container.getChildren().clear();
-
-        for (int i = 0; i < 6; i++) {
-            container.getChildren().add(createSkeletonCard());
-        }
-
-        Task<List<Anime>> task = new Task<>() {
+        Task<T> task = new Task<>() {
             @Override
-            protected List<Anime> call() throws Exception {
+            protected T call() throws Exception {
                 return loader.call();
             }
         };
 
-        activeLoads.put(container, task);
+        for (HBox container : containers) {
+            cancelLoad(container);
 
-        task.setOnSucceeded(e -> {
-            if (!finishLoad(container, task)) return;
+            // Show skeleton loaders before loading
+            container.getChildren().clear();
 
-            List<Anime> animeList = task.getValue();
-
-            if (onLoaded != null) {
-                onLoaded.accept(animeList);
+            for (int i = 0; i < 6; i++) {
+                container.getChildren().add(createSkeletonCard());
             }
 
-            // Clear skeletons and display anime cards
-            container.getChildren().clear();
-            displayAnime(animeList, container);
+            activeLoads.put(container, task);
+        }
+
+        task.setOnSucceeded(e -> {
+            if (!finishLoad(containers, task)) return;
+
+            // Clear skeletons before the anime cards are added
+            containers.forEach(container -> container.getChildren().clear());
+            onLoaded.accept(task.getValue());
         });
 
         task.setOnFailed(e -> {
-            if (!finishLoad(container, task)) return;
+            if (!finishLoad(containers, task)) return;
 
             Throwable error = task.getException();
-            LOGGER.log(System.Logger.Level.WARNING, "Failed to load anime list", error);
+            LOGGER.log(System.Logger.Level.WARNING, "Failed to load anime", error);
 
-            container.getChildren().setAll(LoadStatusView.createError(
-                    JikanApiException.userMessageFor(error),
-                    () -> loadAnime(loader, container, onLoaded)));
+            String message = AnimeApiException.userMessageFor(error);
+
+            for (HBox container : containers) {
+                container.getChildren().setAll(LoadStatusView.createError(
+                        message, () -> load(loader, containers, onLoaded)));
+            }
         });
 
         Thread thread = new Thread(task, "anime-loader");
@@ -166,21 +175,23 @@ public class HomeContentController {
     // Stop the load running for this container, if any
     private void cancelLoad(HBox container) {
 
-        Task<List<Anime>> task = activeLoads.remove(container);
+        Task<?> task = activeLoads.remove(container);
 
-        if (task != null) {
+        if (task != null && !activeLoads.containsValue(task)) {
             task.cancel();
         }
     }
 
-    // True if the task is still the latest load for this container
-    private boolean finishLoad(HBox container, Task<List<Anime>> task) {
+    // True if the task is still the latest load for all its containers
+    private boolean finishLoad(List<HBox> containers, Task<?> task) {
 
-        if (activeLoads.get(container) != task) {
-            return false;
+        for (HBox container : containers) {
+            if (activeLoads.get(container) != task) {
+                return false;
+            }
         }
 
-        activeLoads.remove(container);
+        containers.forEach(activeLoads::remove);
         return true;
     }
 

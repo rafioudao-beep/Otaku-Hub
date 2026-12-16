@@ -36,21 +36,21 @@
                        
                         <FlowPane hgap="30" vgap="15" styleClass="genre-flow">
                            <children>
-                              <Button text="Action" userData="1" onAction="#handleGenreClick"/>
-                              <Button text="Adventure" userData="2" onAction="#handleGenreClick"/>
-                              <Button text="Comedy" userData="4" onAction="#handleGenreClick"/>
-                              <Button text="Drama" userData="8" onAction="#handleGenreClick"/>
-                              <Button text="Romance" userData="22" onAction="#handleGenreClick"/>
-                              <Button text="Slice of Life" userData="36" onAction="#handleGenreClick"/>
-                              <Button text="Fantasy" userData="10" onAction="#handleGenreClick"/>
-                              <Button text="Psychological" userData="40" onAction="#handleGenreClick"/>
-                              <Button text="Sci-Fi" userData="24" onAction="#handleGenreClick"/>
-                              <Button text="Sports" userData="30" onAction="#handleGenreClick"/>
-                              <Button text="Horror" userData="14" onAction="#handleGenreClick"/>
-                              <Button text="Music" userData="19" onAction="#handleGenreClick"/>
-                              <Button text="Ecchi" userData="9" onAction="#handleGenreClick"/>
-                              <Button text="Supernatural" userData="37" onAction="#handleGenreClick"/>
-                              <Button text="Mystery" userData="7" onAction="#handleGenreClick"/>
+                              <Button text="Action" userData="Action" onAction="#handleGenreClick"/>
+                              <Button text="Adventure" userData="Adventure" onAction="#handleGenreClick"/>
+                              <Button text="Comedy" userData="Comedy" onAction="#handleGenreClick"/>
+                              <Button text="Drama" userData="Drama" onAction="#handleGenreClick"/>
+                              <Button text="Romance" userData="Romance" onAction="#handleGenreClick"/>
+                              <Button text="Slice of Life" userData="Slice of Life" onAction="#handleGenreClick"/>
+                              <Button text="Fantasy" userData="Fantasy" onAction="#handleGenreClick"/>
+                              <Button text="Psychological" userData="Psychological" onAction="#handleGenreClick"/>
+                              <Button text="Sci-Fi" userData="Sci-Fi" onAction="#handleGenreClick"/>
+                              <Button text="Sports" userData="Sports" onAction="#handleGenreClick"/>
+                              <Button text="Horror" userData="Horror" onAction="#handleGenreClick"/>
+                              <Button text="Music" userData="Music" onAction="#handleGenreClick"/>
+                              <Button text="Ecchi" userData="Ecchi" onAction="#handleGenreClick"/>
+                              <Button text="Supernatural" userData="Supernatural" onAction="#handleGenreClick"/>
+                              <Button text="Mystery" userData="Mystery" onAction="#handleGenreClick"/>
                            </children>
                         </FlowPane>
                      </children>
@@ -167,7 +167,7 @@
                   <HBox spacing="90" styleClass="footer">
 
                      <VBox spacing="40" styleClass="">
-                        <Label text="OtakuHub is an anime discovery platform powered by the Jikan API.&#10;Explore trending, top-rated and seasonal anime."/>
+                        <Label text="OtakuHub is an anime discovery platform powered by AniList.&#10;Explore trending, top-rated and seasonal anime."/>
 
                         <Label text="© 2026 OtakuHub - All rights reserved"/>
                      </VBox>

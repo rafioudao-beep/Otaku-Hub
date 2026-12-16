@@ -1,0 +1,21 @@
+# Home page rows, fetched in a single request to save rate limit
+query ($perPage: Int = 25) {
+  trending: Page(perPage: $perPage) {
+    media(type: ANIME, isAdult: false, sort: TRENDING_DESC) { ...card }
+  }
+  classics: Page(perPage: $perPage) {
+    media(type: ANIME, isAdult: false, sort: POPULARITY_DESC,
+          startDate_greater: 20000000, startDate_lesser: 20170000) { ...card }
+  }
+  newToAnime: Page(perPage: $perPage) {
+    media(type: ANIME, isAdult: false, format: TV, sort: SCORE_DESC,
+          episodes_lesser: 36, popularity_greater: 200000) { ...card }
+  }
+}
+
+fragment card on Media {
+  id
+  title { romaji english }
+  coverImage { large }
+  averageScore
+}
