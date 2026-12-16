@@ -10,6 +10,7 @@ import javafx.event.ActionEvent;
 import javafx.concurrent.Task;
 
 import com.otakuhub.model.Anime;
+import com.otakuhub.model.AnimeDetails;
 import com.otakuhub.navigation.Navigator;
 import com.otakuhub.util.StatusBadge;
 import com.otakuhub.service.AnimeService;
@@ -62,14 +63,14 @@ public class AnimeDetailsController {
 
         int animeId = anime.getId();
 
-        Task<Anime> task = new Task<>() {
+        Task<AnimeDetails> task = new Task<>() {
             @Override
-            protected Anime call() throws Exception {
+            protected AnimeDetails call() throws Exception {
                 return animeService.getAnimeDetails(animeId);
             }
         };
 
-        task.setOnSucceeded(e -> setAnimeDetails(task.getValue()));
+        task.setOnSucceeded(e -> setAnimeDetails(task.getValue().anime()));
 
         task.setOnFailed(e -> {
             Throwable error = task.getException();
