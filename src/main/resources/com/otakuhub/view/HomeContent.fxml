@@ -14,8 +14,7 @@
              fitToWidth="true"
              pannable="true"
              vbarPolicy="ALWAYS"
-             hbarPolicy="NEVER"
-             prefHeight="600">
+             hbarPolicy="NEVER">
          <content>
             <VBox spacing="25" fillWidth="true" styleClass="main-vbox">
                <children>
@@ -68,9 +67,9 @@
                                  hbarPolicy="NEVER" 
                                  vbarPolicy="NEVER"
                                  pannable="true"
-                                 prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                                 maxWidth="Infinity">
                   
-                              <HBox fx:id="genreAnimeContainer" spacing="20"/>
+                              <HBox fx:id="genreAnimeContainer" spacing="24" styleClass="anime-row"/>
 
                      </ScrollPane>
 
@@ -97,9 +96,9 @@
                                     hbarPolicy="NEVER"
                                     vbarPolicy="NEVER"
                                     pannable="true"
-                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                                 maxWidth="Infinity">
                            <content>
-                              <HBox fx:id="newToAnimeContainer" spacing="20"/>
+                              <HBox fx:id="newToAnimeContainer" spacing="24" styleClass="anime-row"/>
                            </content>
                         </ScrollPane>
 
@@ -125,9 +124,9 @@
                                     vbarPolicy="NEVER" 
                                     hbarPolicy="NEVER"
                                     pannable="true"
-                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                                 maxWidth="Infinity">
                            <content>
-                              <HBox fx:id="trendingAnimeContainer" spacing="20"/>
+                              <HBox fx:id="trendingAnimeContainer" spacing="24" styleClass="anime-row"/>
                            </content>
                         </ScrollPane>
 
@@ -153,9 +152,9 @@
                                     pannable="true" 
                                     hbarPolicy="NEVER"
                                     vbarPolicy="NEVER"
-                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                                 maxWidth="Infinity">
                            <content>
-                              <HBox fx:id="topAnimeContainer" spacing="20"/>
+                              <HBox fx:id="topAnimeContainer" spacing="24" styleClass="anime-row"/>
                            </content>
                         </ScrollPane>
 

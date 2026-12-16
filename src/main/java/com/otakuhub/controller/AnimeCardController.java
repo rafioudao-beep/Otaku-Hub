@@ -4,6 +4,7 @@ import java.io.IOException;
 
 
 import com.otakuhub.model.Anime;
+import com.otakuhub.navigation.Navigator;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -23,7 +24,7 @@ public class AnimeCardController {
     @FXML private Label titleLabel;
 
 
-    private HomeController homeController;
+    private Navigator navigator;
     private Anime anime;
 
 
@@ -49,15 +50,9 @@ public class AnimeCardController {
     }
 
 
-    public void setHomeController(HomeController homeController) {
-        this.homeController = homeController;
-    }
-
-    
-
-    public void setAnimeData(Anime anime, HomeController homeController) {
+    public void setAnimeData(Anime anime, Navigator navigator) {
         this.anime = anime;
-        this.homeController = homeController;
+        this.navigator = navigator;
 
         titleLabel.setText(anime.getTitle());
         scoreLabel.setText(String.valueOf(anime.getScore()));
@@ -76,10 +71,10 @@ public class AnimeCardController {
             Parent detailsView = loader.load();
 
             AnimeDetailsController controller = loader.getController();
-            controller.setHomeController(homeController);
+            controller.setNavigator(navigator);
             controller.setAnime(anime);
 
-            homeController.getStackContainer().getChildren().setAll(detailsView);
+            navigator.show(detailsView);
 
         } catch (IOException e) {
             e.printStackTrace();

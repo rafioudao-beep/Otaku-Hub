@@ -13,4 +13,5 @@ module com.otakuhub {
     exports com.otakuhub;
     exports com.otakuhub.model;
     exports com.otakuhub.service;
+    exports com.otakuhub.navigation;
 }
