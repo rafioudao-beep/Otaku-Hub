@@ -7,6 +7,7 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 
 import com.otakuhub.model.Anime;
+import com.otakuhub.model.AnimePage;
 import com.otakuhub.model.HomeSections;
 import com.otakuhub.service.AnimeApiException.Reason;
 
@@ -50,6 +51,10 @@ public class AnimeService {
     private static final String HOME_QUERY = loadQuery("home.graphql");
     private static final String GENRE_QUERY = loadQuery("genre.graphql");
     private static final String DETAILS_QUERY = loadQuery("details.graphql");
+    private static final String BROWSE_QUERY = loadQuery("browse.graphql");
+
+    private static final int BROWSE_PAGE_SIZE = 24;
+    private static final int SUGGESTION_COUNT = 6;
 
     // Retry policy for transient failures (network errors, HTTP 429 and 5xx)
     private static final int MAX_ATTEMPTS = 3;
@@ -85,6 +90,24 @@ public class AnimeService {
         variables.addProperty("genre", genre);
 
         return parseMediaList(query("genre " + genre, GENRE_QUERY, variables), "Page");
+    }
+
+    /** One page (24 anime) of the anime matching the filters; pages start at 1. */
+    public AnimePage browse(BrowseQuery browseQuery, int page) throws IOException {
+
+        JsonObject data = query("browse page " + page, BROWSE_QUERY,
+                browseQuery.toVariables(page, BROWSE_PAGE_SIZE));
+
+        return new AnimePage(parseMediaList(data, "Page"), page, hasNextPage(data));
+    }
+
+    /** The few anime whose title best matches the text, for the search suggestions. */
+    public List<Anime> suggest(String text) throws IOException {
+
+        BrowseQuery suggestionQuery = BrowseQuery.empty().withSearch(text).withSort("SEARCH_MATCH");
+
+        return parseMediaList(query("suggestions", BROWSE_QUERY,
+                suggestionQuery.toVariables(1, SUGGESTION_COUNT)), "Page");
     }
 
     /** Full details of an anime, by its AniList id. Results are cached. */
@@ -325,7 +348,17 @@ public class AnimeService {
                 int id = media.get("id").getAsInt();
                 String image = media.getAsJsonObject("coverImage").get("large").getAsString();
 
-                animeList.add(new Anime(id, getTitle(media), image, getScore(media)));
+                Anime anime = new Anime(id, getTitle(media), image, getScore(media));
+
+                // Only the browse query asks for these; the card hides what is missing
+                if (!isMissing(media, "format")) {
+                    anime.setType(formatEnum(media.get("format").getAsString(), null));
+                }
+                if (!isMissing(media, "seasonYear")) {
+                    anime.setYear(String.valueOf(media.get("seasonYear").getAsInt()));
+                }
+
+                animeList.add(anime);
 
             } catch (RuntimeException e) {
                 LOGGER.log(System.Logger.Level.WARNING, "Skipping malformed anime entry in " + pageKey, e);
@@ -333,6 +366,19 @@ public class AnimeService {
         }
 
         return animeList;
+    }
+
+    private static boolean hasNextPage(JsonObject data) {
+
+        JsonObject page = data.getAsJsonObject("Page");
+        JsonElement pageInfo = page.get("pageInfo");
+
+        return pageInfo != null && pageInfo.isJsonObject()
+                && getBoolean(pageInfo.getAsJsonObject(), "hasNextPage");
+    }
+
+    private static boolean getBoolean(JsonObject obj, String key) {
+        return !isMissing(obj, key) && obj.get(key).getAsBoolean();
     }
 
     // English title when there is one (romaji titles can be very long), else romaji
