@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- The user's list, one tab per status -->
+<ScrollPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.otakuhub.controller.MyListController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="ALWAYS">
+   <content>
+      <VBox fx:id="page" spacing="24" styleClass="section, browse-page">
+         <children>
+
+            <VBox spacing="4">
+               <Label text="My list" styleClass="browse-title"/>
+               <Region styleClass="underline"/>
+            </VBox>
+
+            <Label fx:id="warningLabel" styleClass="mylist-warning" wrapText="true" visible="false" managed="false"/>
+
+            <HBox fx:id="tabs" spacing="12" styleClass="mylist-tabs"/>
+
+            <Label fx:id="emptyLabel" styleClass="mylist-empty" wrapText="true" visible="false" managed="false"/>
+
+            <FlowPane fx:id="grid" hgap="24" vgap="32" styleClass="browse-grid"/>
+
+         </children>
+      </VBox>
+   </content>
+</ScrollPane>

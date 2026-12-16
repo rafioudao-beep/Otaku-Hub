@@ -3,11 +3,9 @@ package com.otakuhub.controller;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Tooltip;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
@@ -34,6 +32,7 @@ public class HomeController {
     @FXML private Button homeButton;
     @FXML private Button moviesButton;
     @FXML private Button seasonButton;
+    @FXML private Button myListButton;
 
     private Navigator navigator;
     private Parent homeView;
@@ -41,6 +40,7 @@ public class HomeController {
     // Created on first visit, then kept with their filters and scroll position
     private Parent moviesView;
     private Parent seasonView;
+    private Parent myListView;
 
     public void initialize() {
 
@@ -62,11 +62,6 @@ public class HomeController {
         new SearchBox(searchField, navigator, this::showResults);
 
         navigator.currentView().addListener((obs, oldView, newView) -> highlightSection(newView));
-
-        // Features of later steps are shown disabled, with a hint
-        for (Node node : topBar.lookupAll(".coming-soon")) {
-            Tooltip.install(node, new Tooltip("Coming soon"));
-        }
     }
 
     @FXML
@@ -80,6 +75,21 @@ public class HomeController {
             moviesView = loadBrowse(BrowsePreset.movies());
         }
         navigator.showSection(moviesView);
+    }
+
+    @FXML
+    private void showMyList(ActionEvent event) {
+        if (myListView == null) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/otakuhub/view/MyList.fxml"));
+            try {
+                myListView = loader.load();
+            } catch (IOException e) {
+                throw new UncheckedIOException("Cannot load the My list view", e);
+            }
+            MyListController controller = loader.getController();
+            controller.setNavigator(navigator);
+        }
+        navigator.showSection(myListView);
     }
 
     @FXML
@@ -128,6 +138,9 @@ public class HomeController {
         if (seasonView != null) {
             sections.put(seasonView, seasonButton);
         }
+        if (myListView != null) {
+            sections.put(myListView, myListButton);
+        }
 
         Button active = sections.get(view);
         boolean isResults = view.getProperties().containsKey(RESULTS_VIEW_KEY);
@@ -136,7 +149,7 @@ public class HomeController {
             return;
         }
 
-        for (Button button : List.of(homeButton, moviesButton, seasonButton)) {
+        for (Button button : List.of(homeButton, moviesButton, seasonButton, myListButton)) {
             button.getStyleClass().remove(ACTIVE_CLASS);
         }
         if (active != null) {

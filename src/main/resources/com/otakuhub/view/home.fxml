@@ -66,16 +66,11 @@
                         </graphic>
                      </Button>
 
-                     <!-- Login arrives with Ma liste (step 4). Disabled controls show no
-                          tooltip, so it lives on the wrapper. -->
-
-                     <StackPane styleClass="coming-soon">
-                        <Button text="Login" disable="true" minWidth="-Infinity">
-                           <graphic>
-                              <FontIcon iconLiteral="fas-user-circle" styleClass="icon"/>
-                           </graphic>
-                        </Button>
-                     </StackPane>
+                     <Button fx:id="myListButton" text="My list" onAction="#showMyList" minWidth="-Infinity">
+                        <graphic>
+                           <FontIcon iconLiteral="fas-bookmark" styleClass="icon"/>
+                        </graphic>
+                     </Button>
                   </children>
                </HBox>
             </HBox>
