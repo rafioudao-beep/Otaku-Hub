@@ -69,7 +69,7 @@
                                  pannable="true"
                                  maxWidth="Infinity">
                   
-                              <HBox fx:id="genreAnimeContainer" spacing="20"/>
+                              <HBox fx:id="genreAnimeContainer" spacing="24" styleClass="anime-row"/>
 
                      </ScrollPane>
 
@@ -98,7 +98,7 @@
                                     pannable="true"
                                  maxWidth="Infinity">
                            <content>
-                              <HBox fx:id="newToAnimeContainer" spacing="20"/>
+                              <HBox fx:id="newToAnimeContainer" spacing="24" styleClass="anime-row"/>
                            </content>
                         </ScrollPane>
 
@@ -126,7 +126,7 @@
                                     pannable="true"
                                  maxWidth="Infinity">
                            <content>
-                              <HBox fx:id="trendingAnimeContainer" spacing="20"/>
+                              <HBox fx:id="trendingAnimeContainer" spacing="24" styleClass="anime-row"/>
                            </content>
                         </ScrollPane>
 
@@ -154,7 +154,7 @@
                                     vbarPolicy="NEVER"
                                  maxWidth="Infinity">
                            <content>
-                              <HBox fx:id="topAnimeContainer" spacing="20"/>
+                              <HBox fx:id="topAnimeContainer" spacing="24" styleClass="anime-row"/>
                            </content>
                         </ScrollPane>
 

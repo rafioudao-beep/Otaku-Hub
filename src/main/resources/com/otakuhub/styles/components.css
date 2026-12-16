@@ -5,6 +5,8 @@
 
 .top-bar {
     -fx-background-color: -oh-surface;
+    -fx-border-color: transparent transparent -oh-border transparent;
+    -fx-border-width: 0 0 1 0;
 }
 
 .logo1 {
@@ -101,20 +103,77 @@
     -fx-translate-y: -4;
 }
 
+.score-icon {
+    -fx-icon-color: -oh-text;
+    -fx-icon-size: 14;
+}
+
 .anime-title {
-    -fx-font-size: 16px;
+    -fx-font-size: 14px;
     -fx-text-fill: -oh-text;
 }
 
-.anime-card:hover {
-    -fx-scale-x: 1.01;
-    -fx-scale-y: 1.01;
+/* Rows leave room above and below for the hover lift and its shadow */
+.anime-row {
+    -fx-padding: 8 4 24 4;
+}
+
+.anime-card-root {
     -fx-cursor: hand;
+}
+
+.anime-card-root:hover {
+    -fx-translate-y: -4;
+    -fx-effect: dropshadow(gaussian, -oh-overlay, 18, 0.3, 0, 6);
+}
+
+.anime-card-root:hover .anime-title {
+    -fx-text-fill: -oh-accent;
 }
 
 .skeleton {
     -fx-background-color: -oh-surface-2;
     -fx-background-radius: 8;
+}
+
+/* Light band swept across skeletons by SkeletonLoader */
+.skeleton-shimmer {
+    -fx-background-color: linear-gradient(to right, transparent, -oh-shimmer, transparent);
+}
+
+/* Small rounded labels: genre chips and the status badge */
+.chip,
+.badge {
+    -fx-font-size: 12px;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+    -fx-padding: 2 12;
+}
+
+.chip {
+    -fx-background-color: -oh-surface-2;
+    -fx-border-color: transparent;
+    -fx-text-fill: -oh-text;
+}
+
+.badge-releasing {
+    -fx-background-color: transparent;
+    -fx-border-color: -oh-accent;
+    -fx-text-fill: -oh-accent;
+}
+
+.badge-finished {
+    -fx-background-color: -oh-surface-2;
+    -fx-border-color: transparent;
+    -fx-text-fill: -oh-text-muted;
+}
+
+.badge-upcoming,
+.badge-other {
+    -fx-background-color: transparent;
+    -fx-border-color: -oh-border;
+    -fx-text-fill: -oh-text-subtle;
 }
 
 /* Outlined accent buttons (Back, Retry) */

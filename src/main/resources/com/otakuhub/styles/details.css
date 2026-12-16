@@ -5,7 +5,7 @@
 }
 
 .data-container {
-    -fx-padding: 24 96;
+    -fx-padding: 24 48;
 }
 
 .top-title {
@@ -24,7 +24,7 @@
 }
 
 .synopsis-container {
-    -fx-padding: 12 24;
+    -fx-padding: 24 48;
 }
 
 .synopsis-label {

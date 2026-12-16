@@ -3,6 +3,7 @@ package com.otakuhub.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.event.ActionEvent;
@@ -10,6 +11,7 @@ import javafx.concurrent.Task;
 
 import com.otakuhub.model.Anime;
 import com.otakuhub.navigation.Navigator;
+import com.otakuhub.util.StatusBadge;
 import com.otakuhub.service.AnimeService;
 import com.otakuhub.service.AnimeApiException;
 import static com.otakuhub.util.ApiDataCleaner.cleanSynopsis;
@@ -24,11 +26,11 @@ public class AnimeDetailsController {
     @FXML private Label animeTitleLabel;
     @FXML private Label scoreLabel;
     @FXML private Label typeLabel;
-    @FXML private Label statusLabel;
+    @FXML private Label statusBadge;
     @FXML private Label studiosLabel;
     @FXML private Label episodesLabel;
     @FXML private Label yearLabel;
-    @FXML private Label genresLabel;
+    @FXML private FlowPane genresPane;
     @FXML private Label synopsisArea;
 
     private AnimeService animeService = new AnimeService();
@@ -90,12 +92,18 @@ public class AnimeDetailsController {
         animeTitleLabel.setText(anime.getTitle());
         scoreLabel.setText(String.valueOf(anime.getScore()));
         typeLabel.setText(anime.getType());
-        statusLabel.setText(anime.getStatus());
+        statusBadge.setText(anime.getStatus());
+        statusBadge.getStyleClass().setAll(StatusBadge.BASE_STYLE_CLASS, StatusBadge.styleClassFor(anime.getStatus()));
         studiosLabel.setText(String.join(", ", anime.getStudios()));
         // 0 means unknown, e.g. a series still airing
         episodesLabel.setText(anime.getEpisodes() > 0 ? String.valueOf(anime.getEpisodes()) : "Unknown");
         yearLabel.setText(anime.getYear());
-        genresLabel.setText(String.join(", ", anime.getGenres()));
+        genresPane.getChildren().clear();
+        for (String genre : anime.getGenres()) {
+            Label chip = new Label(genre);
+            chip.getStyleClass().add("chip");
+            genresPane.getChildren().add(chip);
+        }
         synopsisArea.setText(cleanSynopsis(anime.getSynopsis()));
     }
 
