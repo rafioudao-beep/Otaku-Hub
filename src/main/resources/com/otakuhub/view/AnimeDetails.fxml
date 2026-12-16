@@ -18,8 +18,7 @@
             fitToWidth="true"
             pannable="true"
             vbarPolicy="ALWAYS"
-            hbarPolicy="NEVER"
-            prefHeight="600">
+            hbarPolicy="NEVER">
    <content>
    
         <VBox spacing="40" styleClass="details-container">
@@ -50,10 +49,11 @@
                     </VBox>
 
                     <!-- Details -->
-                    <VBox spacing="40">
+                    <VBox spacing="40" HBox.hgrow="ALWAYS">
                     <children>
                         
                         <Label fx:id="animeTitleLabel" 
+                               wrapText="true"
                                styleClass="top-title"/>
 
                         <HBox spacing="120">

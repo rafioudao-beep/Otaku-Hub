@@ -49,6 +49,8 @@
 }
 
 .search-field {
+    -fx-pref-width: 300px;
+    -fx-min-width: 180px;
     -fx-background-color: #2a2a2a;
     -fx-text-fill: white;
     -fx-background-radius: 5;
