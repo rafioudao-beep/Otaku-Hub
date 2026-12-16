@@ -42,16 +42,23 @@ jobs:
           echo "$USERPROFILE/.dotnet/tools" >> "$GITHUB_PATH"
           "$USERPROFILE/.dotnet/tools/wix" extension add -g WixToolset.Util.wixext/5.0.2 WixToolset.UI.wixext/5.0.2
 
-      - name: Test
-        run: ./mvnw -B verify
+      # mvnw.cmd, not ./mvnw: Git Bash has no unzip, so ./mvnw would download the .tar.gz
+      # and fail the pinned .zip checksum. verify also builds what scripts/package.sh needs.
+      - name: Test and build
+        shell: pwsh
+        run: ./mvnw.cmd -B verify
 
       - name: Installer
+        env:
+          SKIP_BUILD: "1"
         run: |
           scripts/package.sh msi
           mkdir -p target/release
           mv target/dist/*.msi "target/release/OtakuHub-$VERSION-windows-setup.msi"
 
       - name: Portable zip
+        env:
+          SKIP_BUILD: "1"
         run: |
           scripts/package.sh app-image
           powershell -NoProfile -Command "Compress-Archive -Path target/dist/OtakuHub -DestinationPath target/release/OtakuHub-$VERSION-windows-portable.zip"

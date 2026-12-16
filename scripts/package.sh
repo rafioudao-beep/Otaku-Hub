@@ -15,7 +15,11 @@ case "$TYPE" in
     *) echo "Unknown package type: $TYPE" >&2; exit 2 ;;
 esac
 
-./mvnw -B -q -DskipTests package
+# SKIP_BUILD=1 reuses a build made just before (the Windows workflow builds with mvnw.cmd:
+# Git Bash has no unzip, so ./mvnw would fetch the .tar.gz, whose checksum is not the pinned one)
+if [[ "${SKIP_BUILD:-}" != 1 ]]; then
+    ./mvnw -B -q -DskipTests package
+fi
 
 rm -rf "$WORK" "$DEST"
 mkdir -p "$WORK/mods" "$DEST"
