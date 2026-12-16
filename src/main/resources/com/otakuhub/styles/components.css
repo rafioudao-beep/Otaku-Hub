@@ -122,9 +122,14 @@
     -fx-cursor: hand;
 }
 
+/* The content lifts, not the root: the hover area stays put, so the
+   pointer near the bottom edge cannot flicker the card in and out of hover */
 .anime-card-root:hover {
-    -fx-translate-y: -4;
     -fx-effect: dropshadow(gaussian, -oh-overlay, 18, 0.3, 0, 6);
+}
+
+.anime-card-root:hover > * {
+    -fx-translate-y: -4;
 }
 
 .anime-card-root:hover .anime-title {
