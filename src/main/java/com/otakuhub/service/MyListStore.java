@@ -33,19 +33,27 @@ public final class MyListStore {
 
     private static final int VERSION = 1;
     private static final String FILE_NAME = "my-list.json";
-    private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
+    private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss-SSS");
 
     private static MyList shared;
     private static String sharedWarning;
 
     private final Path file;
+    private final Clock clock;
+    // Set when an unreadable file could not be moved aside: saving would destroy it
+    private boolean saveBlocked;
 
     /** Entries read from the file, and a message for the user when the file could not be read. */
     public record LoadResult(List<ListEntry> entries, String warning) {
     }
 
     public MyListStore(Path file) {
+        this(file, Clock.systemDefaultZone());
+    }
+
+    MyListStore(Path file, Clock clock) {
         this.file = file;
+        this.clock = clock;
     }
 
     /** %APPDATA%\OtakuHub on Windows; $XDG_DATA_HOME/otakuhub or ~/.local/share/otakuhub elsewhere. */
@@ -100,12 +108,21 @@ public final class MyListStore {
         } catch (IOException | RuntimeException e) {
             LOGGER.log(System.Logger.Level.WARNING, "Unreadable list file, keeping it aside", e);
             Path aside = keepAside();
-            String where = aside == null ? "" : " A copy was kept as " + aside.getFileName() + ".";
-            return new LoadResult(List.of(), "Your saved list could not be read, so it starts empty." + where);
+            if (aside == null) {
+                saveBlocked = true;
+                return new LoadResult(List.of(), "Your saved list could not be read. It was left untouched at "
+                        + file + ", and changes will not be saved until it is moved or fixed.");
+            }
+            return new LoadResult(List.of(), "Your saved list could not be read, so it starts empty."
+                    + " A copy was kept as " + aside.getFileName() + ".");
         }
     }
 
     public void save(List<ListEntry> entries) throws IOException {
+
+        if (saveBlocked) {
+            throw new IOException("Not saving: the unreadable list file " + file + " could not be kept aside");
+        }
 
         JsonArray array = new JsonArray();
         for (ListEntry entry : entries) {
@@ -168,7 +185,7 @@ public final class MyListStore {
     }
 
     private Path keepAside() {
-        Path aside = file.resolveSibling(FILE_NAME + ".corrupt-" + LocalDateTime.now().format(STAMP));
+        Path aside = file.resolveSibling(FILE_NAME + ".corrupt-" + LocalDateTime.now(clock).format(STAMP));
         try {
             return Files.move(file, aside);
         } catch (IOException e) {

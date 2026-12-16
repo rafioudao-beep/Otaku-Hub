@@ -3,11 +3,15 @@ package com.otakuhub.service;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -72,6 +76,22 @@ class MyListStoreTest {
                     .findFirst().orElseThrow();
             assertTrue(Files.readString(kept).startsWith("{\"version\": 1"));
         }
+    }
+
+    @Test
+    void neverOverwritesAFileThatCouldNotBeKeptAside() throws IOException {
+        Path file = dir.resolve("my-list.json");
+        Files.writeString(file, "not json");
+        Clock clock = Clock.fixed(Instant.parse("2026-12-16T10:00:00Z"), ZoneOffset.UTC);
+        // The copy's name is already taken, so the file cannot be moved aside
+        Files.writeString(dir.resolve("my-list.json.corrupt-20261216-100000-000"), "older copy");
+        MyListStore store = new MyListStore(file, clock);
+
+        MyListStore.LoadResult result = store.load();
+
+        assertNotNull(result.warning());
+        assertThrows(IOException.class, () -> store.save(List.of(FRIEREN)));
+        assertEquals("not json", Files.readString(file));
     }
 
     @Test
