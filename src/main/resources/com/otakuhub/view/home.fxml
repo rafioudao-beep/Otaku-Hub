@@ -6,41 +6,37 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.geometry.Insets?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<BorderPane maxHeight="-Infinity" 
-            maxWidth="-Infinity" 
-            minHeight="-Infinity" 
-            minWidth="-Infinity" 
-            xmlns="http://javafx.com/javafx/25" 
+<BorderPane xmlns="http://javafx.com/javafx/25"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.otakuhub.controller.HomeController">
 
 
    <!-- Top-bar -->
    <top>
-      <HBox spacing="10" alignment="CENTER_LEFT" styleClass="top-bar">
+      <HBox fx:id="topBar" spacing="10" alignment="CENTER_LEFT" styleClass="top-bar">
 
          <padding>
             <Insets top="15" right="10" bottom="15" left="20"/>
          </padding>
 
          <children>
-            <HBox alignment="CENTER">
+            <HBox alignment="CENTER" minWidth="-Infinity">
                <children>
                   <Label text="Otaku" styleClass="logo1"/>
                   <Label text="Hub" styleClass="logo2"/>
                </children>
             </HBox>
-            
+
             <Region HBox.hgrow="ALWAYS"/>
 
             <HBox spacing="15" alignment="CENTER">
+
                <StackPane>
-                  <TextField  prefWidth="300"
+                  <TextField  fx:id="searchField"
                               promptText="Search anime..."
                               styleClass="search-field"/>
 
@@ -48,32 +44,31 @@
                            styleClass="search-icon"
                            mouseTransparent="true"
                            StackPane.alignment="CENTER_LEFT"/>
-
                </StackPane>
 
-               <HBox spacing="16" alignment="CENTER">
+               <HBox spacing="16" alignment="CENTER" minWidth="-Infinity">
                   <children>
-                     <Button text="Home">
+                     <Button fx:id="homeButton" text="Home" onAction="#goHome" minWidth="-Infinity" styleClass="nav-active">
                         <graphic>
                            <FontIcon iconLiteral="fas-home" styleClass="icon"/>
                         </graphic>
                      </Button>
 
-                     <Button text="Movies">
+                     <Button fx:id="moviesButton" text="Movies" onAction="#showMovies" minWidth="-Infinity">
                         <graphic>
                            <FontIcon iconLiteral="fas-film" styleClass="icon"/>
                         </graphic>
                      </Button>
 
-                     <Button text="News">
+                     <Button fx:id="seasonButton" text="Season" onAction="#showSeason" minWidth="-Infinity">
                         <graphic>
-                           <FontIcon iconLiteral="fas-newspaper" styleClass="icon"/>
+                           <FontIcon iconLiteral="fas-calendar-alt" styleClass="icon"/>
                         </graphic>
                      </Button>
 
-                     <Button text="Login">
+                     <Button fx:id="myListButton" text="My list" onAction="#showMyList" minWidth="-Infinity">
                         <graphic>
-                           <FontIcon iconLiteral="fas-user-circle" styleClass="icon"/>
+                           <FontIcon iconLiteral="fas-bookmark" styleClass="icon"/>
                         </graphic>
                      </Button>
                   </children>

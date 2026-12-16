@@ -1,13 +1,11 @@
 package com.otakuhub.controller;
 
-import java.io.IOException;
 
 
 import com.otakuhub.model.Anime;
+import com.otakuhub.navigation.Navigator;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
@@ -23,7 +21,7 @@ public class AnimeCardController {
     @FXML private Label titleLabel;
 
 
-    private HomeController homeController;
+    private Navigator navigator;
     private Anime anime;
 
 
@@ -49,42 +47,22 @@ public class AnimeCardController {
     }
 
 
-    public void setHomeController(HomeController homeController) {
-        this.homeController = homeController;
-    }
-
-    
-
-    public void setAnimeData(Anime anime, HomeController homeController) {
+    public void setAnimeData(Anime anime, Navigator navigator) {
         this.anime = anime;
-        this.homeController = homeController;
+        this.navigator = navigator;
 
         titleLabel.setText(anime.getTitle());
         scoreLabel.setText(String.valueOf(anime.getScore()));
+        // AniList has no score yet for unreleased or very new anime: show nothing rather than 0.0
+        scoreLabel.setVisible(anime.getScore() > 0);
         imageView.setImage(new Image(anime.getImageUrl(), true));
     }
 
 
 
-     @FXML
+    @FXML
     private void showAnimeDetails(MouseEvent event) {
-        try {
-        
-            FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/com/otakuhub/view/AnimeDetails.fxml")
-            );
-            Parent detailsView = loader.load();
-
-            AnimeDetailsController controller = loader.getController();
-            controller.setHomeController(homeController);
-            controller.setAnime(anime);
-
-            homeController.getStackContainer().getChildren().setAll(detailsView);
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
+        DetailsPage.open(anime, navigator);
     }
 
 

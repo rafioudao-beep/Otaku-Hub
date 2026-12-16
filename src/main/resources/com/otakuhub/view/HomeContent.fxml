@@ -4,7 +4,8 @@
  <?import javafx.scene.control.Label?>
  <?import javafx.scene.control.ScrollPane?>
  <?import javafx.scene.layout.HBox?>
- <?import javafx.scene.layout.VBox?>
+ <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
  <?import javafx.scene.layout.FlowPane?>
  <?import javafx.scene.layout.Region?>
  <?import org.kordamp.ikonli.javafx.FontIcon?>
@@ -14,11 +15,13 @@
              fitToWidth="true"
              pannable="true"
              vbarPolicy="ALWAYS"
-             hbarPolicy="NEVER"
-             prefHeight="600">
+             hbarPolicy="NEVER">
          <content>
             <VBox spacing="25" fillWidth="true" styleClass="main-vbox">
                <children>
+
+                  <!-- Trending banner, filled once the home data arrives -->
+                  <StackPane fx:id="bannerHolder" styleClass="home-banner-holder" visible="false" managed="false"/>
 
                   <VBox spacing="25" styleClass="section">
                      <children>
@@ -64,13 +67,19 @@
                         visible="false"
                         managed="false">
 
+                     <HBox alignment="CENTER_RIGHT">
+                        <Button fx:id="genreSeeMore" onAction="#seeMoreGenre" styleClass="see-more" contentDisplay="RIGHT">
+                           <graphic><FontIcon iconLiteral="fas-arrow-right" styleClass="see-more-icon"/></graphic>
+                        </Button>
+                     </HBox>
+
                      <ScrollPane fitToHeight="true"
                                  hbarPolicy="NEVER" 
                                  vbarPolicy="NEVER"
                                  pannable="true"
-                                 prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                                 maxWidth="Infinity">
                   
-                              <HBox fx:id="genreAnimeContainer" spacing="20"/>
+                              <HBox fx:id="genreAnimeContainer" spacing="24" styleClass="anime-row"/>
 
                      </ScrollPane>
 
@@ -81,7 +90,8 @@
                   <VBox spacing="25" styleClass="section">
                      <children>
 
-                        <VBox spacing="2" fillWidth="false">
+                        <HBox alignment="BOTTOM_LEFT">
+                           <VBox spacing="2" fillWidth="false">
                               
                               <Label text="New to Anime?" styleClass="section-title">
                                  <graphic>
@@ -92,14 +102,19 @@
 
                            <Region styleClass="underline"/>
                         </VBox>
+                           <Region HBox.hgrow="ALWAYS"/>
+                           <Button text="See more" userData="newToAnime" onAction="#seeMore" styleClass="see-more" contentDisplay="RIGHT">
+                              <graphic><FontIcon iconLiteral="fas-arrow-right" styleClass="see-more-icon"/></graphic>
+                           </Button>
+                        </HBox>
 
                         <ScrollPane fitToHeight="true" 
                                     hbarPolicy="NEVER"
                                     vbarPolicy="NEVER"
                                     pannable="true"
-                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                                 maxWidth="Infinity">
                            <content>
-                              <HBox fx:id="newToAnimeContainer" spacing="20"/>
+                              <HBox fx:id="newToAnimeContainer" spacing="24" styleClass="anime-row"/>
                            </content>
                         </ScrollPane>
 
@@ -110,7 +125,8 @@
                   <!-- Section 3 : section for trending anime -->
                   <VBox spacing="25" styleClass="section">
                      <children>
-                        <VBox spacing="2" fillWidth="false">
+                        <HBox alignment="BOTTOM_LEFT">
+                           <VBox spacing="2" fillWidth="false">
                               
                               <Label text="Trending Anime" styleClass="section-title">
                                  <graphic>
@@ -120,14 +136,19 @@
 
                            <Region styleClass="underline"/>
                         </VBox>
+                           <Region HBox.hgrow="ALWAYS"/>
+                           <Button text="See more" userData="trending" onAction="#seeMore" styleClass="see-more" contentDisplay="RIGHT">
+                              <graphic><FontIcon iconLiteral="fas-arrow-right" styleClass="see-more-icon"/></graphic>
+                           </Button>
+                        </HBox>
 
                         <ScrollPane fitToHeight="true"
                                     vbarPolicy="NEVER" 
                                     hbarPolicy="NEVER"
                                     pannable="true"
-                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                                 maxWidth="Infinity">
                            <content>
-                              <HBox fx:id="trendingAnimeContainer" spacing="20"/>
+                              <HBox fx:id="trendingAnimeContainer" spacing="24" styleClass="anime-row"/>
                            </content>
                         </ScrollPane>
 
@@ -139,7 +160,8 @@
                   <VBox spacing="25" styleClass="section">
                      <children>
 
-                        <VBox spacing="2" fillWidth="false">
+                        <HBox alignment="BOTTOM_LEFT">
+                           <VBox spacing="2" fillWidth="false">
                               <Label text="Classic Anime" styleClass="section-title">
                                  <graphic>   
                                     <FontIcon iconLiteral="fas-crown" styleClass="section-icon"/>
@@ -148,14 +170,19 @@
                            
                               <Region styleClass="underline"/> 
                         </VBox>
+                           <Region HBox.hgrow="ALWAYS"/>
+                           <Button text="See more" userData="classics" onAction="#seeMore" styleClass="see-more" contentDisplay="RIGHT">
+                              <graphic><FontIcon iconLiteral="fas-arrow-right" styleClass="see-more-icon"/></graphic>
+                           </Button>
+                        </HBox>
 
                         <ScrollPane fitToHeight="true"
                                     pannable="true" 
                                     hbarPolicy="NEVER"
                                     vbarPolicy="NEVER"
-                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                                 maxWidth="Infinity">
                            <content>
-                              <HBox fx:id="topAnimeContainer" spacing="20"/>
+                              <HBox fx:id="topAnimeContainer" spacing="24" styleClass="anime-row"/>
                            </content>
                         </ScrollPane>
 

@@ -1,0 +1,420 @@
+{
+ "id": 154587,
+ "title": {
+  "romaji": "Sousou no Frieren",
+  "english": "Frieren: Beyond Journey’s End"
+ },
+ "coverImage": {
+  "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154587-qQTzQnEJJ3oB.jpg",
+  "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-qQTzQnEJJ3oB.jpg"
+ },
+ "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/154587-ivXNJ23SM1xB.jpg",
+ "averageScore": 90,
+ "format": "TV",
+ "status": "FINISHED",
+ "episodes": 28,
+ "seasonYear": 2023,
+ "startDate": {
+  "year": 2023
+ },
+ "genres": [
+  "Adventure",
+  "Drama",
+  "Fantasy"
+ ],
+ "studios": {
+  "nodes": [
+   {
+    "name": "MADHOUSE"
+   }
+  ]
+ },
+ "description": "The adventure is over but life goes on for an elf mage just beginning to learn what living is all about. Elf mage Frieren and her courageous fellow adventurers have defeated the Demon King and brought peace to the land. But Frieren will long outlive the rest of her former party. How will she come to",
+ "nextAiringEpisode": null,
+ "trailer": {
+  "site": "youtube",
+  "id": "tR8YH0G67Rk"
+ },
+ "externalLinks": [
+  {
+   "site": "Official Site",
+   "url": "https://frieren-anime.jp/",
+   "type": "INFO"
+  },
+  {
+   "site": "Twitter",
+   "url": "https://twitter.com/anime_frieren",
+   "type": "SOCIAL"
+  },
+  {
+   "site": "Crunchyroll",
+   "url": "https://www.crunchyroll.com/series/GG5H5XQX4/frieren-beyond-journeys-end",
+   "type": "STREAMING"
+  },
+  {
+   "site": "Bilibili TV",
+   "url": "https://www.bilibili.tv/en/media/2090295",
+   "type": "STREAMING"
+  },
+  {
+   "site": "YouTube",
+   "url": "https://www.youtube.com/playlist?list=PLwLSw1_eDZl10YPPR7qDsVf10wZfYnIMK",
+   "type": "STREAMING"
+  },
+  {
+   "site": "TikTok",
+   "url": "https://www.tiktok.com/@anime_frieren",
+   "type": "SOCIAL"
+  },
+  {
+   "site": "Netflix",
+   "url": "https://www.netflix.com/title/81726714",
+   "type": "STREAMING"
+  },
+  {
+   "site": "Hulu",
+   "url": "https://www.hulu.com/series/frieren-beyond-journeys-end-1d4725f8-06d1-43fb-a077-72143ac5502f",
+   "type": "STREAMING"
+  },
+  {
+   "site": "Amazon Prime Video",
+   "url": "https://www.primevideo.com/detail/0FCJEHY4FXTDVCLZ5NR9A0N42N",
+   "type": "STREAMING"
+  }
+ ],
+ "characters": {
+  "edges": [
+   {
+    "role": "MAIN",
+    "node": {
+     "name": {
+      "full": "Frieren"
+     },
+     "image": {
+      "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b176754-PCnpqIOkjhFk.png"
+     }
+    },
+    "voiceActors": [
+     {
+      "name": {
+       "full": "Atsumi Tanezaki"
+      }
+     }
+    ]
+   },
+   {
+    "role": "MAIN",
+    "node": {
+     "name": {
+      "full": "Fern"
+     },
+     "image": {
+      "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b183965-uGFohBjlFoTp.png"
+     }
+    },
+    "voiceActors": [
+     {
+      "name": {
+       "full": "Kana Ichinose"
+      }
+     }
+    ]
+   },
+   {
+    "role": "MAIN",
+    "node": {
+     "name": {
+      "full": "Stark"
+     },
+     "image": {
+      "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b184313-CQl6GSt4RSny.jpg"
+     }
+    },
+    "voiceActors": [
+     {
+      "name": {
+       "full": "Chiaki Kobayashi"
+      }
+     },
+     {
+      "name": {
+       "full": "Arisa Kiyoto"
+      }
+     }
+    ]
+   },
+   {
+    "role": "SUPPORTING",
+    "node": {
+     "name": {
+      "full": "Himmel"
+     },
+     "image": {
+      "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b184311-wQFySqYXEqf1.png"
+     }
+    },
+    "voiceActors": [
+     {
+      "name": {
+       "full": "Nobuhiko Okamoto"
+      }
+     }
+    ]
+   },
+   {
+    "role": "SUPPORTING",
+    "node": {
+     "name": {
+      "full": "Heiter"
+     },
+     "image": {
+      "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b184310-tiXvrq4FINXP.jpg"
+     }
+    },
+    "voiceActors": [
+     {
+      "name": {
+       "full": "Hiroki Touchi"
+      }
+     }
+    ]
+   },
+   {
+    "role": "SUPPORTING",
+    "node": {
+     "name": {
+      "full": "Eisen"
+     },
+     "image": {
+      "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b184312-kxd5H6iOHIq4.png"
+     }
+    },
+    "voiceActors": [
+     {
+      "name": {
+       "full": "Youji Ueda"
+      }
+     }
+    ]
+   },
+   {
+    "role": "SUPPORTING",
+    "node": {
+     "name": {
+      "full": "Flamme"
+     },
+     "image": {
+      "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b219733-FgXseEhMdDE9.png"
+     }
+    },
+    "voiceActors": [
+     {
+      "name": {
+       "full": "Atsuko Tanaka"
+      }
+     }
+    ]
+   },
+   {
+    "role": "SUPPORTING",
+    "node": {
+     "name": {
+      "full": "Qual"
+     },
+     "image": {
+      "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b315278-PKRDf4IJJ1GK.png"
+     }
+    },
+    "voiceActors": [
+     {
+      "name": {
+       "full": "Hiroki Yasumoto"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "relations": {
+  "edges": [
+   {
+    "relationType": "ADAPTATION",
+    "node": {
+     "id": 118586,
+     "type": "MANGA",
+     "format": "MANGA",
+     "title": {
+      "romaji": "Sousou no Frieren",
+      "english": "Frieren: Beyond Journey’s End"
+     },
+     "coverImage": {
+      "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx118586-CXKgWikBFQgS.jpg"
+     },
+     "averageScore": 87
+    }
+   },
+   {
+    "relationType": "CHARACTER",
+    "node": {
+     "id": 169811,
+     "type": "ANIME",
+     "format": "MUSIC",
+     "title": {
+      "romaji": "Yuusha",
+      "english": "The Brave"
+     },
+     "coverImage": {
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169811-tsuH0SJVJy40.jpg"
+     },
+     "averageScore": 80
+    }
+   },
+   {
+    "relationType": "SIDE_STORY",
+    "node": {
+     "id": 170068,
+     "type": "ANIME",
+     "format": "ONA",
+     "title": {
+      "romaji": "Sousou no Frieren: ●● no Mahou",
+      "english": null
+     },
+     "coverImage": {
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx170068-ijY3tCP8KoWP.jpg"
+     },
+     "averageScore": 73
+    }
+   },
+   {
+    "relationType": "OTHER",
+    "node": {
+     "id": 175691,
+     "type": "ANIME",
+     "format": "MUSIC",
+     "title": {
+      "romaji": "Haru",
+      "english": "Sunny"
+     },
+     "coverImage": {
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx175691-lTfPc3P63Uyx.png"
+     },
+     "averageScore": 71
+    }
+   },
+   {
+    "relationType": "SEQUEL",
+    "node": {
+     "id": 182255,
+     "type": "ANIME",
+     "format": "TV",
+     "title": {
+      "romaji": "Sousou no Frieren 2nd Season",
+      "english": "Frieren: Beyond Journey’s End Season 2"
+     },
+     "coverImage": {
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182255-butzrqd4I0aC.jpg"
+     },
+     "averageScore": 87
+    }
+   },
+   {
+    "relationType": "SIDE_STORY",
+    "node": {
+     "id": 189513,
+     "type": "ANIME",
+     "format": "ONA",
+     "title": {
+      "romaji": "Sousou no Frieren: ●● no Mahou Part 2",
+      "english": null
+     },
+     "coverImage": {
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189513-1R9Sryve0K53.png"
+     },
+     "averageScore": 71
+    }
+   }
+  ]
+ },
+ "recommendations": {
+  "nodes": [
+   {
+    "mediaRecommendation": {
+     "id": 21827,
+     "title": {
+      "romaji": "Violet Evergarden",
+      "english": "Violet Evergarden"
+     },
+     "coverImage": {
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21827-ubzq619ZA2E9.png"
+     },
+     "averageScore": 85
+    }
+   },
+   {
+    "mediaRecommendation": {
+     "id": 153518,
+     "title": {
+      "romaji": "Dungeon Meshi",
+      "english": "Delicious in Dungeon"
+     },
+     "coverImage": {
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx153518-IVXPDY5ph3kO.jpg"
+     },
+     "averageScore": 85
+    }
+   },
+   {
+    "mediaRecommendation": {
+     "id": 112609,
+     "title": {
+      "romaji": "Majo no Tabitabi",
+      "english": "Wandering Witch: The Journey of Elaina"
+     },
+     "coverImage": {
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx112609-hBCbnYlEHluz.jpg"
+     },
+     "averageScore": 74
+    }
+   },
+   {
+    "mediaRecommendation": {
+     "id": 147105,
+     "title": {
+      "romaji": "Tongari Boushi no Atelier",
+      "english": "Witch Hat Atelier"
+     },
+     "coverImage": {
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx147105-rwOX8qyUy8gV.jpg"
+     },
+     "averageScore": 85
+    }
+   },
+   {
+    "mediaRecommendation": {
+     "id": 114535,
+     "title": {
+      "romaji": "Fumetsu no Anata e",
+      "english": "To Your Eternity"
+     },
+     "coverImage": {
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114535-y3NnjexcqKG1.jpg"
+     },
+     "averageScore": 81
+    }
+   },
+   {
+    "mediaRecommendation": {
+     "id": 457,
+     "title": {
+      "romaji": "Mushishi",
+      "english": "MUSHI-SHI"
+     },
+     "coverImage": {
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx457-l6cTtNgI9Bi6.png"
+     },
+     "averageScore": 85
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,232 @@
+/* Details view. */
+
+.details-container {
+    -fx-padding: 16;
+}
+
+.data-container {
+    -fx-padding: 24 48;
+}
+
+.top-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -oh-text;
+}
+
+.left-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.right-label {
+    -fx-font-size: 16px;
+}
+
+.synopsis-container {
+    -fx-padding: 24 48;
+}
+
+.synopsis-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.synopsis-content {
+    -fx-font-size: 16px;
+}
+
+/* Banner behind the header */
+.details-hero {
+    -fx-min-height: 40;
+}
+
+.details-hero.has-banner {
+    -fx-background-radius: 8;
+}
+
+.banner-shade {
+    -fx-background-color: linear-gradient(to bottom, transparent 30%, -oh-bg 100%);
+}
+
+.details-hero .back-btn {
+    -fx-background-color: -oh-overlay;
+}
+
+.details-hero .back-btn:hover {
+    -fx-background-color: -oh-accent;
+}
+
+/* Next episode and links */
+.next-episode {
+    -fx-font-size: 16px;
+    -fx-text-fill: -oh-accent;
+    -fx-graphic-text-gap: 8;
+}
+
+.next-episode-icon {
+    -fx-icon-color: -oh-accent;
+    -fx-icon-size: 16;
+}
+
+.link-chip {
+    -fx-background-color: -oh-surface-2;
+    -fx-background-radius: 999;
+    -fx-text-fill: -oh-text;
+    -fx-font-size: 14px;
+    -fx-padding: 6 16;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+
+.link-chip:hover {
+    -fx-background-color: -oh-accent;
+    -fx-text-fill: -oh-on-accent;
+}
+
+.link-icon {
+    -fx-icon-color: -oh-text;
+    -fx-icon-size: 14;
+}
+
+.link-chip:hover .link-icon {
+    -fx-icon-color: -oh-on-accent;
+}
+
+.link-copied {
+    -fx-font-size: 14px;
+    -fx-text-fill: -oh-text-muted;
+    -fx-padding: 6 0;
+}
+
+/* Characters, related, recommendations */
+.details-section {
+    -fx-padding: 0 48;
+}
+
+.character-tile {
+    -fx-background-color: -oh-surface;
+    -fx-background-radius: 8;
+    -fx-padding: 8;
+}
+
+.character-portrait {
+    -fx-background-color: -oh-surface-2;
+    -fx-background-radius: 8;
+}
+
+.character-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -oh-text;
+}
+
+.character-role {
+    -fx-font-size: 12px;
+    -fx-text-fill: -oh-accent;
+}
+
+.character-actor {
+    -fx-font-size: 12px;
+    -fx-text-fill: -oh-text-muted;
+}
+
+.relation-chip {
+    -fx-font-size: 12px;
+    -fx-text-fill: -oh-accent;
+    -fx-border-color: -oh-accent;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 2 10;
+}
+
+/* No background property here: CSS would replace the banner image set in code */
+.details-banner {
+    -fx-pref-height: 260;
+    -fx-min-height: 260;
+}
+
+/* My list controls */
+.list-button {
+    -fx-background-color: -oh-accent;
+    -fx-background-radius: 999;
+    -fx-text-fill: -oh-on-accent;
+    -fx-font-family: "Poppins SemiBold";
+    -fx-font-size: 14px;
+    -fx-padding: 6 16;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+
+.list-button > .label {
+    -fx-text-fill: -oh-on-accent;
+}
+
+.list-button > .arrow-button > .arrow {
+    -fx-background-color: -oh-on-accent;
+}
+
+.list-button:hover {
+    -fx-background-color: -oh-accent-hover;
+}
+
+.list-button-icon {
+    -fx-icon-color: -oh-on-accent;
+    -fx-icon-size: 12;
+}
+
+/* Already listed: outlined, so "Add" stands out more than the current status */
+.list-button.listed {
+    -fx-background-color: transparent;
+    -fx-border-color: -oh-accent;
+    -fx-border-radius: 999;
+}
+
+.list-button.listed > .label {
+    -fx-text-fill: -oh-accent;
+}
+
+.list-button.listed > .arrow-button > .arrow {
+    -fx-background-color: -oh-accent;
+}
+
+.list-button.listed .list-button-icon {
+    -fx-icon-color: -oh-accent;
+}
+
+.list-button.listed:hover {
+    -fx-background-color: -oh-surface-2;
+}
+
+.list-button:disabled {
+    -fx-opacity: 0.5;
+}
+
+.list-remove > .label {
+    -fx-text-fill: -oh-danger;
+}
+
+.progress-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: -oh-text;
+    -fx-padding: 0 6;
+}
+
+.progress-btn {
+    -fx-background-color: -oh-surface-2;
+    -fx-background-radius: 999;
+    -fx-text-fill: -oh-text;
+    -fx-font-size: 14px;
+    -fx-min-width: 36;
+    -fx-padding: 4 10;
+    -fx-cursor: hand;
+}
+
+.progress-btn:hover {
+    -fx-background-color: -oh-accent;
+    -fx-text-fill: -oh-on-accent;
+}
+
+.progress-btn:disabled {
+    -fx-opacity: 0.4;
+}

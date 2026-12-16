@@ -7,6 +7,11 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 
 import com.otakuhub.model.Anime;
+import com.otakuhub.model.AiringInfo;
+import com.otakuhub.model.AnimeDetails;
+import com.otakuhub.model.AnimePage;
+import com.otakuhub.model.FeaturedAnime;
+import com.otakuhub.util.NewEpisode;
 import com.otakuhub.model.HomeSections;
 import com.otakuhub.service.AnimeApiException.Reason;
 
@@ -24,6 +29,7 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -50,6 +56,12 @@ public class AnimeService {
     private static final String HOME_QUERY = loadQuery("home.graphql");
     private static final String GENRE_QUERY = loadQuery("genre.graphql");
     private static final String DETAILS_QUERY = loadQuery("details.graphql");
+    private static final String BROWSE_QUERY = loadQuery("browse.graphql");
+    private static final String AIRING_QUERY = loadQuery("airing.graphql");
+    private static final int AIRING_PAGE_SIZE = 50;
+
+    private static final int BROWSE_PAGE_SIZE = 24;
+    private static final int SUGGESTION_COUNT = 6;
 
     // Retry policy for transient failures (network errors, HTTP 429 and 5xx)
     private static final int MAX_ATTEMPTS = 3;
@@ -62,7 +74,7 @@ public class AnimeService {
     private static long lastRequestAtMillis = 0;
 
     // Shared by every AnimeService instance (one is created per details page)
-    private static final Map<Integer, Anime> animeDetailsCache = new ConcurrentHashMap<>();
+    private static final Map<Integer, AnimeDetails> animeDetailsCache = new ConcurrentHashMap<>();
 
 
     // Public API
@@ -73,6 +85,7 @@ public class AnimeService {
         JsonObject data = query("home", HOME_QUERY, new JsonObject());
 
         return new HomeSections(
+                parseFeatured(data),
                 parseMediaList(data, "trending"),
                 parseMediaList(data, "classics"),
                 parseMediaList(data, "newToAnime"));
@@ -87,17 +100,32 @@ public class AnimeService {
         return parseMediaList(query("genre " + genre, GENRE_QUERY, variables), "Page");
     }
 
-    /** Full details of an anime, by its AniList id. Results are cached. */
-    public Anime getAnimeDetails(int id) throws IOException {
+    /** One page (24 anime) of the anime matching the filters; pages start at 1. */
+    public AnimePage browse(BrowseQuery browseQuery, int page) throws IOException {
 
-        // Check cache first
-        Anime cached = animeDetailsCache.get(id);
+        JsonObject data = query("browse page " + page, BROWSE_QUERY,
+                browseQuery.toVariables(page, BROWSE_PAGE_SIZE));
 
+        return new AnimePage(parseMediaList(data, "Page"), page, hasNextPage(data));
+    }
+
+    /** The few anime whose title best matches the text, for the search suggestions. */
+    public List<Anime> suggest(String text) throws IOException {
+
+        BrowseQuery suggestionQuery = BrowseQuery.empty().withSearch(text).withSort("SEARCH_MATCH");
+
+        return parseMediaList(query("suggestions", BROWSE_QUERY,
+                suggestionQuery.toVariables(1, SUGGESTION_COUNT)), "Page");
+    }
+
+    /** Full details of an anime (characters, related, links…), by its AniList id. Results are cached. */
+    public AnimeDetails getAnimeDetails(int id) throws IOException {
+
+        AnimeDetails cached = animeDetailsCache.get(id);
         if (cached != null) {
             return cached;
         }
 
-        // If not in cache, fetch from API and cache it
         JsonObject variables = new JsonObject();
         variables.addProperty("id", id);
 
@@ -105,40 +133,8 @@ public class AnimeService {
         JsonObject data = query(label, DETAILS_QUERY, variables);
 
         try {
-            JsonObject media = data.getAsJsonObject("Media");
-
-            String type = formatEnum(getString(media, "format", null), "Unknown");
-            String status = formatEnum(getString(media, "status", null), "Unknown");
-            int episodes = getInt(media, "episodes", 0);
-            String synopsis = getString(media, "description", "");
-
-            String year = getString(media, "seasonYear", null);
-            if (year == null && !isMissing(media, "startDate")) {
-                year = getString(media.getAsJsonObject("startDate"), "year", null);
-            }
-
-            List<String> studios = new ArrayList<>();
-            if (!isMissing(media, "studios")) {
-                for (JsonElement node : media.getAsJsonObject("studios").getAsJsonArray("nodes")) {
-                    studios.add(node.getAsJsonObject().get("name").getAsString());
-                }
-            }
-
-            List<String> genres = new ArrayList<>();
-            if (!isMissing(media, "genres")) {
-                for (JsonElement genre : media.getAsJsonArray("genres")) {
-                    genres.add(genre.getAsString());
-                }
-            }
-
-            JsonObject cover = media.getAsJsonObject("coverImage");
-            String image = getString(cover, "extraLarge", getString(cover, "large", null));
-
-            Anime details = new Anime(id, getTitle(media), image, getScore(media),
-                    type, status, studios, episodes, year == null ? "Unknown" : year, genres, synopsis);
-
+            AnimeDetails details = DetailsParser.parse(data.getAsJsonObject("Media"));
             animeDetailsCache.put(id, details);
-
             return details;
 
         } catch (RuntimeException e) {
@@ -268,6 +264,12 @@ public class AnimeService {
     private static void throttle() throws InterruptedIOException {
 
         synchronized (THROTTLE_LOCK) {
+
+            // A cancelled request (newer text or filters) gives its turn away without being sent
+            if (Thread.currentThread().isInterrupted()) {
+                throw new InterruptedIOException("Request cancelled before it was sent");
+            }
+
             long waitMillis = lastRequestAtMillis + MIN_REQUEST_INTERVAL_MILLIS - System.currentTimeMillis();
 
             if (waitMillis > 0) {
@@ -325,7 +327,17 @@ public class AnimeService {
                 int id = media.get("id").getAsInt();
                 String image = media.getAsJsonObject("coverImage").get("large").getAsString();
 
-                animeList.add(new Anime(id, getTitle(media), image, getScore(media)));
+                Anime anime = new Anime(id, getTitle(media), image, getScore(media));
+
+                // Only the browse query asks for these; the card hides what is missing
+                if (!isMissing(media, "format")) {
+                    anime.setType(formatEnum(media.get("format").getAsString(), null));
+                }
+                if (!isMissing(media, "seasonYear")) {
+                    anime.setYear(String.valueOf(media.get("seasonYear").getAsInt()));
+                }
+
+                animeList.add(anime);
 
             } catch (RuntimeException e) {
                 LOGGER.log(System.Logger.Level.WARNING, "Skipping malformed anime entry in " + pageKey, e);
@@ -335,8 +347,95 @@ public class AnimeService {
         return animeList;
     }
 
+    /** Total and aired episodes of the given anime, by id; one request per 50 ids. */
+    public Map<Integer, AiringInfo> getAiringInfo(List<Integer> ids) throws IOException {
+
+        Map<Integer, AiringInfo> result = new HashMap<>();
+
+        for (int from = 0; from < ids.size(); from += AIRING_PAGE_SIZE) {
+            List<Integer> chunk = ids.subList(from, Math.min(from + AIRING_PAGE_SIZE, ids.size()));
+
+            JsonArray idArray = new JsonArray();
+            chunk.forEach(idArray::add);
+            JsonObject variables = new JsonObject();
+            variables.add("ids", idArray);
+
+            String label = "airing " + chunk.size();
+            JsonObject data = query(label, AIRING_QUERY, variables);
+
+            try {
+                for (JsonElement element : data.getAsJsonObject("Page").getAsJsonArray("media")) {
+                    JsonObject media = element.getAsJsonObject();
+                    int total = getInt(media, "episodes", 0);
+                    Integer next = isMissing(media, "nextAiringEpisode") ? null
+                            : media.getAsJsonObject("nextAiringEpisode").get("episode").getAsInt();
+                    result.put(media.get("id").getAsInt(), new AiringInfo(total,
+                            NewEpisode.airedEpisodes(next, getString(media, "status", null), total)));
+                }
+            } catch (RuntimeException e) {
+                throw new AnimeApiException(Reason.INVALID_RESPONSE, "Malformed " + label, e);
+            }
+        }
+
+        return result;
+    }
+
+    private static final int FEATURED_COUNT = 5;
+
+    // Banner entries: trending anime with a banner image; a broken entry is skipped, never fatal
+    private static List<FeaturedAnime> parseFeatured(JsonObject data) {
+
+        List<FeaturedAnime> featured = new ArrayList<>();
+        JsonElement page = data.get("featured");
+
+        if (page == null || !page.isJsonObject() || isMissing(page.getAsJsonObject(), "media")) {
+            return featured;
+        }
+
+        for (JsonElement element : page.getAsJsonObject().getAsJsonArray("media")) {
+            if (featured.size() == FEATURED_COUNT) {
+                break;
+            }
+            try {
+                JsonObject media = element.getAsJsonObject();
+                String banner = getString(media, "bannerImage", null);
+                if (banner == null) {
+                    continue;
+                }
+
+                List<String> genres = new ArrayList<>();
+                if (!isMissing(media, "genres")) {
+                    media.getAsJsonArray("genres").forEach(genre -> genres.add(genre.getAsString()));
+                }
+
+                Anime anime = new Anime(media.get("id").getAsInt(), getTitle(media),
+                        media.getAsJsonObject("coverImage").get("large").getAsString(), getScore(media));
+
+                featured.add(new FeaturedAnime(anime, banner, genres, getString(media, "description", "")));
+
+            } catch (RuntimeException e) {
+                LOGGER.log(System.Logger.Level.WARNING, "Skipping malformed banner entry", e);
+            }
+        }
+
+        return featured;
+    }
+
+    private static boolean hasNextPage(JsonObject data) {
+
+        JsonObject page = data.getAsJsonObject("Page");
+        JsonElement pageInfo = page.get("pageInfo");
+
+        return pageInfo != null && pageInfo.isJsonObject()
+                && getBoolean(pageInfo.getAsJsonObject(), "hasNextPage");
+    }
+
+    private static boolean getBoolean(JsonObject obj, String key) {
+        return !isMissing(obj, key) && obj.get(key).getAsBoolean();
+    }
+
     // English title when there is one (romaji titles can be very long), else romaji
-    private static String getTitle(JsonObject media) {
+    static String getTitle(JsonObject media) {
 
         JsonObject title = media.getAsJsonObject("title");
         String english = getString(title, "english", null);
@@ -345,7 +444,7 @@ public class AnimeService {
     }
 
     // AniList scores are out of 100; the app shows them out of 10
-    private static double getScore(JsonObject media) {
+    static double getScore(JsonObject media) {
         return getInt(media, "averageScore", 0) / 10.0;
     }
 
@@ -376,16 +475,16 @@ public class AnimeService {
 
     // Null-safe JSON accessors
 
-    private static boolean isMissing(JsonObject obj, String key) {
+    static boolean isMissing(JsonObject obj, String key) {
         JsonElement value = obj.get(key);
         return value == null || value.isJsonNull();
     }
 
-    private static String getString(JsonObject obj, String key, String defaultValue) {
+    static String getString(JsonObject obj, String key, String defaultValue) {
         return isMissing(obj, key) ? defaultValue : obj.get(key).getAsString();
     }
 
-    private static int getInt(JsonObject obj, String key, int defaultValue) {
+    static int getInt(JsonObject obj, String key, int defaultValue) {
         return isMissing(obj, key) ? defaultValue : obj.get(key).getAsInt();
     }
 

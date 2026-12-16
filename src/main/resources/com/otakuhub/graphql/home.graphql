@@ -1,5 +1,14 @@
 # Home page rows, fetched in a single request to save rate limit
 query ($perPage: Int = 25) {
+  # Home banner: trending anime that have a wide banner image (5 are kept)
+  featured: Page(perPage: 10) {
+    media(type: ANIME, isAdult: false, sort: TRENDING_DESC) {
+      ...card
+      bannerImage
+      genres
+      description(asHtml: false)
+    }
+  }
   trending: Page(perPage: $perPage) {
     media(type: ANIME, isAdult: false, sort: TRENDING_DESC) { ...card }
   }

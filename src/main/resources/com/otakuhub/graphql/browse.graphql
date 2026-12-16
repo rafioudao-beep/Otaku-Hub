@@ -1,0 +1,21 @@
+# One page of anime matching the filters (search, Movies and Season pages, suggestions).
+# Unset filters must be left out of the variables: format_in: null makes AniList fail with a 500.
+query (
+  $page: Int, $perPage: Int, $search: String, $genres: [String], $year: Int,
+  $season: MediaSeason, $formats: [MediaFormat], $status: MediaStatus, $sort: [MediaSort]
+) {
+  Page(page: $page, perPage: $perPage) {
+    pageInfo { hasNextPage }
+    media(
+      type: ANIME, isAdult: false, search: $search, genre_in: $genres, seasonYear: $year,
+      season: $season, format_in: $formats, status: $status, sort: $sort
+    ) {
+      id
+      title { romaji english }
+      coverImage { large }
+      averageScore
+      format
+      seasonYear
+    }
+  }
+}

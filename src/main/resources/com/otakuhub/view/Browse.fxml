@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!-- Results grid shared by search results, Movies and Season -->
+<ScrollPane fx:id="scrollPane"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.otakuhub.controller.BrowseController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="ALWAYS">
+   <content>
+      <VBox spacing="24" styleClass="section, browse-page">
+         <children>
+
+            <VBox spacing="4">
+               <HBox spacing="16" alignment="CENTER_LEFT">
+                  <Label fx:id="titleLabel" styleClass="browse-title" wrapText="true"/>
+
+                  <HBox fx:id="seasonNav" spacing="8" alignment="CENTER_LEFT" visible="false" managed="false">
+                     <Button fx:id="previousSeasonButton" onAction="#previousSeason" styleClass="season-arrow">
+                        <graphic><FontIcon iconLiteral="fas-chevron-left" styleClass="season-arrow-icon"/></graphic>
+                     </Button>
+                     <Button fx:id="nextSeasonButton" onAction="#nextSeason" styleClass="season-arrow">
+                        <graphic><FontIcon iconLiteral="fas-chevron-right" styleClass="season-arrow-icon"/></graphic>
+                     </Button>
+                  </HBox>
+               </HBox>
+               <Region styleClass="underline"/>
+            </VBox>
+
+            <FlowPane fx:id="filterBar" hgap="12" vgap="12" styleClass="filter-bar"/>
+
+            <FlowPane fx:id="grid" hgap="24" vgap="16" styleClass="browse-grid"/>
+
+            <VBox fx:id="footer" alignment="CENTER" styleClass="browse-footer"/>
+
+         </children>
+      </VBox>
+   </content>
+</ScrollPane>
