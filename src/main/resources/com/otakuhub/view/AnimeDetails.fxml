@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/25" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.otakuhub.controller.AnimeDetailsController"
+            fitToWidth="true"
+            pannable="true"
+            vbarPolicy="ALWAYS"
+            hbarPolicy="NEVER"
+            prefHeight="600">
+   <content>
+   
+        <VBox spacing="40" styleClass="details-container">
+
+            <Button fx:id="backButton" onAction="#backToHome" text="Back" styleClass="back-btn">
+                <graphic>
+                     <FontIcon iconLiteral="fas-arrow-left" styleClass="back-icon"/>
+                </graphic>
+            </Button>
+
+            <HBox spacing="100" styleClass="data-container">
+                <children>
+
+                    <!-- Anime image -->
+                    <VBox>
+                    <children>
+                        <StackPane>
+                            <clip>
+                                <Rectangle width="250" height="400" arcWidth="16" arcHeight="16"/>
+                            </clip>
+                            <ImageView  fx:id="animeView"
+                                        fitHeight="400" 
+                                        fitWidth="250" 
+                                        pickOnBounds="true" 
+                                        preserveRatio="false"/>
+                        </StackPane>
+                    </children>
+                    </VBox>
+
+                    <!-- Details -->
+                    <VBox spacing="40">
+                    <children>
+                        
+                        <Label fx:id="animeTitleLabel" 
+                               styleClass="top-title"/>
+
+                        <HBox spacing="120">
+                            <VBox spacing="25" styleClass="left-label" minWidth="-Infinity">
+                                <children>
+                                    <Label text="Score :" />
+                                    <Label text="Type :" />
+                                    <Label text="Status :" />
+                                    <Label text="Year :" />
+                                    <Label text="Episodes :" />
+                                    <Label text="Studios :" />
+                                    <Label text="Genres :" />
+                                </children>
+                            </VBox>
+
+                            <VBox spacing="25" styleClass="right-label">
+                                <children>
+                                    <Label fx:id="scoreLabel" />
+                                    <Label fx:id="typeLabel" />
+                                    <Label fx:id="statusLabel" />
+                                    <Label fx:id="yearLabel" />
+                                    <Label fx:id="episodesLabel" />
+                                    <Label fx:id="studiosLabel" />
+                                    <Label fx:id="genresLabel" />
+                                </children>
+                            </VBox>
+                        </HBox>
+
+                    </children>
+                    </VBox>
+                </children>
+            </HBox>
+
+            <!-- Synopsis -->
+            <VBox spacing="30" fillWidth="false" styleClass="synopsis-container">
+                <children>
+                    <VBox spacing="2">
+                        <Label text="Synopsis" styleClass="synopsis-label"/>
+                        <Region styleClass="underline"/>
+                    </VBox>
+                    <Label fx:id="synopsisArea" maxWidth="900" wrapText="true" styleClass="synopsis-content" />
+                    <Button fx:id="retryButton" text="Retry" onAction="#retryLoad" styleClass="retry-btn"
+                            visible="false" managed="false"/>
+                </children>
+            </VBox>
+
+            <!-- footer -->
+            <HBox spacing="90" styleClass="footer">
+
+                <VBox spacing="40" styleClass="">
+                    <Label text="OtakuHub is an anime discovery platform powered by AniList.&#10;Explore trending, top-rated and seasonal anime."/>
+
+                    <Label text="© 2026 OtakuHub - All rights reserved"/>
+                </VBox>
+
+                <HBox spacing="55" styleClass="contact" alignment="center">
+                    <FontIcon iconLiteral="fab-github" styleClass="footer-icon"/>
+                    <FontIcon iconLiteral="fab-linkedin" styleClass="footer-icon"/>
+                    <FontIcon iconLiteral="fas-envelope" styleClass="footer-icon"/>
+                </HBox>
+
+            </HBox>
+
+        </VBox>
+
+    </content>
+</ScrollPane>

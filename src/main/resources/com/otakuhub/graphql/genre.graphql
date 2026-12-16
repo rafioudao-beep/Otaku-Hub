@@ -1,0 +1,11 @@
+# Most popular anime of one genre
+query ($genre: String, $perPage: Int = 25) {
+  Page(perPage: $perPage) {
+    media(type: ANIME, isAdult: false, genre: $genre, sort: POPULARITY_DESC) {
+      id
+      title { romaji english }
+      coverImage { large }
+      averageScore
+    }
+  }
+}

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+ <?import javafx.scene.control.Button?>
+ <?import javafx.scene.control.Label?>
+ <?import javafx.scene.control.ScrollPane?>
+ <?import javafx.scene.layout.HBox?>
+ <?import javafx.scene.layout.VBox?>
+ <?import javafx.scene.layout.FlowPane?>
+ <?import javafx.scene.layout.Region?>
+ <?import org.kordamp.ikonli.javafx.FontIcon?>
+ 
+ <ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+             fx:controller="com.otakuhub.controller.HomeContentController"
+             fitToWidth="true"
+             pannable="true"
+             vbarPolicy="ALWAYS"
+             hbarPolicy="NEVER"
+             prefHeight="600">
+         <content>
+            <VBox spacing="25" fillWidth="true" styleClass="main-vbox">
+               <children>
+
+                  <VBox spacing="25" styleClass="section">
+                     <children>
+               
+                       <VBox spacing="2" fillWidth="false">
+                                 
+                                 <Label text="Anime Genres" styleClass="section-title">
+                                    <graphic>
+                                       <FontIcon iconLiteral="fas-layer-group" styleClass="section-icon"/>
+                                    </graphic>
+                                 </Label>
+
+                              <Region styleClass="underline"/>
+                        </VBox>  
+                       
+                        <FlowPane hgap="30" vgap="15" styleClass="genre-flow">
+                           <children>
+                              <Button text="Action" userData="Action" onAction="#handleGenreClick"/>
+                              <Button text="Adventure" userData="Adventure" onAction="#handleGenreClick"/>
+                              <Button text="Comedy" userData="Comedy" onAction="#handleGenreClick"/>
+                              <Button text="Drama" userData="Drama" onAction="#handleGenreClick"/>
+                              <Button text="Romance" userData="Romance" onAction="#handleGenreClick"/>
+                              <Button text="Slice of Life" userData="Slice of Life" onAction="#handleGenreClick"/>
+                              <Button text="Fantasy" userData="Fantasy" onAction="#handleGenreClick"/>
+                              <Button text="Psychological" userData="Psychological" onAction="#handleGenreClick"/>
+                              <Button text="Sci-Fi" userData="Sci-Fi" onAction="#handleGenreClick"/>
+                              <Button text="Sports" userData="Sports" onAction="#handleGenreClick"/>
+                              <Button text="Horror" userData="Horror" onAction="#handleGenreClick"/>
+                              <Button text="Music" userData="Music" onAction="#handleGenreClick"/>
+                              <Button text="Ecchi" userData="Ecchi" onAction="#handleGenreClick"/>
+                              <Button text="Supernatural" userData="Supernatural" onAction="#handleGenreClick"/>
+                              <Button text="Mystery" userData="Mystery" onAction="#handleGenreClick"/>
+                           </children>
+                        </FlowPane>
+                     </children>
+                  </VBox>
+
+
+                  <!-- Section for genre choice (hidden by default) -->
+                  <VBox fx:id="genreResultSection"
+                        styleClass="section"
+                        spacing="10"
+                        visible="false"
+                        managed="false">
+
+                     <ScrollPane fitToHeight="true"
+                                 hbarPolicy="NEVER" 
+                                 vbarPolicy="NEVER"
+                                 pannable="true"
+                                 prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                  
+                              <HBox fx:id="genreAnimeContainer" spacing="20"/>
+
+                     </ScrollPane>
+
+                  </VBox>
+                  
+
+                  <!-- Section 2 -->
+                  <VBox spacing="25" styleClass="section">
+                     <children>
+
+                        <VBox spacing="2" fillWidth="false">
+                              
+                              <Label text="New to Anime?" styleClass="section-title">
+                                 <graphic>
+                                    <FontIcon iconLiteral="fas-bolt" styleClass="section-icon"/>
+                                 </graphic>
+                              </Label>
+                           
+
+                           <Region styleClass="underline"/>
+                        </VBox>
+
+                        <ScrollPane fitToHeight="true" 
+                                    hbarPolicy="NEVER"
+                                    vbarPolicy="NEVER"
+                                    pannable="true"
+                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                           <content>
+                              <HBox fx:id="newToAnimeContainer" spacing="20"/>
+                           </content>
+                        </ScrollPane>
+
+                     </children>
+                  </VBox>
+
+
+                  <!-- Section 3 : section for trending anime -->
+                  <VBox spacing="25" styleClass="section">
+                     <children>
+                        <VBox spacing="2" fillWidth="false">
+                              
+                              <Label text="Trending Anime" styleClass="section-title">
+                                 <graphic>
+                                    <FontIcon iconLiteral="fas-fire" styleClass="section-icon"/>
+                                 </graphic>
+                              </Label>
+
+                           <Region styleClass="underline"/>
+                        </VBox>
+
+                        <ScrollPane fitToHeight="true"
+                                    vbarPolicy="NEVER" 
+                                    hbarPolicy="NEVER"
+                                    pannable="true"
+                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                           <content>
+                              <HBox fx:id="trendingAnimeContainer" spacing="20"/>
+                           </content>
+                        </ScrollPane>
+
+                     </children>
+                  </VBox>
+
+
+                  <!-- Section 4 : section for classics -->
+                  <VBox spacing="25" styleClass="section">
+                     <children>
+
+                        <VBox spacing="2" fillWidth="false">
+                              <Label text="Classic Anime" styleClass="section-title">
+                                 <graphic>   
+                                    <FontIcon iconLiteral="fas-crown" styleClass="section-icon"/>
+                                 </graphic>
+                              </Label>
+                           
+                              <Region styleClass="underline"/> 
+                        </VBox>
+
+                        <ScrollPane fitToHeight="true"
+                                    pannable="true" 
+                                    hbarPolicy="NEVER"
+                                    vbarPolicy="NEVER"
+                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
+                           <content>
+                              <HBox fx:id="topAnimeContainer" spacing="20"/>
+                           </content>
+                        </ScrollPane>
+
+                     </children>
+                  </VBox>
+
+
+                  <!-- footer -->
+                  <HBox spacing="90" styleClass="footer">
+
+                     <VBox spacing="40" styleClass="">
+                        <Label text="OtakuHub is an anime discovery platform powered by AniList.&#10;Explore trending, top-rated and seasonal anime."/>
+
+                        <Label text="© 2026 OtakuHub - All rights reserved"/>
+                     </VBox>
+
+                     <HBox spacing="55" styleClass="contact" alignment="center">
+                        <FontIcon iconLiteral="fab-github" styleClass="footer-icon"/>
+                        <FontIcon iconLiteral="fab-linkedin" styleClass="footer-icon"/>
+                        <FontIcon iconLiteral="fas-envelope" styleClass="footer-icon"/>
+                     </HBox>
+
+                  </HBox>
+
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
