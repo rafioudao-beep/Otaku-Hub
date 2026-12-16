@@ -2,12 +2,16 @@ package com.otakuhub.controller;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Optional;
 
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
@@ -28,6 +32,10 @@ import org.kordamp.ikonli.javafx.FontIcon;
 
 import com.otakuhub.model.Anime;
 import com.otakuhub.model.AnimeDetails;
+import com.otakuhub.model.ListEntry;
+import com.otakuhub.model.ListStatus;
+import com.otakuhub.model.MyList;
+import com.otakuhub.service.MyListStore;
 import com.otakuhub.model.AnimeDetails.CharacterRole;
 import com.otakuhub.model.AnimeDetails.ExternalLink;
 import com.otakuhub.model.AnimeDetails.RelatedAnime;
@@ -66,6 +74,17 @@ public class AnimeDetailsController {
     @FXML private HBox relatedRow;
     @FXML private VBox recommendationsSection;
     @FXML private HBox recommendationsRow;
+    @FXML private MenuButton listButton;
+    @FXML private FontIcon listIcon;
+    @FXML private HBox progressBox;
+    @FXML private Label progressLabel;
+    @FXML private Button minusButton;
+    @FXML private Button plusButton;
+
+    private final MyList myList = MyListStore.shared();
+    private final Runnable listListener = this::showListState;
+    // The full anime once details are loaded: the list needs its episode count
+    private Anime loadedAnime;
 
     private static final double PORTRAIT_WIDTH = 56;
     private static final double PORTRAIT_HEIGHT = 80;
@@ -84,6 +103,19 @@ public class AnimeDetailsController {
     public void setAnime(Anime anime) {
 
         this.anime = anime;
+
+        // Follow list changes (made here or elsewhere) only while this page is on screen
+        animeView.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene == null) {
+                myList.removeListener(listListener);
+            } else {
+                myList.removeListener(listListener);
+                myList.addListener(listListener);
+                showListState();
+            }
+        });
+        buildListMenu();
+        showListState();
 
         // Show what the card already knows while the full details load
         animeView.setImage(new Image(anime.getImageUrl(), true));
@@ -110,6 +142,9 @@ public class AnimeDetailsController {
 
         task.setOnSucceeded(e -> {
             AnimeDetails details = task.getValue();
+            loadedAnime = details.anime();
+            listButton.setDisable(false);
+            showListState();
             setAnimeDetails(details.anime());
             showExtras(details);
         });
@@ -150,6 +185,58 @@ public class AnimeDetailsController {
         synopsisArea.setText(cleanSynopsis(anime.getSynopsis()));
     }
 
+
+    private void buildListMenu() {
+        listButton.getItems().clear();
+        for (ListStatus status : ListStatus.values()) {
+            MenuItem item = new MenuItem(status.label());
+            item.setOnAction(e -> myList.put(loadedAnime, status));
+            listButton.getItems().add(item);
+        }
+        MenuItem remove = new MenuItem("Remove from my list");
+        remove.getStyleClass().add("list-remove");
+        remove.setOnAction(e -> myList.remove(anime.getId()));
+        listButton.getItems().addAll(new SeparatorMenuItem(), remove);
+    }
+
+    // Button text, menu and episode counter from the list
+    private void showListState() {
+
+        Optional<ListEntry> entry = myList.get(anime.getId());
+        boolean listed = entry.isPresent();
+
+        listButton.setText(listed ? entry.get().status().label() : "Add to my list");
+        listIcon.setIconLiteral(listed ? "fas-check" : "fas-plus");
+        listButton.getStyleClass().remove("listed");
+        if (listed) {
+            listButton.getStyleClass().add("listed");
+        }
+        // The separator and "Remove" only make sense for a listed anime
+        int count = listButton.getItems().size();
+        listButton.getItems().get(count - 1).setVisible(listed);
+        listButton.getItems().get(count - 2).setVisible(listed);
+
+        boolean showProgress = listed && entry.get().status() != ListStatus.PLAN_TO_WATCH;
+        progressBox.setVisible(showProgress);
+        progressBox.setManaged(showProgress);
+        if (showProgress) {
+            ListEntry current = entry.get();
+            progressLabel.setText("Episode " + current.progress()
+                    + (current.totalEpisodes() > 0 ? " / " + current.totalEpisodes() : ""));
+            minusButton.setDisable(current.progress() == 0);
+            plusButton.setDisable(current.totalEpisodes() > 0 && current.progress() >= current.totalEpisodes());
+        }
+    }
+
+    @FXML
+    private void episodeWatched(ActionEvent event) {
+        myList.increment(anime.getId());
+    }
+
+    @FXML
+    private void episodeBack(ActionEvent event) {
+        myList.decrement(anime.getId());
+    }
 
     // Banner, next episode, links, characters, related anime and recommendations
     private void showExtras(AnimeDetails details) {

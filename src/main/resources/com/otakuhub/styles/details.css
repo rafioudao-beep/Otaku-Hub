@@ -145,3 +145,88 @@
     -fx-pref-height: 260;
     -fx-min-height: 260;
 }
+
+/* My list controls */
+.list-button {
+    -fx-background-color: -oh-accent;
+    -fx-background-radius: 999;
+    -fx-text-fill: -oh-on-accent;
+    -fx-font-family: "Poppins SemiBold";
+    -fx-font-size: 14px;
+    -fx-padding: 6 16;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+
+.list-button > .label {
+    -fx-text-fill: -oh-on-accent;
+}
+
+.list-button > .arrow-button > .arrow {
+    -fx-background-color: -oh-on-accent;
+}
+
+.list-button:hover {
+    -fx-background-color: -oh-accent-hover;
+}
+
+.list-button-icon {
+    -fx-icon-color: -oh-on-accent;
+    -fx-icon-size: 12;
+}
+
+/* Already listed: outlined, so "Add" stands out more than the current status */
+.list-button.listed {
+    -fx-background-color: transparent;
+    -fx-border-color: -oh-accent;
+    -fx-border-radius: 999;
+}
+
+.list-button.listed > .label {
+    -fx-text-fill: -oh-accent;
+}
+
+.list-button.listed > .arrow-button > .arrow {
+    -fx-background-color: -oh-accent;
+}
+
+.list-button.listed .list-button-icon {
+    -fx-icon-color: -oh-accent;
+}
+
+.list-button.listed:hover {
+    -fx-background-color: -oh-surface-2;
+}
+
+.list-button:disabled {
+    -fx-opacity: 0.5;
+}
+
+.list-remove > .label {
+    -fx-text-fill: -oh-danger;
+}
+
+.progress-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: -oh-text;
+    -fx-padding: 0 6;
+}
+
+.progress-btn {
+    -fx-background-color: -oh-surface-2;
+    -fx-background-radius: 999;
+    -fx-text-fill: -oh-text;
+    -fx-font-size: 14px;
+    -fx-min-width: 36;
+    -fx-padding: 4 10;
+    -fx-cursor: hand;
+}
+
+.progress-btn:hover {
+    -fx-background-color: -oh-accent;
+    -fx-text-fill: -oh-on-accent;
+}
+
+.progress-btn:disabled {
+    -fx-opacity: 0.4;
+}

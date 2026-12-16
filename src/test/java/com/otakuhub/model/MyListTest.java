@@ -112,6 +112,18 @@ class MyListTest {
     }
 
     @Test
+    void removedListenerIsNoLongerCalled() {
+        AtomicInteger calls = new AtomicInteger();
+        Runnable listener = calls::incrementAndGet;
+        list.addListener(listener);
+        list.removeListener(listener);
+
+        list.put(anime(1, 12), ListStatus.WATCHING);
+
+        assertEquals(0, calls.get());
+    }
+
+    @Test
     void updateTotalOnlySavesWhenChanged() {
         list.put(anime(1, 0), ListStatus.WATCHING);
         list.updateTotal(1, 12);

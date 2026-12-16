@@ -107,6 +107,10 @@ public class MyList {
         listeners.add(listener);
     }
 
+    public void removeListener(Runnable listener) {
+        listeners.remove(listener);
+    }
+
     private void store(ListEntry entry) {
         entries.put(entry.animeId(), entry);
         changed();
