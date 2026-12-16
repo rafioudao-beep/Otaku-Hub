@@ -10,11 +10,15 @@ import javafx.concurrent.Task;
 
 import com.otakuhub.model.Anime;
 import com.otakuhub.service.AnimeService;
+import com.otakuhub.service.JikanApiException;
 import static com.otakuhub.util.ApiDataCleaner.cleanSynopsis;
 
 public class AnimeDetailsController {
 
+    private static final System.Logger LOGGER = System.getLogger(AnimeDetailsController.class.getName());
+
     @FXML private Button backButton;
+    @FXML private Button retryButton;
     @FXML private ImageView animeView;
     @FXML private Label animeTitleLabel;
     @FXML private Label scoreLabel;
@@ -28,7 +32,7 @@ public class AnimeDetailsController {
 
     private AnimeService animeService = new AnimeService();
     private HomeController homeController;
-    private Anime anime; 
+    private Anime anime;
 
     public void setHomeController(HomeController homeController) {
         this.homeController = homeController;
@@ -38,24 +42,49 @@ public class AnimeDetailsController {
     public void setAnime(Anime anime) {
 
         this.anime = anime;
-         
+
+        // Show what the card already knows while the full details load
+        animeView.setImage(new Image(anime.getImageUrl(), true));
+        animeTitleLabel.setText(anime.getTitle());
+        scoreLabel.setText(String.valueOf(anime.getScore()));
+
+        loadDetails();
+    }
+
+
+    private void loadDetails() {
+
+        setRetryVisible(false);
+        synopsisArea.setText("Loading details...");
+
+        int animeId = anime.getId();
+
         Task<Anime> task = new Task<>() {
             @Override
             protected Anime call() throws Exception {
-                return animeService.getAnimeDetails(anime.getId());
+                return animeService.getAnimeDetails(animeId);
             }
         };
 
         task.setOnSucceeded(e -> setAnimeDetails(task.getValue()));
-        task.setOnFailed(e -> task.getException().printStackTrace());
 
-        new Thread(task).start();
+        task.setOnFailed(e -> {
+            Throwable error = task.getException();
+            LOGGER.log(System.Logger.Level.WARNING, "Failed to load details of anime " + animeId, error);
 
+            synopsisArea.setText(JikanApiException.userMessageFor(error));
+            setRetryVisible(true);
+        });
+
+        Thread thread = new Thread(task, "anime-details-loader");
+        // Do not keep the application alive once the window is closed
+        thread.setDaemon(true);
+        thread.start();
     }
 
-    
+
     public void setAnimeDetails(Anime anime) {
-        
+
         animeView.setImage(new Image(anime.getImageUrl(), true));
         animeTitleLabel.setText(anime.getTitle());
         scoreLabel.setText(String.valueOf(anime.getScore()));
@@ -69,10 +98,22 @@ public class AnimeDetailsController {
     }
 
 
+    private void setRetryVisible(boolean visible) {
+        retryButton.setVisible(visible);
+        retryButton.setManaged(visible);
+    }
+
+
+    @FXML
+    private void retryLoad(ActionEvent event) {
+        loadDetails();
+    }
+
+
     @FXML
     public void backToHome(ActionEvent event) {
         homeController.showHomeContent();
     }
 
-    
+
 }

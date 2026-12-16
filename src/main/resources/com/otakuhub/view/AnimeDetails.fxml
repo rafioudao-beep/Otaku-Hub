@@ -95,6 +95,8 @@
                         <Region styleClass="underline"/>
                     </VBox>
                     <Label fx:id="synopsisArea" maxWidth="900" wrapText="true" styleClass="synopsis-content" />
+                    <Button fx:id="retryButton" text="Retry" onAction="#retryLoad" styleClass="retry-btn"
+                            visible="false" managed="false"/>
                 </children>
             </VBox>
 

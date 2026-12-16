@@ -253,3 +253,44 @@
 .contact{
     -fx-padding: -45 0 0 0;
 }
+
+/* Load error and empty states */
+.load-error {
+    -fx-background-color: #1a1a1a;
+    -fx-background-radius: 8;
+    -fx-padding: 20 24;
+}
+
+.load-error-message {
+    -fx-font-size: 15px;
+    -fx-text-fill: #d9d9d9;
+    -fx-graphic-text-gap: 10;
+}
+
+.load-error-icon {
+    -fx-icon-color: #afe607;
+    -fx-icon-size: 18;
+}
+
+.load-empty-message {
+    -fx-font-size: 15px;
+    -fx-text-fill: #9a9a9a;
+    -fx-padding: 20 0;
+}
+
+.retry-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: #afe607;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 18;
+    -fx-text-fill: #afe607;
+    -fx-cursor: hand;
+}
+
+.retry-btn:hover {
+    -fx-background-color: #afe607;
+    -fx-text-fill: #0e0e0e;
+}
