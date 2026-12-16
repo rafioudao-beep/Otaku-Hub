@@ -42,11 +42,14 @@ done
     --strip-debug --no-header-files --no-man-pages \
     --output "$WORK/runtime"
 
+# Windows wants an .ico for every package type, including app-image
 ICON=packaging/otaku-hub.png
+if [[ "${OS:-}" == "Windows_NT" ]]; then
+    ICON=packaging/otaku-hub.ico
+fi
 EXTRA=()
 case "$TYPE" in
     msi|exe)
-        ICON=packaging/otaku-hub.ico
         # Per-user install: no administrator rights needed. The upgrade id lets a newer
         # installer replace an older version.
         EXTRA=(--win-per-user-install --win-menu --win-menu-group "Otaku-Hub" --win-shortcut
