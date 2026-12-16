@@ -51,6 +51,9 @@ final class SearchBox {
     // Bumped on every keystroke: an answer for older text is dropped
     private long requestToken;
 
+    // Cancelled when the text changes: a request still waiting for its turn is never sent
+    private Task<List<Anime>> currentTask;
+
     SearchBox(TextField field, Navigator navigator, Consumer<String> openResults) {
         this.field = field;
         this.navigator = navigator;
@@ -63,6 +66,7 @@ final class SearchBox {
 
         field.textProperty().addListener((obs, oldText, newText) -> {
             requestToken++;
+            cancelCurrentTask();
             if (newText == null || newText.trim().length() < MIN_CHARACTERS) {
                 typingPause.stop();
                 popup.hide();
@@ -91,6 +95,7 @@ final class SearchBox {
         }
         typingPause.stop();
         requestToken++;
+        cancelCurrentTask();
         popup.hide();
         openResults.accept(text);
     }
@@ -125,9 +130,18 @@ final class SearchBox {
             }
         });
 
+        currentTask = task;
+
         Thread thread = new Thread(task, "search-suggestions");
         thread.setDaemon(true);
         thread.start();
+    }
+
+    private void cancelCurrentTask() {
+        if (currentTask != null) {
+            currentTask.cancel(true);
+            currentTask = null;
+        }
     }
 
     private void show(String text, List<Anime> suggestions) {

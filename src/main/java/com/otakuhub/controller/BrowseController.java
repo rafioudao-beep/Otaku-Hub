@@ -61,6 +61,9 @@ public class BrowseController {
     private SeasonRef season;
     private BrowseQuery query;
 
+    // The page request in flight, cancelled when the filters change so it does not use up the rate limit
+    private Task<AnimePage> currentTask;
+
     /** A filter value with the text shown for it; a null value means "any". */
     public record Choice<T>(String label, T value) {
         @Override
@@ -197,6 +200,10 @@ public class BrowseController {
 
         titleLabel.setText(preset.isSeasonal() ? season.label() : preset.title());
 
+        if (currentTask != null) {
+            currentTask.cancel(true);
+        }
+
         loader.reset();
         grid.getChildren().clear();
         footer.getChildren().clear();
@@ -263,6 +270,8 @@ public class BrowseController {
             loader.fail(generation);
             showFailure(page, AnimeApiException.userMessageFor(task.getException()));
         });
+
+        currentTask = task;
 
         Thread thread = new Thread(task, "browse-page-" + page);
         thread.setDaemon(true);

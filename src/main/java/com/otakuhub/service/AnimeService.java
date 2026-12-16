@@ -291,6 +291,12 @@ public class AnimeService {
     private static void throttle() throws InterruptedIOException {
 
         synchronized (THROTTLE_LOCK) {
+
+            // A cancelled request (newer text or filters) gives its turn away without being sent
+            if (Thread.currentThread().isInterrupted()) {
+                throw new InterruptedIOException("Request cancelled before it was sent");
+            }
+
             long waitMillis = lastRequestAtMillis + MIN_REQUEST_INTERVAL_MILLIS - System.currentTimeMillis();
 
             if (waitMillis > 0) {
