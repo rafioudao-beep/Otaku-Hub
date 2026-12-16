@@ -26,11 +26,18 @@
    
         <VBox spacing="40" styleClass="details-container">
 
-            <Button fx:id="backButton" onAction="#goBack" text="Back" styleClass="back-btn">
-                <graphic>
-                     <FontIcon iconLiteral="fas-arrow-left" styleClass="back-icon"/>
-                </graphic>
-            </Button>
+            <!-- Banner (hidden when AniList has none) with the Back button over it -->
+            <StackPane fx:id="heroPane" alignment="TOP_LEFT" styleClass="details-hero">
+                <ImageView fx:id="bannerView" preserveRatio="true" visible="false" managed="false"/>
+                <Region fx:id="bannerShade" styleClass="banner-shade" visible="false" managed="false"
+                        maxWidth="Infinity" maxHeight="Infinity"/>
+                <Button fx:id="backButton" onAction="#goBack" text="Back" styleClass="back-btn"
+                        StackPane.alignment="TOP_LEFT">
+                    <graphic>
+                         <FontIcon iconLiteral="fas-arrow-left" styleClass="back-icon"/>
+                    </graphic>
+                </Button>
+            </StackPane>
 
             <HBox spacing="100" styleClass="data-container">
                 <children>
@@ -55,9 +62,20 @@
                     <VBox spacing="40" HBox.hgrow="ALWAYS">
                     <children>
                         
-                        <Label fx:id="animeTitleLabel" 
-                               wrapText="true"
-                               styleClass="top-title"/>
+                        <VBox spacing="12">
+                            <Label fx:id="animeTitleLabel"
+                                   wrapText="true"
+                                   styleClass="top-title"/>
+
+                            <Label fx:id="nextEpisodeLabel" styleClass="next-episode" visible="false" managed="false">
+                                <graphic>
+                                    <FontIcon iconLiteral="fas-clock" styleClass="next-episode-icon"/>
+                                </graphic>
+                            </Label>
+
+                            <!-- Trailer and streaming sites -->
+                            <FlowPane fx:id="linksPane" hgap="8" vgap="8" visible="false" managed="false"/>
+                        </VBox>
 
                         <!-- A grid keeps each label on the row of its value, even when genres wrap -->
                         <GridPane hgap="48" vgap="16" styleClass="info-grid">
@@ -97,6 +115,35 @@
                     <Button fx:id="retryButton" text="Retry" onAction="#retryLoad" styleClass="retry-btn"
                             visible="false" managed="false"/>
                 </children>
+            </VBox>
+
+            <!-- Characters, related anime and recommendations: each hidden when empty -->
+            <VBox fx:id="charactersSection" spacing="24" styleClass="details-section" visible="false" managed="false">
+                <VBox spacing="2">
+                    <Label text="Characters" styleClass="synopsis-label"/>
+                    <Region styleClass="underline"/>
+                </VBox>
+                <FlowPane fx:id="charactersPane" hgap="16" vgap="16"/>
+            </VBox>
+
+            <VBox fx:id="relatedSection" spacing="16" styleClass="details-section" visible="false" managed="false">
+                <VBox spacing="2">
+                    <Label text="Related" styleClass="synopsis-label"/>
+                    <Region styleClass="underline"/>
+                </VBox>
+                <ScrollPane fitToHeight="true" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER" pannable="true">
+                    <HBox fx:id="relatedRow" spacing="24" styleClass="anime-row"/>
+                </ScrollPane>
+            </VBox>
+
+            <VBox fx:id="recommendationsSection" spacing="16" styleClass="details-section" visible="false" managed="false">
+                <VBox spacing="2">
+                    <Label text="You may also like" styleClass="synopsis-label"/>
+                    <Region styleClass="underline"/>
+                </VBox>
+                <ScrollPane fitToHeight="true" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER" pannable="true">
+                    <HBox fx:id="recommendationsRow" spacing="24" styleClass="anime-row"/>
+                </ScrollPane>
             </VBox>
 
             <!-- footer -->

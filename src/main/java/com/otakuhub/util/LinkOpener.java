@@ -21,7 +21,14 @@ public final class LinkOpener {
 
     private static final boolean IS_WSL = detectWsl();
 
+    private static HostServices hostServices;
+
     private LinkOpener() {
+    }
+
+    /** Called once by Main at startup. */
+    public static void setHostServices(HostServices services) {
+        hostServices = services;
     }
 
     /** True for a well-formed https URL with a host. */
@@ -42,7 +49,7 @@ public final class LinkOpener {
      * reached through explorer.exe (URL passed as an argument, no shell). If nothing can open it,
      * the link is copied to the clipboard and onCopied runs.
      */
-    public static void open(String url, HostServices hostServices, Runnable onCopied) {
+    public static void open(String url, Runnable onCopied) {
 
         if (!isSafe(url)) {
             LOGGER.log(System.Logger.Level.WARNING, "Refusing to open a non-https link");

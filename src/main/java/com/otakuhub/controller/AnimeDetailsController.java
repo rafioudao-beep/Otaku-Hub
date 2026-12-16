@@ -1,16 +1,33 @@
 package com.otakuhub.controller;
 
+import java.time.Duration;
+import java.time.Instant;
+
+import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.layout.Region;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.shape.Rectangle;
 import javafx.event.ActionEvent;
 import javafx.concurrent.Task;
 
+import org.kordamp.ikonli.javafx.FontIcon;
+
 import com.otakuhub.model.Anime;
 import com.otakuhub.model.AnimeDetails;
+import com.otakuhub.model.AnimeDetails.CharacterRole;
+import com.otakuhub.model.AnimeDetails.ExternalLink;
+import com.otakuhub.model.AnimeDetails.RelatedAnime;
+import com.otakuhub.util.LinkOpener;
+import com.otakuhub.util.UntilAiring;
 import com.otakuhub.navigation.Navigator;
 import com.otakuhub.util.StatusBadge;
 import com.otakuhub.service.AnimeService;
@@ -33,6 +50,22 @@ public class AnimeDetailsController {
     @FXML private Label yearLabel;
     @FXML private FlowPane genresPane;
     @FXML private Label synopsisArea;
+    @FXML private StackPane heroPane;
+    @FXML private ImageView bannerView;
+    @FXML private Region bannerShade;
+    @FXML private Label nextEpisodeLabel;
+    @FXML private FlowPane linksPane;
+    @FXML private VBox charactersSection;
+    @FXML private FlowPane charactersPane;
+    @FXML private VBox relatedSection;
+    @FXML private HBox relatedRow;
+    @FXML private VBox recommendationsSection;
+    @FXML private HBox recommendationsRow;
+
+    private static final double PORTRAIT_WIDTH = 56;
+    private static final double PORTRAIT_HEIGHT = 80;
+    private static final double CHARACTER_TILE_WIDTH = 260;
+    private static final Duration COPIED_MESSAGE_TIME = Duration.ofSeconds(3);
 
     private AnimeService animeService = new AnimeService();
     private Navigator navigator;
@@ -70,7 +103,11 @@ public class AnimeDetailsController {
             }
         };
 
-        task.setOnSucceeded(e -> setAnimeDetails(task.getValue().anime()));
+        task.setOnSucceeded(e -> {
+            AnimeDetails details = task.getValue();
+            setAnimeDetails(details.anime());
+            showExtras(details);
+        });
 
         task.setOnFailed(e -> {
             Throwable error = task.getException();
@@ -106,6 +143,121 @@ public class AnimeDetailsController {
             genresPane.getChildren().add(chip);
         }
         synopsisArea.setText(cleanSynopsis(anime.getSynopsis()));
+    }
+
+
+    // Banner, next episode, links, characters, related anime and recommendations
+    private void showExtras(AnimeDetails details) {
+
+        if (details.bannerUrl() != null) {
+            bannerView.setImage(new Image(details.bannerUrl(), true));
+            bannerView.fitWidthProperty().bind(heroPane.widthProperty());
+            show(bannerView, true);
+            show(bannerShade, true);
+            heroPane.getStyleClass().add("has-banner");
+        }
+
+        if (details.nextEpisode() != null) {
+            Duration remaining = Duration.between(Instant.now(),
+                    Instant.ofEpochSecond(details.nextEpisode().airingAt()));
+            nextEpisodeLabel.setText("Episode " + details.nextEpisode().episode()
+                    + " airs in " + UntilAiring.format(remaining));
+            show(nextEpisodeLabel, true);
+        }
+
+        linksPane.getChildren().clear();
+        if (details.trailerUrl() != null) {
+            linksPane.getChildren().add(linkButton("Trailer", "fab-youtube", details.trailerUrl()));
+        }
+        for (ExternalLink link : details.streamingLinks()) {
+            linksPane.getChildren().add(linkButton(link.site(), "fas-play-circle", link.url()));
+        }
+        show(linksPane, !linksPane.getChildren().isEmpty());
+
+        charactersPane.getChildren().clear();
+        for (CharacterRole character : details.characters()) {
+            charactersPane.getChildren().add(characterTile(character));
+        }
+        show(charactersSection, !details.characters().isEmpty());
+
+        relatedRow.getChildren().clear();
+        for (RelatedAnime related : details.related()) {
+            Label relation = new Label(related.relation());
+            relation.getStyleClass().add("relation-chip");
+            VBox box = new VBox(8, relation, AnimeCards.create(related.anime(), navigator));
+            relatedRow.getChildren().add(box);
+        }
+        show(relatedSection, !details.related().isEmpty());
+
+        recommendationsRow.getChildren().clear();
+        for (Anime recommendation : details.recommendations()) {
+            recommendationsRow.getChildren().add(AnimeCards.create(recommendation, navigator));
+        }
+        show(recommendationsSection, !details.recommendations().isEmpty());
+    }
+
+    private Button linkButton(String text, String icon, String url) {
+        FontIcon graphic = new FontIcon(icon);
+        graphic.getStyleClass().add("link-icon");
+
+        Button button = new Button(text, graphic);
+        button.getStyleClass().add("link-chip");
+        button.setOnAction(e -> LinkOpener.open(url, this::showLinkCopied));
+        return button;
+    }
+
+    // No browser could be opened: the link is in the clipboard, say so for a moment
+    private void showLinkCopied() {
+        Label message = new Label("Link copied to the clipboard");
+        message.getStyleClass().add("link-copied");
+        linksPane.getChildren().add(message);
+
+        PauseTransition pause = new PauseTransition(javafx.util.Duration.millis(COPIED_MESSAGE_TIME.toMillis()));
+        pause.setOnFinished(e -> linksPane.getChildren().remove(message));
+        pause.play();
+    }
+
+    private static HBox characterTile(CharacterRole character) {
+
+        ImageView portrait = new ImageView();
+        if (character.imageUrl() != null) {
+            portrait.setImage(new Image(character.imageUrl(), PORTRAIT_WIDTH, PORTRAIT_HEIGHT, false, true, true));
+        }
+        portrait.setFitWidth(PORTRAIT_WIDTH);
+        portrait.setFitHeight(PORTRAIT_HEIGHT);
+        Rectangle clip = new Rectangle(PORTRAIT_WIDTH, PORTRAIT_HEIGHT);
+        clip.setArcWidth(8);
+        clip.setArcHeight(8);
+        portrait.setClip(clip);
+
+        StackPane frame = new StackPane(portrait);
+        frame.getStyleClass().add("character-portrait");
+        frame.setMinSize(PORTRAIT_WIDTH, PORTRAIT_HEIGHT);
+        frame.setMaxSize(PORTRAIT_WIDTH, PORTRAIT_HEIGHT);
+
+        Label name = new Label(character.name());
+        name.getStyleClass().add("character-name");
+        Label role = new Label(character.role());
+        role.getStyleClass().add("character-role");
+
+        VBox text = new VBox(2, name, role);
+        if (character.voiceActor() != null) {
+            Label actor = new Label(character.voiceActor());
+            actor.getStyleClass().add("character-actor");
+            text.getChildren().add(actor);
+        }
+        text.setAlignment(Pos.CENTER_LEFT);
+
+        HBox tile = new HBox(12, frame, text);
+        tile.setAlignment(Pos.CENTER_LEFT);
+        tile.setPrefWidth(CHARACTER_TILE_WIDTH);
+        tile.getStyleClass().add("character-tile");
+        return tile;
+    }
+
+    private static void show(javafx.scene.Node node, boolean visible) {
+        node.setVisible(visible);
+        node.setManaged(visible);
     }
 
 
