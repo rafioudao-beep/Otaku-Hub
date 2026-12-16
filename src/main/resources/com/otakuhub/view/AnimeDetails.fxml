@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -72,6 +73,20 @@
                                     <FontIcon iconLiteral="fas-clock" styleClass="next-episode-icon"/>
                                 </graphic>
                             </Label>
+
+                            <!-- My list: status menu and episode counter -->
+                            <HBox fx:id="listControls" spacing="12" alignment="CENTER_LEFT">
+                                <MenuButton fx:id="listButton" text="Add to my list" disable="true" styleClass="list-button">
+                                    <graphic>
+                                        <FontIcon fx:id="listIcon" iconLiteral="fas-plus" styleClass="list-button-icon"/>
+                                    </graphic>
+                                </MenuButton>
+                                <HBox fx:id="progressBox" spacing="6" alignment="CENTER_LEFT" visible="false" managed="false">
+                                    <Button fx:id="minusButton" onAction="#episodeBack" styleClass="progress-btn" text="−"/>
+                                    <Label fx:id="progressLabel" styleClass="progress-label"/>
+                                    <Button fx:id="plusButton" onAction="#episodeWatched" styleClass="progress-btn, progress-plus" text="+1"/>
+                                </HBox>
+                            </HBox>
 
                             <!-- Trailer and streaming sites -->
                             <FlowPane fx:id="linksPane" hgap="8" vgap="8" visible="false" managed="false"/>

@@ -60,12 +60,6 @@
     -fx-translate-x: 12;
 }
 
-/* Controls of later steps, shown disabled */
-.coming-soon .button:disabled,
-.coming-soon .text-field:disabled {
-    -fx-opacity: 0.45;
-}
-
 /* Section headers */
 
 .section {

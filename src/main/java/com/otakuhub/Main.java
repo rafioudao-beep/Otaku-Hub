@@ -28,7 +28,7 @@ public class Main extends Application {
 
     // Loaded in this order: later sheets refine earlier ones
     private static final String[] STYLESHEETS = {
-        "base.css", "components.css", "home.css", "details.css", "browse.css"
+        "base.css", "components.css", "home.css", "details.css", "browse.css", "mylist.css"
     };
 
     private static final System.Logger LOGGER = System.getLogger(Main.class.getName());
