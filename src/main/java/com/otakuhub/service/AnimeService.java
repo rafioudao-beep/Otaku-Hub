@@ -7,9 +7,11 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 
 import com.otakuhub.model.Anime;
+import com.otakuhub.model.AiringInfo;
 import com.otakuhub.model.AnimeDetails;
 import com.otakuhub.model.AnimePage;
 import com.otakuhub.model.FeaturedAnime;
+import com.otakuhub.util.NewEpisode;
 import com.otakuhub.model.HomeSections;
 import com.otakuhub.service.AnimeApiException.Reason;
 
@@ -27,6 +29,7 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -54,6 +57,8 @@ public class AnimeService {
     private static final String GENRE_QUERY = loadQuery("genre.graphql");
     private static final String DETAILS_QUERY = loadQuery("details.graphql");
     private static final String BROWSE_QUERY = loadQuery("browse.graphql");
+    private static final String AIRING_QUERY = loadQuery("airing.graphql");
+    private static final int AIRING_PAGE_SIZE = 50;
 
     private static final int BROWSE_PAGE_SIZE = 24;
     private static final int SUGGESTION_COUNT = 6;
@@ -340,6 +345,39 @@ public class AnimeService {
         }
 
         return animeList;
+    }
+
+    /** Total and aired episodes of the given anime, by id; one request per 50 ids. */
+    public Map<Integer, AiringInfo> getAiringInfo(List<Integer> ids) throws IOException {
+
+        Map<Integer, AiringInfo> result = new HashMap<>();
+
+        for (int from = 0; from < ids.size(); from += AIRING_PAGE_SIZE) {
+            List<Integer> chunk = ids.subList(from, Math.min(from + AIRING_PAGE_SIZE, ids.size()));
+
+            JsonArray idArray = new JsonArray();
+            chunk.forEach(idArray::add);
+            JsonObject variables = new JsonObject();
+            variables.add("ids", idArray);
+
+            String label = "airing " + chunk.size();
+            JsonObject data = query(label, AIRING_QUERY, variables);
+
+            try {
+                for (JsonElement element : data.getAsJsonObject("Page").getAsJsonArray("media")) {
+                    JsonObject media = element.getAsJsonObject();
+                    int total = getInt(media, "episodes", 0);
+                    Integer next = isMissing(media, "nextAiringEpisode") ? null
+                            : media.getAsJsonObject("nextAiringEpisode").get("episode").getAsInt();
+                    result.put(media.get("id").getAsInt(), new AiringInfo(total,
+                            NewEpisode.airedEpisodes(next, getString(media, "status", null), total)));
+                }
+            } catch (RuntimeException e) {
+                throw new AnimeApiException(Reason.INVALID_RESPONSE, "Malformed " + label, e);
+            }
+        }
+
+        return result;
     }
 
     private static final int FEATURED_COUNT = 5;
