@@ -22,3 +22,108 @@
     -fx-text-fill: -oh-on-accent;
     -fx-cursor: hand;
 }
+
+/* Trending banner */
+.home-banner-holder {
+    -fx-padding: 24 24 0 24;
+}
+
+.home-banner {
+    -fx-background-color: -oh-surface;
+    -fx-background-radius: 16;
+}
+
+.home-banner-shade {
+    -fx-background-color: linear-gradient(to right, -oh-overlay 0%, -oh-overlay 35%, transparent 75%);
+}
+
+.home-banner-text {
+    -fx-padding: 32 40;
+}
+
+.home-banner-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -oh-text;
+}
+
+.home-banner-score {
+    -fx-font-size: 14px;
+    -fx-text-fill: -oh-text;
+    -fx-graphic-text-gap: 6;
+    -fx-padding: 0 8 0 0;
+}
+
+.home-banner-star {
+    -fx-icon-color: -oh-accent;
+    -fx-icon-size: 14;
+}
+
+.home-banner-synopsis {
+    -fx-font-size: 14px;
+    -fx-text-fill: -oh-text-soft;
+}
+
+.home-banner-button {
+    -fx-background-color: -oh-accent;
+    -fx-background-radius: 999;
+    -fx-text-fill: -oh-on-accent;
+    -fx-font-family: "Poppins SemiBold";
+    -fx-font-size: 14px;
+    -fx-padding: 8 20;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+
+.home-banner-button:hover {
+    -fx-background-color: -oh-accent-hover;
+}
+
+.home-banner-button-icon {
+    -fx-icon-color: -oh-on-accent;
+    -fx-icon-size: 12;
+}
+
+.home-banner-dots {
+    -fx-padding: 0 32 32 0;
+}
+
+.home-banner-dot {
+    -fx-background-color: -oh-text-muted;
+    -fx-background-radius: 999;
+    -fx-min-width: 10;
+    -fx-min-height: 10;
+    -fx-pref-width: 10;
+    -fx-pref-height: 10;
+    -fx-max-height: 10;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.home-banner-dot.active {
+    -fx-background-color: -oh-accent;
+    -fx-pref-width: 28;
+}
+
+/* "See more" next to a row title */
+.see-more {
+    -fx-background-color: transparent;
+    -fx-text-fill: -oh-text-muted;
+    -fx-font-size: 14px;
+    -fx-graphic-text-gap: 8;
+    -fx-padding: 4 8;
+    -fx-cursor: hand;
+}
+
+.see-more:hover {
+    -fx-text-fill: -oh-accent;
+}
+
+.see-more-icon {
+    -fx-icon-color: -oh-text-muted;
+    -fx-icon-size: 12;
+}
+
+.see-more:hover .see-more-icon {
+    -fx-icon-color: -oh-accent;
+}

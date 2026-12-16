@@ -57,6 +57,7 @@ public class HomeController {
 
         HomeContentController controller = loader.getController();
         controller.setNavigator(navigator);
+        controller.setOpenResults(this::showPreset);
 
         new SearchBox(searchField, navigator, this::showResults);
 
@@ -90,7 +91,12 @@ public class HomeController {
     }
 
     private void showResults(String text) {
-        Parent resultsView = loadBrowse(BrowsePreset.search(text));
+        showPreset(BrowsePreset.search(text));
+    }
+
+    // A results page that is not a top bar section (search, a home row's "See more")
+    private void showPreset(BrowsePreset preset) {
+        Parent resultsView = loadBrowse(preset);
         resultsView.getProperties().put(RESULTS_VIEW_KEY, Boolean.TRUE);
         navigator.showSection(resultsView);
     }

@@ -26,6 +26,11 @@ public record BrowsePreset(String title, BrowseQuery baseQuery, boolean hideForm
         return new BrowsePreset(season.label(), BrowseQuery.empty(), false, season, false);
     }
 
+    /** A results page with a title and starting filters, e.g. a home row's "See more". */
+    public static BrowsePreset custom(String title, BrowseQuery query) {
+        return new BrowsePreset(title, query, false, null, false);
+    }
+
     public boolean isSeasonal() {
         return season != null;
     }

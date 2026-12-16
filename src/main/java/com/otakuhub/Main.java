@@ -8,6 +8,8 @@ import javafx.scene.image.Image;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
+import com.otakuhub.util.LinkOpener;
+
 import java.io.IOException;
 import java.io.InputStream;
 
@@ -35,6 +37,7 @@ public class Main extends Application {
     public void start(Stage stage) throws IOException {
 
         loadFonts();
+        LinkOpener.setHostServices(getHostServices());
 
         FXMLLoader loader = new FXMLLoader(
             getClass().getResource("/com/otakuhub/view/home.fxml"));

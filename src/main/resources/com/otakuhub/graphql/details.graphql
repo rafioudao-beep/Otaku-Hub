@@ -1,9 +1,10 @@
-# Full details of one anime
+# Full details of one anime, with everything the details page shows, in one request
 query ($id: Int) {
   Media(id: $id, type: ANIME) {
     id
     title { romaji english }
     coverImage { large extraLarge }
+    bannerImage
     averageScore
     format
     status
@@ -13,5 +14,26 @@ query ($id: Int) {
     genres
     studios(isMain: true) { nodes { name } }
     description(asHtml: false)
+    nextAiringEpisode { episode airingAt }
+    trailer { site id }
+    externalLinks { site url type }
+    characters(sort: [ROLE, RELEVANCE], perPage: 8) {
+      edges {
+        role
+        node { name { full } image { medium } }
+        voiceActors(language: JAPANESE) { name { full } }
+      }
+    }
+    relations {
+      edges {
+        relationType
+        node { id type format title { romaji english } coverImage { large } averageScore }
+      }
+    }
+    recommendations(sort: RATING_DESC, perPage: 6) {
+      nodes {
+        mediaRecommendation { id title { romaji english } coverImage { large } averageScore }
+      }
+    }
   }
 }

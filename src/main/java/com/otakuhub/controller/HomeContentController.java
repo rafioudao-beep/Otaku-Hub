@@ -7,6 +7,8 @@ import java.util.concurrent.Callable;
 import java.util.function.Consumer;
 
 import com.otakuhub.model.Anime;
+import com.otakuhub.model.FeaturedAnime;
+import com.otakuhub.service.BrowseQuery;
 import com.otakuhub.model.HomeSections;
 import com.otakuhub.navigation.Navigator;
 import com.otakuhub.service.AnimeService;
@@ -20,6 +22,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.event.ActionEvent;
 
@@ -44,9 +47,18 @@ public class HomeContentController {
     private final Map<HBox, Task<?>> activeLoads = new HashMap<>();
 
     private Navigator navigator;
+    private Consumer<BrowsePreset> openResults;
+
+    @FXML private StackPane bannerHolder;
+    @FXML private Button genreSeeMore;
 
     public void setNavigator(Navigator navigator) {
         this.navigator = navigator;
+    }
+
+    /** How "See more" opens a results page (set by HomeController, which owns the sections). */
+    public void setOpenResults(Consumer<BrowsePreset> openResults) {
+        this.openResults = openResults;
     }
 
     public void initialize() {
@@ -55,6 +67,7 @@ public class HomeContentController {
         load(animeService::getHomeSections,
                 List.of(trendingAnimeContainer, topAnimeContainer, newToAnimeContainer),
                 sections -> {
+                    showBanner(sections.getFeatured());
                     displayAnime(sections.getTrending(), trendingAnimeContainer);
                     displayAnime(sections.getClassics(), topAnimeContainer);
                     displayAnime(sections.getNewToAnime(), newToAnimeContainer);
@@ -62,6 +75,42 @@ public class HomeContentController {
 
     }
 
+
+    private void showBanner(List<FeaturedAnime> featured) {
+        if (featured.isEmpty()) {
+            return;
+        }
+        bannerHolder.getChildren().setAll(new FeaturedBanner(featured, anime -> DetailsPage.open(anime, navigator)));
+        bannerHolder.setVisible(true);
+        bannerHolder.setManaged(true);
+    }
+
+    // "See more" on a home row: the results page with the row's sort and filters
+    @FXML
+    private void seeMore(ActionEvent event) {
+
+        String row = ((Button) event.getSource()).getUserData().toString();
+
+        BrowsePreset preset = switch (row) {
+            case "trending" -> BrowsePreset.custom("Trending anime",
+                    BrowseQuery.empty().withSort("TRENDING_DESC"));
+            case "classics" -> BrowsePreset.custom("Classic anime",
+                    BrowseQuery.empty().withStatus("FINISHED").withSort("POPULARITY_DESC"));
+            case "newToAnime" -> BrowsePreset.custom("New to anime",
+                    BrowseQuery.empty().withFormat("TV").withSort("SCORE_DESC"));
+            default -> throw new IllegalStateException("Unknown home row " + row);
+        };
+
+        openResults.accept(preset);
+    }
+
+    @FXML
+    private void seeMoreGenre(ActionEvent event) {
+        if (currentGenreButton != null) {
+            String genre = currentGenreButton.getUserData().toString();
+            openResults.accept(BrowsePreset.custom(genre, BrowseQuery.empty().withGenre(genre)));
+        }
+    }
 
     // Event handler for genre buttons
     @FXML
@@ -94,6 +143,7 @@ public class HomeContentController {
 
             clickedButton.getStyleClass().add("active");
             currentGenreButton = clickedButton;
+            genreSeeMore.setText("See all " + genre);
 
             genreAnimeContainer.getChildren().clear();
 
