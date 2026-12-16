@@ -1,0 +1,17 @@
+# Full details of one anime
+query ($id: Int) {
+  Media(id: $id, type: ANIME) {
+    id
+    title { romaji english }
+    coverImage { large extraLarge }
+    averageScore
+    format
+    status
+    episodes
+    seasonYear
+    startDate { year }
+    genres
+    studios(isMain: true) { nodes { name } }
+    description(asHtml: false)
+  }
+}

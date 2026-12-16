@@ -2,21 +2,22 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <BorderPane maxHeight="-Infinity" 
             maxWidth="-Infinity" 
             minHeight="-Infinity" 
             minWidth="-Infinity" 
             xmlns="http://javafx.com/javafx/25" 
-            xmlns:fx="http://javafx.com/fxml/1">
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.otakuhub.controller.HomeController">
 
 
    <!-- Top-bar -->
@@ -28,18 +29,55 @@
          </padding>
 
          <children>
-         
-            <Label text="OtakuHub" />
-            <Region HBox.hgrow="ALWAYS"/>
-            <TextField promptText="Search" prefWidth="200" styleClass="search-field"/>
-
-            <HBox spacing="10" alignment="CENTER">
+            <HBox alignment="CENTER">
                <children>
-                  <Button text="Home" />
-                  <Button text="Movies" />
-                  <Button text="News" />
-                  <Button text="Login" />
+                  <Label text="Otaku" styleClass="logo1"/>
+                  <Label text="Hub" styleClass="logo2"/>
                </children>
+            </HBox>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox spacing="15" alignment="CENTER">
+               <StackPane>
+                  <TextField  prefWidth="300"
+                              promptText="Search anime..."
+                              styleClass="search-field"/>
+
+                  <FontIcon iconLiteral="fas-search"
+                           styleClass="search-icon"
+                           mouseTransparent="true"
+                           StackPane.alignment="CENTER_LEFT"/>
+
+               </StackPane>
+
+               <HBox spacing="16" alignment="CENTER">
+                  <children>
+                     <Button text="Home">
+                        <graphic>
+                           <FontIcon iconLiteral="fas-home" styleClass="icon"/>
+                        </graphic>
+                     </Button>
+
+                     <Button text="Movies">
+                        <graphic>
+                           <FontIcon iconLiteral="fas-film" styleClass="icon"/>
+                        </graphic>
+                     </Button>
+
+                     <Button text="News">
+                        <graphic>
+                           <FontIcon iconLiteral="fas-newspaper" styleClass="icon"/>
+                        </graphic>
+                     </Button>
+
+                     <Button text="Login">
+                        <graphic>
+                           <FontIcon iconLiteral="fas-user-circle" styleClass="icon"/>
+                        </graphic>
+                     </Button>
+                  </children>
+               </HBox>
             </HBox>
 
          </children>
@@ -48,143 +86,7 @@
 
 
    <center>
-      <ScrollPane fitToWidth="true">
-         <content>
-            <VBox spacing="30" fillWidth="true" styleClass="main-vbox">
-               <children>
-
-                  <VBox spacing="10" styleClass="genre-section">
-                     <children>
-                        <Label text="Genres" styleClass="section-title"/>
-                        <FlowPane hgap="30" vgap="15" styleClass="genre-flow">
-                           <children>
-                              <Button text="Action"/>
-                              <Button text="Adventure"/>
-                              <Button text="Comedy"/>
-                              <Button text="Drama"/>
-                              <Button text="Romance"/>
-                              <Button text="Slice of Life"/>
-                              <Button text="Fantasy"/>
-                              <Button text="Psychological"/>
-                              <Button text="Sci-Fi"/>
-                              <Button text="Sports"/>
-                           </children>
-                        </FlowPane>
-                     </children>
-                  </VBox>
-
-
-                  <!-- Section for genre choice (hidden by default) -->
-                  <VBox fx:id="genreResultSection"
-                        spacing="10"
-                        visible="false"
-                        managed="false">
-
-                     <Label fx:id="genreTitle"
-                              styleClass="section-title"/>
-
-                     <ScrollPane hbarPolicy="NEVER" fitToHeight="true">
-                           <HBox fx:id="genreAnimeContainer" spacing="15"/>
-                     </ScrollPane>
-
-                  </VBox>
-                  
-
-                  <!-- Section 2 -->
-                  <VBox spacing="10">
-                     <children>
-
-                        <Label text="New to Anime?" />
-
-                        <ScrollPane fitToHeight="true" 
-                                    hbarPolicy="NEVER"
-                                    vbarPolicy="NEVER"
-                                    pannable="true"
-                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
-                           <content>
-                              <HBox spacing="200">
-                                 <Label text="Anime 1"/>
-                                 <Label text="Anime 2"/>
-                                 <Label text="Anime 3"/>
-                                 <Label text="Anime 4"/>
-                                 <Label text="Anime 5"/>
-                                 <Label text="Anime 6"/>
-                                 <Label text="Anime 7"/>
-                                 <Label text="Anime 8"/>
-                                 <Label text="Anime 9"/>
-                                 <Label text="Anime 10"/>
-                              </HBox>
-                           </content>
-                        </ScrollPane>
-
-                     </children>
-                  </VBox>
-
-
-                  <!-- Section 3 : section for trending anime -->
-                  <VBox spacing="10">
-                     <children>
-
-                        <Label text="Trending"/>
-
-                        <ScrollPane fitToHeight="true"
-                                    vbarPolicy="NEVER" 
-                                    hbarPolicy="NEVER"
-                                    pannable="true"
-                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
-                           <content>
-                              <HBox spacing="200">
-                                 <Label text="Anime 1"/>
-                                 <Label text="Anime 2"/>
-                                 <Label text="Anime 3"/>
-                                 <Label text="Anime 4"/>
-                                 <Label text="Anime 5"/>
-                                 <Label text="Anime 6"/>
-                                 <Label text="Anime 7"/>
-                                 <Label text="Anime 8"/>
-                                 <Label text="Anime 9"/>
-                                 <Label text="Anime 10"/>
-                              </HBox>
-                           </content>
-                        </ScrollPane>
-
-                     </children>
-                  </VBox>
-
-
-                  <!-- Section 4 : section for classics -->
-                  <VBox spacing="10">
-                     <children>
-
-                        <Label text=" Classics" />
-
-                        <ScrollPane fitToHeight="true"
-                                    pannable="true" 
-                                    hbarPolicy="NEVER"
-                                    vbarPolicy="NEVER"
-                                    prefWidth="800"> <!-- largeur du viewport ou bind à root.width -->
-                           <content>
-                              <HBox spacing="200">
-                                 <Label text="Anime 1"/>
-                                 <Label text="Anime 2"/>
-                                 <Label text="Anime 3"/>
-                                 <Label text="Anime 4"/>
-                                 <Label text="Anime 5"/>
-                                 <Label text="Anime 6"/>
-                                 <Label text="Anime 7"/>
-                                 <Label text="Anime 8"/>
-                                 <Label text="Anime 9"/>
-                                 <Label text="Anime 10"/>
-                              </HBox>
-                           </content>
-                        </ScrollPane>
-
-                     </children>
-                  </VBox>
-
-               </children>
-            </VBox>
-         </content>
-      </ScrollPane>
+      <StackPane fx:id="stackContainer"/>
    </center>
+
 </BorderPane>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox fx:id="animeCard" 
+      fx:controller="com.otakuhub.controller.AnimeCardController"
+      onMouseClicked="#showAnimeDetails"
+      xmlns="http://javafx.com/javafx/25" 
+      xmlns:fx="http://javafx.com/fxml/1"
+      spacing="5">
+   <children>
+
+      <StackPane fx:id="imageContainer" styleClass="anime-card">
+         <clip>
+            <Rectangle width="180" height="250" arcWidth="16" arcHeight="16"/>
+         </clip>
+         <children>
+            <ImageView fx:id="imageView" 
+                    fitHeight="250.0" 
+                    fitWidth="180.0"
+                    styleClass="anime-image"
+                    preserveRatio="false" 
+                    pickOnBounds="true" />
+
+            <Label fx:id="scoreLabel" 
+                   styleClass="score-label"
+                   StackPane.alignment="BOTTOM_LEFT">
+                   <graphic>
+                      <FontIcon iconLiteral="fas-star" iconColor="#ffffff"/>
+                   </graphic>
+            </Label>
+         </children>
+      </StackPane>
+
+      <Label fx:id="titleLabel"
+             styleClass="anime-title"
+             maxWidth="180"/>
+
+   </children>
+</VBox>
