@@ -86,6 +86,7 @@
 .underline {
     -fx-background-color: -oh-accent;
     -fx-pref-width: 85;
+    -fx-max-width: 85;
     -fx-pref-height: 4;
     -fx-background-radius: 2;
     -fx-translate-y: 4;
@@ -263,4 +264,45 @@
 
 .contact {
     -fx-padding: -45 0 0 0;
+}
+
+/* Top-bar button of the section on screen */
+.top-bar .button.nav-active {
+    -fx-text-fill: -oh-accent;
+}
+
+.top-bar .button.nav-active .icon {
+    -fx-icon-color: -oh-accent;
+}
+
+/* Search suggestions */
+.suggestions .menu-item:focused .suggestion-title,
+.suggestions .menu-item:hover .suggestion-title {
+    -fx-text-fill: -oh-accent;
+}
+
+.suggestion-title {
+    -fx-font-size: 14px;
+    -fx-text-fill: -oh-text;
+}
+
+.suggestion-meta {
+    -fx-font-size: 12px;
+    -fx-text-fill: -oh-text-muted;
+}
+
+.suggestion-see-all {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -oh-accent;
+    -fx-padding: 4 0;
+}
+
+.suggestion-message {
+    -fx-font-size: 14px;
+    -fx-text-fill: -oh-text-muted;
+}
+
+.suggestions .separator .line {
+    -fx-border-color: -oh-border;
 }

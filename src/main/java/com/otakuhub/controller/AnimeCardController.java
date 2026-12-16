@@ -1,14 +1,11 @@
 package com.otakuhub.controller;
 
-import java.io.IOException;
 
 
 import com.otakuhub.model.Anime;
 import com.otakuhub.navigation.Navigator;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
@@ -56,30 +53,16 @@ public class AnimeCardController {
 
         titleLabel.setText(anime.getTitle());
         scoreLabel.setText(String.valueOf(anime.getScore()));
+        // AniList has no score yet for unreleased or very new anime: show nothing rather than 0.0
+        scoreLabel.setVisible(anime.getScore() > 0);
         imageView.setImage(new Image(anime.getImageUrl(), true));
     }
 
 
 
-     @FXML
+    @FXML
     private void showAnimeDetails(MouseEvent event) {
-        try {
-        
-            FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/com/otakuhub/view/AnimeDetails.fxml")
-            );
-            Parent detailsView = loader.load();
-
-            AnimeDetailsController controller = loader.getController();
-            controller.setNavigator(navigator);
-            controller.setAnime(anime);
-
-            navigator.show(detailsView);
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
+        DetailsPage.open(anime, navigator);
     }
 
 

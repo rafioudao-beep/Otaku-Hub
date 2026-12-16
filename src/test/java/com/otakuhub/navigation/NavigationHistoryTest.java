@@ -56,4 +56,24 @@ class NavigationHistoryTest {
         history.home();
         assertEquals(1, history.size());
     }
+
+    @Test
+    void resetToClearsAboveRootAndPushes() {
+        var history = new NavigationHistory<>("home");
+        history.push("movies");
+        history.push("details");
+
+        assertEquals("season", history.resetTo("season"));
+        assertEquals(2, history.size());
+        assertEquals(Optional.of("home"), history.back());
+    }
+
+    @Test
+    void resetToRootKeepsSingleEntry() {
+        var history = new NavigationHistory<>("home");
+        history.push("movies");
+
+        assertEquals("home", history.resetTo("home"));
+        assertEquals(1, history.size());
+    }
 }

@@ -42,6 +42,13 @@ public final class NavigationHistory<T> {
         return entries.peek();
     }
 
+    /** Go to a top-level section: drop every entry above the root, then add the section unless it is the root. */
+    public T resetTo(T entry) {
+        home();
+        push(entry);
+        return entry;
+    }
+
     public T current() {
         return entries.peek();
     }

@@ -35,12 +35,10 @@
 
             <HBox spacing="15" alignment="CENTER">
 
-               <!-- Search arrives in step 2: disabled until then.
-                    Disabled controls show no tooltip, so it lives on the wrapper. -->
-               <StackPane styleClass="coming-soon">
-                  <TextField  promptText="Search anime..."
-                              styleClass="search-field"
-                              disable="true"/>
+               <StackPane>
+                  <TextField  fx:id="searchField"
+                              promptText="Search anime..."
+                              styleClass="search-field"/>
 
                   <FontIcon iconLiteral="fas-search"
                            styleClass="search-icon"
@@ -50,27 +48,26 @@
 
                <HBox spacing="16" alignment="CENTER" minWidth="-Infinity">
                   <children>
-                     <Button text="Home" onAction="#goHome" minWidth="-Infinity">
+                     <Button fx:id="homeButton" text="Home" onAction="#goHome" minWidth="-Infinity" styleClass="nav-active">
                         <graphic>
                            <FontIcon iconLiteral="fas-home" styleClass="icon"/>
                         </graphic>
                      </Button>
 
-                     <StackPane styleClass="coming-soon">
-                        <Button text="Movies" disable="true" minWidth="-Infinity">
-                           <graphic>
-                              <FontIcon iconLiteral="fas-film" styleClass="icon"/>
-                           </graphic>
-                        </Button>
-                     </StackPane>
+                     <Button fx:id="moviesButton" text="Movies" onAction="#showMovies" minWidth="-Infinity">
+                        <graphic>
+                           <FontIcon iconLiteral="fas-film" styleClass="icon"/>
+                        </graphic>
+                     </Button>
 
-                     <StackPane styleClass="coming-soon">
-                        <Button text="News" disable="true" minWidth="-Infinity">
-                           <graphic>
-                              <FontIcon iconLiteral="fas-newspaper" styleClass="icon"/>
-                           </graphic>
-                        </Button>
-                     </StackPane>
+                     <Button fx:id="seasonButton" text="Season" onAction="#showSeason" minWidth="-Infinity">
+                        <graphic>
+                           <FontIcon iconLiteral="fas-calendar-alt" styleClass="icon"/>
+                        </graphic>
+                     </Button>
+
+                     <!-- Login arrives with Ma liste (step 4). Disabled controls show no
+                          tooltip, so it lives on the wrapper. -->
 
                      <StackPane styleClass="coming-soon">
                         <Button text="Login" disable="true" minWidth="-Infinity">

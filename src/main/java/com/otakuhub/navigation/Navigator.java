@@ -1,6 +1,8 @@
 package com.otakuhub.navigation;
 
 import javafx.animation.FadeTransition;
+import javafx.beans.property.ReadOnlyObjectProperty;
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
@@ -16,12 +18,15 @@ public final class Navigator {
     private final StackPane container;
     private final NavigationHistory<Parent> history;
 
+    private final ReadOnlyObjectWrapper<Parent> currentView = new ReadOnlyObjectWrapper<>();
+
     private FadeTransition transition;
 
     public Navigator(StackPane container, Parent homeView) {
         this.container = container;
         this.history = new NavigationHistory<>(homeView);
         container.getChildren().setAll(homeView);
+        currentView.set(homeView);
     }
 
     /** Open a view on top of the current one. */
@@ -29,6 +34,18 @@ public final class Navigator {
         if (history.push(view)) {
             display(view);
         }
+    }
+
+    /** Open a top-level section (Movies, Season, results): forget the views opened since home, one fade. */
+    public void showSection(Parent view) {
+        if (history.current() != view) {
+            display(history.resetTo(view));
+        }
+    }
+
+    /** The view on screen, e.g. to highlight the matching top-bar button. */
+    public ReadOnlyObjectProperty<Parent> currentView() {
+        return currentView.getReadOnlyProperty();
     }
 
     /** Return to the previous view; does nothing on the home view. */
@@ -56,6 +73,7 @@ public final class Navigator {
 
         view.setOpacity(0);
         container.getChildren().setAll(view);
+        currentView.set(view);
 
         FadeTransition fade = new FadeTransition(FADE_DURATION, view);
         fade.setToValue(1);
