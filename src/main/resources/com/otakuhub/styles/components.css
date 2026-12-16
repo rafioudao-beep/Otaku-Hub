@@ -86,6 +86,7 @@
 .underline {
     -fx-background-color: -oh-accent;
     -fx-pref-width: 85;
+    -fx-max-width: 85;
     -fx-pref-height: 4;
     -fx-background-radius: 2;
     -fx-translate-y: 4;

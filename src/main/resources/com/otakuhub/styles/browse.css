@@ -1,0 +1,42 @@
+/* Results page: search results, Movies, Season. */
+
+.browse-page {
+    -fx-background-color: -oh-bg;
+}
+
+.browse-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -oh-text;
+}
+
+.browse-grid {
+    -fx-padding: 8 0 0 0;
+}
+
+.browse-footer {
+    -fx-padding: 24 0 48 0;
+    -fx-spacing: 12;
+}
+
+.season-arrow {
+    -fx-background-color: -oh-surface;
+    -fx-background-radius: 999;
+    -fx-border-color: -oh-border;
+    -fx-border-radius: 999;
+    -fx-padding: 6 10;
+    -fx-cursor: hand;
+}
+
+.season-arrow:hover {
+    -fx-border-color: -oh-accent;
+}
+
+.season-arrow-icon {
+    -fx-icon-color: -oh-text;
+    -fx-icon-size: 14;
+}
+
+.season-arrow:hover .season-arrow-icon {
+    -fx-icon-color: -oh-accent;
+}

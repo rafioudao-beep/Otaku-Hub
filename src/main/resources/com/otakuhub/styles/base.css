@@ -138,3 +138,76 @@
     -fx-background-radius: 4;
     -fx-padding: 4 8;
 }
+
+/* Drop-down lists (filters) */
+.combo-box {
+    -fx-background-color: -oh-surface;
+    -fx-border-color: -oh-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 2 8;
+    -fx-cursor: hand;
+}
+
+.combo-box:hover,
+.combo-box:showing {
+    -fx-border-color: -oh-accent;
+}
+
+.combo-box:focus-visible {
+    -fx-border-color: -oh-accent;
+}
+
+.combo-box > .list-cell {
+    -fx-text-fill: -oh-text;
+    -fx-font-size: 14px;
+    -fx-background-color: transparent;
+}
+
+.combo-box > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box > .arrow-button > .arrow {
+    -fx-background-color: -oh-text-muted;
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-color: -oh-surface;
+    -fx-border-color: -oh-border;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 4;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -oh-text;
+    -fx-padding: 6 12;
+    -fx-background-radius: 4;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover,
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected {
+    -fx-background-color: -oh-surface-2;
+    -fx-text-fill: -oh-accent;
+}
+
+/* Context menus (search suggestions) */
+.context-menu {
+    -fx-background-color: -oh-surface;
+    -fx-border-color: -oh-border;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 4;
+}
+
+.context-menu .menu-item {
+    -fx-background-radius: 4;
+    -fx-padding: 4 8;
+}
+
+.context-menu .menu-item:focused {
+    -fx-background-color: -oh-surface-2;
+}

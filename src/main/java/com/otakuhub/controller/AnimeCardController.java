@@ -56,6 +56,8 @@ public class AnimeCardController {
 
         titleLabel.setText(anime.getTitle());
         scoreLabel.setText(String.valueOf(anime.getScore()));
+        // AniList has no score yet for unreleased or very new anime: show nothing rather than 0.0
+        scoreLabel.setVisible(anime.getScore() > 0);
         imageView.setImage(new Image(anime.getImageUrl(), true));
     }
 
