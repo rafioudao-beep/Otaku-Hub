@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Otaku-Hub base styles: design tokens, typography, standard controls.
+
+   Colors are JavaFX looked-up colors, declared once in .root below.
+   No hex or rgba value may appear anywhere else in the stylesheets.
+
+   JavaFX CSS has no variables for sizes, so the following scales are fixed
+   and applied consistently (or through the .text-* classes):
+     text     12 / 14 / 16 / 20 / 28 / 36 px  (.text-xs .text-sm .text-md .text-lg .text-xl .text-2xl)
+     spacing  4 / 8 / 12 / 16 / 24 / 32 / 48 px
+     radius   4 / 8 / 16 px, 999 for pills
+
+   Fonts: Poppins Regular and Bold are the "Poppins" family (use -fx-font-weight: bold);
+   Medium and SemiBold register as their own families: "Poppins Medium", "Poppins SemiBold".
+   ========================================================================== */
+
+.root {
+    /* Surfaces */
+    -oh-bg: #0e0e0e;
+    -oh-surface: #1a1a1a;
+    -oh-surface-2: #2a2a2a;
+    -oh-surface-translucent: rgba(42, 42, 42, 0.9);
+    -oh-overlay: rgba(14, 14, 14, 0.85);
+    -oh-border: #2a2a2a;
+
+    /* Brand */
+    -oh-accent: #afe607;
+    -oh-accent-hover: #c3f23a;
+    -oh-on-accent: #0e0e0e;
+
+    /* Text */
+    -oh-text: #ffffff;
+    -oh-text-soft: #d9d9d9;
+    -oh-text-muted: #aaaaaa;
+    -oh-text-subtle: #9a9a9a;
+
+    /* States */
+    -oh-danger: #ff5c5c;
+
+    -fx-background-color: -oh-bg;
+    -fx-font-family: "Poppins";
+    -fx-font-size: 14px;
+}
+
+.label {
+    -fx-text-fill: -oh-text;
+}
+
+/* Type scale */
+.text-xs  { -fx-font-size: 12px; }
+.text-sm  { -fx-font-size: 14px; }
+.text-md  { -fx-font-size: 16px; }
+.text-lg  { -fx-font-size: 20px; }
+.text-xl  { -fx-font-size: 28px; }
+.text-2xl { -fx-font-size: 36px; }
+
+/* Scroll panes are transparent: the page background shows through */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}

@@ -1,0 +1,37 @@
+/* Details view. */
+
+.details-container {
+    -fx-padding: 16;
+}
+
+.data-container {
+    -fx-padding: 24 96;
+}
+
+.top-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -oh-text;
+}
+
+.left-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.right-label {
+    -fx-font-size: 16px;
+}
+
+.synopsis-container {
+    -fx-padding: 12 24;
+}
+
+.synopsis-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.synopsis-content {
+    -fx-font-size: 16px;
+}
