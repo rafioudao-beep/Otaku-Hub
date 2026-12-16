@@ -139,3 +139,9 @@
     -fx-background-radius: 999;
     -fx-padding: 2 10;
 }
+
+/* No background property here: CSS would replace the banner image set in code */
+.details-banner {
+    -fx-pref-height: 260;
+    -fx-min-height: 260;
+}

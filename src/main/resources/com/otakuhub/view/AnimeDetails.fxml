@@ -28,7 +28,7 @@
 
             <!-- Banner (hidden when AniList has none) with the Back button over it -->
             <StackPane fx:id="heroPane" alignment="TOP_LEFT" styleClass="details-hero">
-                <ImageView fx:id="bannerView" preserveRatio="true" visible="false" managed="false"/>
+                <Region fx:id="bannerView" styleClass="details-banner" minWidth="0" visible="false" managed="false"/>
                 <Region fx:id="bannerShade" styleClass="banner-shade" visible="false" managed="false"
                         maxWidth="Infinity" maxHeight="Infinity"/>
                 <Button fx:id="backButton" onAction="#goBack" text="Back" styleClass="back-btn"

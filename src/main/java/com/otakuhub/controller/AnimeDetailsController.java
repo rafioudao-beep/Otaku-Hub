@@ -8,6 +8,11 @@ import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
@@ -51,7 +56,7 @@ public class AnimeDetailsController {
     @FXML private FlowPane genresPane;
     @FXML private Label synopsisArea;
     @FXML private StackPane heroPane;
-    @FXML private ImageView bannerView;
+    @FXML private Region bannerView;
     @FXML private Region bannerShade;
     @FXML private Label nextEpisodeLabel;
     @FXML private FlowPane linksPane;
@@ -150,8 +155,10 @@ public class AnimeDetailsController {
     private void showExtras(AnimeDetails details) {
 
         if (details.bannerUrl() != null) {
-            bannerView.setImage(new Image(details.bannerUrl(), true));
-            bannerView.fitWidthProperty().bind(heroPane.widthProperty());
+            // "cover": fill the banner area and crop, so it follows the window width both ways
+            bannerView.setBackground(new Background(new BackgroundImage(new Image(details.bannerUrl(), true),
+                    BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
+                    new BackgroundSize(100, 100, true, true, false, true))));
             show(bannerView, true);
             show(bannerShade, true);
             heroPane.getStyleClass().add("has-banner");
