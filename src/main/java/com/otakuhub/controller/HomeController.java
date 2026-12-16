@@ -5,40 +5,62 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
 
+import com.otakuhub.model.SeasonRef;
 import com.otakuhub.navigation.Navigator;
 
-/** Main window: top bar plus the area where the Navigator shows views. */
+/** Main window: top bar (search, sections) plus the area where the Navigator shows views. */
 public class HomeController {
+
+    private static final String ACTIVE_CLASS = "nav-active";
+
+    // Marks a search results view: no top-bar section is highlighted on it
+    private static final String RESULTS_VIEW_KEY = "otakuhub.results";
 
     @FXML private HBox topBar;
     @FXML private StackPane stackContainer;
+    @FXML private TextField searchField;
+    @FXML private Button homeButton;
+    @FXML private Button moviesButton;
+    @FXML private Button seasonButton;
 
     private Navigator navigator;
+    private Parent homeView;
+
+    // Created on first visit, then kept with their filters and scroll position
+    private Parent moviesView;
+    private Parent seasonView;
 
     public void initialize() {
 
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/com/otakuhub/view/HomeContent.fxml"));
 
-        Parent homeContentView;
-
         try {
-            homeContentView = loader.load();
+            homeView = loader.load();
         } catch (IOException e) {
             throw new UncheckedIOException("Cannot load the home view", e);
         }
 
-        navigator = new Navigator(stackContainer, homeContentView);
+        navigator = new Navigator(stackContainer, homeView);
 
         HomeContentController controller = loader.getController();
         controller.setNavigator(navigator);
+
+        new SearchBox(searchField, navigator, this::showResults);
+
+        navigator.currentView().addListener((obs, oldView, newView) -> highlightSection(newView));
 
         // Features of later steps are shown disabled, with a hint
         for (Node node : topBar.lookupAll(".coming-soon")) {
@@ -51,4 +73,68 @@ public class HomeController {
         navigator.home();
     }
 
+    @FXML
+    private void showMovies(ActionEvent event) {
+        if (moviesView == null) {
+            moviesView = loadBrowse(BrowsePreset.movies());
+        }
+        navigator.showSection(moviesView);
+    }
+
+    @FXML
+    private void showSeason(ActionEvent event) {
+        if (seasonView == null) {
+            seasonView = loadBrowse(BrowsePreset.season(SeasonRef.of(LocalDate.now())));
+        }
+        navigator.showSection(seasonView);
+    }
+
+    private void showResults(String text) {
+        Parent resultsView = loadBrowse(BrowsePreset.search(text));
+        resultsView.getProperties().put(RESULTS_VIEW_KEY, Boolean.TRUE);
+        navigator.showSection(resultsView);
+    }
+
+    private Parent loadBrowse(BrowsePreset preset) {
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/otakuhub/view/Browse.fxml"));
+
+        Parent view;
+        try {
+            view = loader.load();
+        } catch (IOException e) {
+            throw new UncheckedIOException("Cannot load the results view", e);
+        }
+
+        BrowseController controller = loader.getController();
+        controller.configure(preset, navigator);
+        return view;
+    }
+
+    // Details pages keep the highlight of the section they were opened from
+    private void highlightSection(Parent view) {
+
+        Map<Parent, Button> sections = new java.util.HashMap<>();
+        sections.put(homeView, homeButton);
+        if (moviesView != null) {
+            sections.put(moviesView, moviesButton);
+        }
+        if (seasonView != null) {
+            sections.put(seasonView, seasonButton);
+        }
+
+        Button active = sections.get(view);
+        boolean isResults = view.getProperties().containsKey(RESULTS_VIEW_KEY);
+
+        if (active == null && !isResults) {
+            return;
+        }
+
+        for (Button button : List.of(homeButton, moviesButton, seasonButton)) {
+            button.getStyleClass().remove(ACTIVE_CLASS);
+        }
+        if (active != null) {
+            active.getStyleClass().add(ACTIVE_CLASS);
+        }
+    }
 }
