@@ -24,7 +24,7 @@
    
         <VBox spacing="40" styleClass="details-container">
 
-            <Button fx:id="backButton" onAction="#backToHome" text="Back" styleClass="back-btn">
+            <Button fx:id="backButton" onAction="#goBack" text="Back" styleClass="back-btn">
                 <graphic>
                      <FontIcon iconLiteral="fas-arrow-left" styleClass="back-icon"/>
                 </graphic>

@@ -9,6 +9,7 @@ import javafx.event.ActionEvent;
 import javafx.concurrent.Task;
 
 import com.otakuhub.model.Anime;
+import com.otakuhub.navigation.Navigator;
 import com.otakuhub.service.AnimeService;
 import com.otakuhub.service.AnimeApiException;
 import static com.otakuhub.util.ApiDataCleaner.cleanSynopsis;
@@ -31,11 +32,11 @@ public class AnimeDetailsController {
     @FXML private Label synopsisArea;
 
     private AnimeService animeService = new AnimeService();
-    private HomeController homeController;
+    private Navigator navigator;
     private Anime anime;
 
-    public void setHomeController(HomeController homeController) {
-        this.homeController = homeController;
+    public void setNavigator(Navigator navigator) {
+        this.navigator = navigator;
     }
 
 
@@ -112,8 +113,8 @@ public class AnimeDetailsController {
 
 
     @FXML
-    public void backToHome(ActionEvent event) {
-        homeController.showHomeContent();
+    private void goBack(ActionEvent event) {
+        navigator.back();
     }
 
 

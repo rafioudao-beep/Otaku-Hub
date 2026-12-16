@@ -8,6 +8,7 @@ import java.util.function.Consumer;
 
 import com.otakuhub.model.Anime;
 import com.otakuhub.model.HomeSections;
+import com.otakuhub.navigation.Navigator;
 import com.otakuhub.service.AnimeService;
 import com.otakuhub.service.AnimeApiException;
 import com.otakuhub.util.LoadStatusView;
@@ -42,10 +43,10 @@ public class HomeContentController {
     // Latest load started for each row: results of older loads are ignored
     private final Map<HBox, Task<?>> activeLoads = new HashMap<>();
 
-    private HomeController homeController;
+    private Navigator navigator;
 
-    public void setHomeController(HomeController homeController) {
-        this.homeController = homeController;
+    public void setNavigator(Navigator navigator) {
+        this.navigator = navigator;
     }
 
     public void initialize() {
@@ -216,8 +217,7 @@ public class HomeContentController {
                 VBox card = loader.load();
                 AnimeCardController controller = loader.getController();
 
-                controller.setHomeController(homeController);
-                controller.setAnimeData(anime, homeController);
+                controller.setAnimeData(anime, navigator);
 
                 container.getChildren().add(card);
 

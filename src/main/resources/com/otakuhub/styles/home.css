@@ -294,3 +294,9 @@
     -fx-background-color: #afe607;
     -fx-text-fill: #0e0e0e;
 }
+
+/* Controls of later steps, shown disabled */
+.coming-soon .button:disabled,
+.coming-soon .text-field:disabled {
+    -fx-opacity: 0.45;
+}

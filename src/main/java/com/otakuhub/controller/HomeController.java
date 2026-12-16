@@ -1,50 +1,54 @@
 package com.otakuhub.controller;
 
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.control.Tooltip;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
+import com.otakuhub.navigation.Navigator;
 
+/** Main window: top bar plus the area where the Navigator shows views. */
 public class HomeController {
 
-    private Parent homeContentView;
-
+    @FXML private HBox topBar;
     @FXML private StackPane stackContainer;
 
+    private Navigator navigator;
+
     public void initialize() {
-        loadHomeContent();
-        showHomeContent();
-    }
 
-
-    public void loadHomeContent() {
-        try {
-            FXMLLoader loader = new FXMLLoader(
+        FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/com/otakuhub/view/HomeContent.fxml"));
 
-            homeContentView = loader.load();
+        Parent homeContentView;
 
-            HomeContentController controller = loader.getController();
-            controller.setHomeController(this);
-        } 
-        catch (IOException e) {
-            e.printStackTrace();
+        try {
+            homeContentView = loader.load();
+        } catch (IOException e) {
+            throw new UncheckedIOException("Cannot load the home view", e);
+        }
+
+        navigator = new Navigator(stackContainer, homeContentView);
+
+        HomeContentController controller = loader.getController();
+        controller.setNavigator(navigator);
+
+        // Features of later steps are shown disabled, with a hint
+        for (Node node : topBar.lookupAll(".coming-soon")) {
+            Tooltip.install(node, new Tooltip("Coming soon"));
         }
     }
 
-    // Method to display the HomeContent view
-    public void showHomeContent() {
-            stackContainer.getChildren().setAll(homeContentView);
+    @FXML
+    private void goHome(ActionEvent event) {
+        navigator.home();
     }
 
-
-    // Getter for stackContainer to allow other controllers to switch views
-    public StackPane getStackContainer() {
-        return stackContainer;
-    }
-
-    
 }
