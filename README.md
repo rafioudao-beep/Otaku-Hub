@@ -51,18 +51,30 @@ On Windows, run the wrapper with `mvnw.cmd` instead of `./mvnw`. Building an `.m
 - Tests. 65 JUnit tests cover the parts without UI: the list rules and storage, response parsing (checked against a recorded AniList response), paging, the search cache and the countdown.
 - Delivery. GitHub Actions runs the tests on every push. Tagging a version builds the Windows installer and the portable zip with `jpackage` and publishes them.
 
+## Project structure
+
+```
+src/main/java/com/otakuhub/
+  controller/   one controller per view, plus reusable pieces (cards, banner)
+  model/        records for anime data and the list
+  navigation/   page history and transitions
+  service/      AniList client, response parsing, list storage
+  util/         loading states, paging, search cache, countdown, link opening
+src/main/resources/com/otakuhub/
+  view/         FXML views
+  styles/       stylesheets and color variables
+  graphql/      AniList queries
+  fonts/        Poppins
+scripts/package.sh       native packaging with jlink and jpackage
+.github/workflows/       CI and Windows release builds
+docs/release-notes/      notes published with each release
+```
 
 ## Project history
 
 Otaku-Hub began as a smaller app that used the [Jikan](https://jikan.moe) API, an unofficial API for MyAnimeList. When the public Jikan API shut down in October 2026, the app moved to AniList's GraphQL API. The Jikan version is kept under the [`v1.0.0-jikan`](https://github.com/rafioudao-beep/Otaku-Hub/tree/v1.0.0-jikan) tag. The AniList migration was released as v1.1.0.
 
-Version 2.0 then rebuilt the app in five steps:
-
-1. A new interface.
-2. Search and browse pages.
-3. Richer anime pages.
-4. My list.
-5. Packaging and release.
+Version 2.0 rebuilt the app in five parts, each developed on its own branch and merged into `develop`: a new interface, search and browse pages, richer anime pages, My list, and packaging.
 
 ## Credits
 
